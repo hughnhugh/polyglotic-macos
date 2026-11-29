@@ -184,61 +184,8 @@ def test_a_link_is_one_colour_in_the_card_stack_while_spoken(
 
 
 @pins("ink.a-link-is-one-colour")
-def test_the_transcript_draws_no_word_links(
-    qapp: QApplication, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_the_transcript_draws_no_word_links(qapp: QApplication) -> None:
     """Where the rule does not hold: the transcript draws no links at all."""
-    import numpy as np
-    from tools.scene_replay import inks
-    from tools.ui_lab import goldens
-    from tools.ui_lab.lab import photograph
-
-    traced = set()
-
-    def observe(stage: drive.Stage, frame: Frame) -> Frame:
-        image = photograph(stage.top, True)
-        found = inks.read(image, frame, stage.shapes)
-        for row, shape in zip(found.rows, stage.shapes, strict=True):
-            if not row.bars or row.kind in traced:
-                continue
-            traced.add(row.kind)
-            pixels = goldens.pixels(image)
-            height, width = pixels.shape[:2]
-            print(f"MAC PROBE: frame {frame.n} image {width}x{height} {frame.surfaces}")
-            print(
-                f"MAC PROBE: row {row.id} paper {row.paper:06x} bars {row.bars} shape {shape}"
-            )
-            for other, other_shape in zip(found.rows, stage.shapes, strict=True):
-                print(
-                    f"MAC PROBE: nearby row {other.id} line bands {other_shape.unders}"
-                )
-            mask = np.zeros((height, width), dtype=bool)
-            for other_shape in stage.shapes:
-                for left, top, right, bottom in other_shape.boxes:
-                    y0, y1 = inks._span(top, bottom, height)
-                    x0, x1 = inks._span(left, right, width)
-                    mask[y0:y1, x0:x1] = True
-            for left, right, bottom in shape.unders:
-                a, b = inks._span(left, right, width)
-                for y in range(max(0, int(bottom) - 5), min(height, int(bottom) + 15)):
-                    p = pixels[y, a:b]
-                    strong = inks._stands_out(p, row.paper) > inks.STANDS_OUT
-                    marks = "".join(
-                        "g" if m and s else "*" if s else "."
-                        for m, s in zip(mask[y, a:b], strong, strict=True)
-                    )
-                    print(f"MAC PROBE: y={y} x={a} {marks[:220]}")
-                    if y >= int(bottom):
-                        colors = set(map(tuple, p[strong & ~mask[y, a:b], :3].tolist()))
-                        print(
-                            f"MAC PROBE: y={y} unmasked colours {sorted(colors)[:18]}"
-                        )
-            if stage.transcript is not None:
-                for item, rect in stage.transcript.list.placed:
-                    print(f"MAC PROBE: placed line {item.key} bounds {rect.getRect()}")
-        return found
-
-    monkeypatch.setattr(drive.Stage, "inked", observe)
     frames = replay(LINKED, "transcript+links")
     assert _rows(frames, "finished")
     assert not any(row.bars for frame in frames for row in frame.rows)

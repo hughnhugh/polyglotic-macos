@@ -55,6 +55,8 @@ wider."""
 FONT_PX = 21.0
 """The text size the band is measured at (`caption_layout._link_bars`
 scales a bar by the font's px over this)."""
+GLYPH_EDGE_PX = 1
+"""Raster pixels to cover hinting at the top and sides of a glyph box."""
 
 
 @dataclass(frozen=True)
@@ -203,8 +205,8 @@ def read(image: QImage, frame: Frame, shapes: Sequence[Shape]) -> Frame:
     glyphs = np.zeros((height, width), dtype=bool)
     for shape in shapes:
         for left, top, right, bottom in shape.boxes:
-            y0, y1 = _span(top, bottom, height)
-            x0, x1 = _span(left, right, width)
+            y0, y1 = _span(top - GLYPH_EDGE_PX, bottom, height)
+            x0, x1 = _span(left - GLYPH_EDGE_PX, right + GLYPH_EDGE_PX, width)
             glyphs[y0:y1, x0:x1] = True
     rows = []
     for row, shape in zip(frame.rows, shapes, strict=True):

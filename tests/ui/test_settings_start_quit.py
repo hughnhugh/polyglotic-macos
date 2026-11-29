@@ -141,27 +141,3 @@ def test_a_changed_migration_default_breaks_the_start_snapshot(
 
     with pytest.raises(pytest.fail.Exception, match='"show_pace": true'):
         assert_matches_snapshot(settings_at_start_and_quit(qapp))
-
-
-def test_probe_legacy_policy(
-    qapp: QApplication, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    from PySide6.QtCore import QObject
-
-    class QuitTrace(QObject):
-        def eventFilter(self, watched: QObject, event: QEvent) -> bool:
-            if event.type() == QEvent.Type.Quit:
-                print(
-                    f"MAC PROBE: Quit delivered at loop level {qapp.thread().loopLevel()}"
-                )
-            return False
-
-    qapp.setQuitOnLastWindowClosed(True)
-    monkeypatch.setattr(qapp, "setQuitOnLastWindowClosed", lambda enabled: None)
-    qapp.lastWindowClosed.connect(lambda: print("MAC PROBE: last window closed"))
-    trace = QuitTrace()
-    qapp.installEventFilter(trace)
-    with pytest.raises(
-        AssertionError, match="shutdown stopped the shared application's next loop"
-    ):
-        start_and_quit(qapp, {})
