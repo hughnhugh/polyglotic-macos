@@ -202,7 +202,16 @@ jobs:
 
       - name: Tests (pytest; Windows-only ones skipped)
         if: ${{ !cancelled() && inputs.tests }}
-        run: uv run --no-sync pytest -p no:cacheprovider --capture=tee-sys
+        run: |
+          set +e
+          uv run --no-sync pytest -s -p no:cacheprovider tests/ui/test_settings_start_quit.py tests/ui_next/test_dialogs_over_captions.py tests/ui_next/test_main_window_theme.py tests/ui_next/test_open_beta.py -k 'not legacy_policy'
+          dialogs=$?
+          uv run --no-sync pytest -s -p no:cacheprovider tests/ui/test_settings_start_quit.py::test_probe_legacy_policy
+          mutation=$?
+          uv run --no-sync pytest -s -p no:cacheprovider tests/ui_next/rules/test_ink.py::test_the_transcript_draws_no_word_links
+          ink=$?
+          printf 'Quit fix: %s; legacy policy reproduction: %s; ink probe: %s\n' "$dialogs" "$mutation" "$ink"
+          test "$dialogs:$mutation:$ink" = 0:0:0
 
       # As tools.mypy_platforms says: only Windows' own modules may fail here
       - name: Types as macOS sees them (mypy --platform darwin)

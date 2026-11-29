@@ -18,7 +18,6 @@ import os
 import re
 import sys
 import threading
-import traceback
 from collections.abc import Generator, Iterator
 from pathlib import Path
 
@@ -135,34 +134,6 @@ def pytest_report_header(config: pytest.Config) -> list[str]:
 def pytest_runtest_call(item: pytest.Item) -> Generator[None, object, object]:
     """A test that reads a CI workflow is skipped in a copy without them,
     not failed: the file it asks for was left out on purpose."""
-    from PySide6.QtCore import QCoreApplication, QEventLoop, QTimer
-
-    app = QCoreApplication.instance()
-    if app is not None and not app.property("probe_quit"):
-        app.setProperty("probe_quit", True)
-
-        def quit_trace() -> None:
-            print(f"MAC PROBE: aboutToQuit at level {app.thread().loopLevel()}")
-            traceback.print_stack(limit=12)
-
-        app.aboutToQuit.connect(quit_trace)
-    if app is not None and item.path.name in {
-        "test_dialogs_over_captions.py",
-        "test_ink.py",
-        "test_main_window_theme.py",
-        "test_main_wiring.py",
-        "test_next_interface_transcripts.py",
-        "test_open_beta.py",
-        "test_settings_start_quit.py",
-    }:
-        loop = QEventLoop()
-        timer = QTimer(loop, singleShot=True, interval=0)
-        timer.timeout.connect(loop.quit)
-        timer.start()
-        outcome = loop.exec()
-        timer.stop()
-        if outcome != 0:
-            print(f"MAC PROBE: local event loop returned {outcome} in {item.nodeid}")
     try:
         return (yield)
     except FileNotFoundError as error:
