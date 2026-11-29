@@ -56,6 +56,8 @@ from polyglotic_desktop.ui_next.lookup_card import (
     _font,
     _meanings,
     _Painted,
+    _sense_text,
+    dialect_name,
     dictionary_out,
 )
 from polyglotic_desktop.ui_next.views.caption_window import CaptionLook, Notice
@@ -81,6 +83,35 @@ def test_machine_label_is_quieter_and_smaller_than_its_meaning(
     assert label.format.foreground().color() == QColor(FAINT)
     assert label.start == len("1. 学习 ")
     assert label.length == len("· Machine-made")
+
+
+def test_lookup_card_shows_short_dialect_label_on_dialect_senses(
+    qapp: QApplication,
+) -> None:
+    from polyglotic_desktop.ports.word_classes import WordClass
+
+    assert dialect_name("arz") == "Egyptian"
+    assert dialect_name("ajp") == "Levantine"
+    assert dialect_name("apc") == "Levantine"
+    assert dialect_name("afb") == "Gulf"
+    assert dialect_name("acw") == "Hijazi"
+    assert dialect_name("ary") == "Moroccan"
+    assert dialect_name("aeb") == "Tunisian"
+    assert dialect_name("") == ""
+
+    assert _sense_text(DictionarySense("not", None, "arz")) == "Egyptian · not"
+    assert (
+        _sense_text(DictionarySense("cat", (WordClass.NOUN,), "ary"))
+        == "Moroccan · Noun · cat"
+    )
+    painted = _Painted(320)
+    LookupCard._definitions(
+        painted,
+        (DictionarySense("I want", (WordClass.VERB,), "ajp"),),
+        _font(13),
+        numbered=True,
+    )
+    assert painted.blocks[0].layout.text() == "1. Levantine · Verb · I want"
 
 
 class Keys:

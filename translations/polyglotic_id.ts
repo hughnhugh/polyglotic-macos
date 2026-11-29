@@ -115,6 +115,21 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/account_page.py"/>
+        <source>Your purchase</source>
+        <translation type="unfinished">Your purchase</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/account_page.py"/>
+        <source>Cancel your subscription</source>
+        <translation type="unfinished">Cancel your subscription</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/account_page.py"/>
+        <source>Withdraw from a purchase</source>
+        <translation type="unfinished">Withdraw from a purchase</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/account_page.py"/>
         <source>Feedback</source>
         <translation>Masukan</translation>
     </message>
@@ -153,8 +168,8 @@
     <name>CallNotice</name>
     <message>
         <location filename="../src/polyglotic_desktop/main.py"/>
-        <source>In some places everyone on a call has to agree before it&apos;s captioned. Tell the people you&apos;re talking with.</source>
-        <translation>Di beberapa tempat, semua peserta panggilan harus setuju sebelum subtitle dibuat. Beri tahu lawan bicaramu.</translation>
+        <source>In some places, everyone in a conversation has to agree before it&apos;s captioned. Tell the people you&apos;re talking with.</source>
+        <translation type="unfinished">Di beberapa tempat, semua peserta percakapan harus setuju sebelum subtitle dibuat. Beri tahu lawan bicaramu.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/main.py"/>
@@ -782,6 +797,26 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Saved sentences</source>
+        <translation type="unfinished">Kalimat tersimpan</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Open Saved sentences on the Words page</source>
+        <translation type="unfinished">Buka Kalimat tersimpan di halaman Kata</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Open Polyglotic</source>
+        <translation type="unfinished">Buka Polyglotic</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Open the main window</source>
+        <translation type="unfinished">Buka jendela utama</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
         <source>Join windows</source>
         <translation>Gabungkan jendela</translation>
     </message>
@@ -857,6 +892,16 @@
         <source>You: {now} words a minute, average {average}</source>
         <extracomment>Accessible name and tooltip for your own speaking pace row (microphone icon).</extracomment>
         <translation>Kamu: {now} kata per menit, rata-rata {average}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Copy</source>
+        <translation type="unfinished">Salin</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Copy with time and language</source>
+        <translation type="unfinished">Salin dengan waktu dan bahasa</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
@@ -1188,8 +1233,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/colour_controls.py"/>
-        <source>Dark text on cream: for bright rooms, light apps, documents and calls.</source>
-        <translation>Teks gelap di krem: untuk ruangan terang, aplikasi terang, dokumen, dan panggilan.</translation>
+        <source>Dark text on cream: for bright rooms, light apps and documents.</source>
+        <translation type="unfinished">Teks gelap di krem: untuk ruangan terang, aplikasi terang, dokumen,.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/colour_controls.py"/>
@@ -1213,8 +1258,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/colour_controls.py"/>
-        <source>Dark ink on cream, a little crisper, readings in grey, Chinese in a textbook&apos;s handwriting: for bright rooms, light apps and calls.</source>
-        <translation>Tinta gelap di atas krem, sedikit lebih tajam, bacaan abu-abu, bahasa Tionghoa dengan tulisan tangan buku pelajaran: untuk ruangan terang, aplikasi terang, dan panggilan.</translation>
+        <source>Dark ink on cream, a little crisper, readings in grey, Chinese in a textbook&apos;s handwriting: for bright rooms, light apps and documents.</source>
+        <translation type="unfinished">Tinta gelap di atas krem, sedikit lebih tajam, bacaan abu-abu, bahasa Tionghoa dengan tulisan tangan buku pelajaran: untuk ruangan terang, aplikasi terang,.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/colour_controls.py"/>
@@ -1371,8 +1416,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
-        <source>You choose - each stays off unless you turn it on:</source>
-        <translation>Kamu yang memilih - semuanya mati sampai kamu menyalakannya:</translation>
+        <source>You choose what to share:</source>
+        <translation>Anda memilih apa yang akan dibagikan:</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
@@ -1381,8 +1426,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
-        <source>How you use the app: how long you listen, how quickly captions appear, how many words you look up, and which well-known app you listen to most (like Discord, Zoom or Chrome). Never the words themselves, never audio, never the name of any other app.</source>
-        <translation>Cara kamu memakai aplikasi: berapa lama kamu mendengarkan, seberapa cepat subtitle muncul, berapa banyak kata yang kamu cari, dan aplikasi terkenal mana yang paling sering kamu dengarkan (seperti Discord, Zoom, atau Chrome). Tidak pernah katanya sendiri, tidak pernah audio, tidak pernah nama aplikasi lain.</translation>
+        <source>How you use the app: how long you listen, how quickly captions appear, how many words you look up, and which well-known app you listen to most (like Chrome, Spotify or Steam). Never the words themselves, never audio, never the name of any other app.</source>
+        <translation type="unfinished">Cara kamu memakai aplikasi: berapa lama kamu mendengarkan, seberapa cepat subtitle muncul, berapa banyak kata yang kamu cari, dan aplikasi terkenal mana yang paling sering kamu dengarkan (seperti Chrome, Spotify, atau Steam). Tidak pernah katanya sendiri, tidak pernah audio, tidak pernah nama aplikasi lain.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
@@ -1408,6 +1453,16 @@
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
         <source>Daily counts of how often you heard each dictionary word - no sentences, no times of day, nothing from your own mic. They help us improve levels and word suggestions. Your counts stay on this Mac either way.</source>
         <translation>Hitungan harian berapa kali kamu mendengar tiap kata kamus - tanpa kalimat, tanpa jam, tanpa apa pun dari mikrofonmu. Ini membantu kami memperbaiki level dan saran kata. Hitunganmu tetap di Mac ini apa pun pilihannya.</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/consent.py"/>
+        <source>Help improve the dictionaries</source>
+        <translation type="unfinished">Help improve the dictionaries</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/consent.py"/>
+        <source>Rare words we miss. No names, numbers or links, never tied to you.</source>
+        <translation type="unfinished">Share rare words our dictionaries miss. Names, numbers, emails and links are left out, and words are never tied to you.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
@@ -1486,6 +1541,39 @@
         <location filename="../src/polyglotic_desktop/ui_next/copying.py"/>
         <source>Saved</source>
         <translation>Tersimpan</translation>
+    </message>
+</context>
+<context>
+    <name>CrashOffer</name>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Polyglotic closed unexpectedly</source>
+        <translation type="unfinished">Polyglotic tertutup secara tak terduga</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Polyglotic closed unexpectedly last time. Send the crash details to help fix it?</source>
+        <translation type="unfinished">Polyglotic tertutup secara tak terduga terakhir kali. Kirim detail crash untuk membantu memperbaikinya?</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>See what&apos;s sent</source>
+        <translation type="unfinished">Lihat yang dikirim</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Don&apos;t send</source>
+        <translation type="unfinished">Jangan kirim</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Send</source>
+        <translation type="unfinished">Kirim</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Hide what&apos;s sent</source>
+        <translation type="unfinished">Sembunyikan yang dikirim</translation>
     </message>
 </context>
 <context>
@@ -3056,18 +3144,18 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>With one app added on Home, turn on Also caption everything else the PC plays: everything except that app gets a caption window of its own, labelled Everything else - a call in one window, the game or video in the other, nothing in both. Windows can leave out only one app, so it&apos;s there with one app at a time (Windows 11).</source>
-        <translation>Dengan satu aplikasi ditambahkan di Beranda, nyalakan Juga beri subtitle semua yang lain yang diputar PC: semua kecuali aplikasi itu punya jendela subtitle sendiri, berlabel Semua yang lain - panggilan di satu jendela, game atau video di jendela lain, tanpa tumpang tindih. Windows hanya bisa mengecualikan satu aplikasi, jadi ini berlaku untuk satu aplikasi sekaligus (Windows 11).</translation>
+        <source>With one app added on Home, turn on Also caption everything else the PC plays: everything except that app gets a caption window of its own, labelled Everything else - a conversation in one window, the game or video in the other, nothing in both. Windows can leave out only one app, so it&apos;s there with one app at a time (Windows 11).</source>
+        <translation type="unfinished">Dengan satu aplikasi ditambahkan di Beranda, nyalakan Juga beri subtitle semua yang lain yang diputar PC: semua kecuali aplikasi itu punya jendela subtitle sendiri, berlabel Semua yang lain - percakapan di satu jendela, game atau video di jendela lain, tanpa tumpang tindih. Windows hanya bisa mengecualikan satu aplikasi, jadi ini berlaku untuk satu aplikasi sekaligus (Windows 11).</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>With one app added on Home, turn on Also caption everything else the Mac plays: everything except that app gets a caption window of its own, labelled Everything else - a call in one window, the game or video in the other, nothing in both. It&apos;s there with one app at a time.</source>
-        <translation>Dengan satu aplikasi ditambahkan di Beranda, nyalakan Juga beri subtitle semua yang lain yang diputar Mac: semua kecuali aplikasi itu punya jendela subtitle sendiri, berlabel Semua yang lain - panggilan di satu jendela, game atau video di jendela lain, tanpa tumpang tindih. Ini berlaku untuk satu aplikasi sekaligus.</translation>
+        <source>With one app added on Home, turn on Also caption everything else the Mac plays: everything except that app gets a caption window of its own, labelled Everything else - a conversation in one window, the game or video in the other, nothing in both. It&apos;s there with one app at a time.</source>
+        <translation type="unfinished">Dengan satu aplikasi ditambahkan di Beranda, nyalakan Juga beri subtitle semua yang lain yang diputar Mac: semua kecuali aplikasi itu punya jendela subtitle sendiri, berlabel Semua yang lain - percakapan di satu jendela, game atau video di jendela lain, tanpa tumpang tindih. Ini berlaku untuk satu aplikasi sekaligus.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>With one app added on Home, turn on Also caption everything else the PC plays: everything except that app gets a caption window of its own, labelled Everything else - a call in one window, the game or video in the other, nothing in both. It&apos;s there with one app at a time.</source>
-        <translation>Dengan satu aplikasi ditambahkan di Beranda, nyalakan Juga beri subtitle semua yang lain yang diputar PC: semua kecuali aplikasi itu punya jendela subtitle sendiri, berlabel Semua yang lain - panggilan di satu jendela, game atau video di jendela lain, tanpa tumpang tindih. Ini berlaku untuk satu aplikasi sekaligus.</translation>
+        <source>With one app added on Home, turn on Also caption everything else the PC plays: everything except that app gets a caption window of its own, labelled Everything else - a conversation in one window, the game or video in the other, nothing in both. It&apos;s there with one app at a time.</source>
+        <translation type="unfinished">Dengan satu aplikasi ditambahkan di Beranda, nyalakan Juga beri subtitle semua yang lain yang diputar PC: semua kecuali aplikasi itu punya jendela subtitle sendiri, berlabel Semua yang lain - percakapan di satu jendela, game atau video di jendela lain, tanpa tumpang tindih. Ini berlaku untuk satu aplikasi sekaligus.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
@@ -3251,29 +3339,25 @@
         <source>What we keep</source>
         <translation>Yang kami simpan</translation>
     </message>
-    <message numerus="yes">
+    <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>Only speech leaves this PC: our server turns it into captions and translations, and never stores the audio, the captions or the translations. This PC holds the last %Ln minute(s) of each app&apos;s finished speech in memory, and sends it again only when you ask. Your transcript never leaves this PC, and it&apos;s gone when you quit Polyglotic unless you save it. We keep your account, your minutes, a record of each session (never what was said or the app&apos;s name) and the dictionary words you look up, save or mark - never the sentence around them. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share), and you can delete your learning data on Account. The privacy notice, below, says it all.</source>
-        <translation>
-            <numerusform>Hanya ucapan yang keluar dari PC ini: server kami mengubahnya jadi subtitle dan terjemahan, dan tidak pernah menyimpan audio, subtitle, atau terjemahannya. PC ini menyimpan %Ln menit ucapan selesai terakhir dari tiap aplikasi di memori, dan hanya mengirimnya ulang kalau kamu minta. Transkripmu tidak pernah keluar dari PC ini, dan hilang saat kamu keluar dari Polyglotic kecuali kamu menyimpannya. Kami menyimpan akunmu, menitmu, catatan tiap sesi (tidak pernah isi ucapan atau nama aplikasinya) dan kata kamus yang kamu cari, simpan, atau tandai - tidak pernah kalimat di sekitarnya. Statistik penggunaan dan hitungan kata hanya dibagikan kalau kamu menyalakannya (Akun &gt; Pilih yang dibagikan), dan kamu bisa menghapus data belajarmu di Akun. Pemberitahuan privasi, di bawah, menjelaskan semuanya.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>Only speech leaves this Mac: our server turns it into captions and translations, and never stores the audio, the captions or the translations. This Mac holds the last %Ln minute(s) of each app&apos;s finished speech in memory, and sends it again only when you ask. Your transcript never leaves this Mac, and it&apos;s gone when you quit Polyglotic unless you save it. We keep your account, your minutes, a record of each session (never what was said or the app&apos;s name) and the dictionary words you look up, save or mark - never the sentence around them. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share), and you can delete your learning data on Account. The privacy notice, below, says it all.</source>
-        <translation>
-            <numerusform>Hanya ucapan yang keluar dari Mac ini: server kami mengubahnya jadi subtitle dan terjemahan, dan tidak pernah menyimpan audio, subtitle, atau terjemahannya. Mac ini menyimpan %Ln menit ucapan selesai terakhir dari tiap aplikasi di memori, dan hanya mengirimnya ulang kalau kamu minta. Transkripmu tidak pernah keluar dari Mac ini, dan hilang saat kamu keluar dari Polyglotic kecuali kamu menyimpannya. Kami menyimpan akunmu, menitmu, catatan tiap sesi (tidak pernah isi ucapan atau nama aplikasinya) dan kata kamus yang kamu cari, simpan, atau tandai - tidak pernah kalimat di sekitarnya. Statistik penggunaan dan hitungan kata hanya dibagikan kalau kamu menyalakannya (Akun &gt; Pilih yang dibagikan), dan kamu bisa menghapus data belajarmu di Akun. Pemberitahuan privasi, di bawah, menjelaskan semuanya.</numerusform>
-        </translation>
+        <source>Only speech leaves this PC. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this PC until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share). The privacy notice has the rest.</source>
+        <translation type="unfinished">Hanya ucapan yang keluar dari PC ini. Server kami mengubahnya menjadi subtitle dan terjemahan serta tidak menyimpan hasilnya atau audio. Transkrip tetap di PC ini sampai kamu keluar, kecuali kamu menyimpannya. Kami menyimpan akunmu, menitmu, catatan setiap sesi (tidak pernah isi ucapan), dan kata yang kamu cari, simpan, atau tandai. Statistik penggunaan dan jumlah kata hanya dibagikan jika kamu mengaktifkannya (Akun &gt; Pilih yang dibagikan). Selebihnya ada di pemberitahuan privasi.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>Captioning a call</source>
-        <translation>Membuat subtitle panggilan</translation>
+        <source>Only speech leaves this Mac. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this Mac until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share). The privacy notice has the rest.</source>
+        <translation type="unfinished">Hanya ucapan yang keluar dari Mac ini. Server kami mengubahnya menjadi subtitle dan terjemahan serta tidak menyimpan hasilnya atau audio. Transkrip tetap di Mac ini sampai kamu keluar, kecuali kamu menyimpannya. Kami menyimpan akunmu, menitmu, catatan setiap sesi (tidak pernah isi ucapan), dan kata yang kamu cari, simpan, atau tandai. Statistik penggunaan dan jumlah kata hanya dibagikan jika kamu mengaktifkannya (Akun &gt; Pilih yang dibagikan). Selebihnya ada di pemberitahuan privasi.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>In some places everyone on a call has to agree before it&apos;s captioned. Tell the people you&apos;re talking with.</source>
-        <translation>Di beberapa tempat, semua peserta panggilan harus setuju sebelum subtitle dibuat. Beri tahu lawan bicaramu.</translation>
+        <source>Captioning other people</source>
+        <translation type="unfinished">Membuat subtitle percakapan</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
+        <source>In some places, everyone in a conversation has to agree before it&apos;s captioned. Tell the people you&apos;re talking with.</source>
+        <translation type="unfinished">Di beberapa tempat, semua peserta percakapan harus setuju sebelum subtitle dibuat. Beri tahu lawan bicaramu.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
@@ -4069,23 +4153,23 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
-        <source>Everything the PC plays is captioned - a call&apos;s voices too. To caption one app instead, choose it below.</source>
-        <translation>Semua yang diputar PC diberi subtitle - termasuk suara dalam panggilan. Untuk memberi subtitle satu aplikasi saja, pilih di bawah.</translation>
+        <source>Everything the PC plays is captioned. To caption one app instead, choose it below.</source>
+        <translation type="unfinished">Semua yang diputar PC diberi teks. Untuk memberi teks pada satu aplikasi saja, pilih di bawah.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
-        <source>Everything the Mac plays is captioned - a call&apos;s voices too. To caption one app instead, choose it below.</source>
-        <translation>Semua yang diputar Mac diberi subtitle - termasuk suara dalam panggilan. Untuk memberi subtitle satu aplikasi saja, pilih di bawah.</translation>
+        <source>Everything the Mac plays is captioned. To caption one app instead, choose it below.</source>
+        <translation type="unfinished">Semua yang diputar Mac diberi teks. Untuk memberi teks pada satu aplikasi saja, pilih di bawah.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
-        <source>Everything the PC plays is captioned - a call&apos;s voices too.</source>
-        <translation>Semua yang diputar PC diberi subtitle - termasuk suara dalam panggilan.</translation>
+        <source>Everything the PC plays is captioned.</source>
+        <translation type="unfinished">Semua yang diputar PC diberi teks.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
-        <source>Everything the Mac plays is captioned - a call&apos;s voices too.</source>
-        <translation>Semua yang diputar Mac diberi subtitle - termasuk suara dalam panggilan.</translation>
+        <source>Everything the Mac plays is captioned.</source>
+        <translation type="unfinished">Semua yang diputar Mac diberi teks.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
@@ -4935,6 +5019,31 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>Off</source>
+        <translation>Mati</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>A few per caption</source>
+        <translation type="unfinished">Beberapa per teks layar</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>Every new word</source>
+        <translation type="unfinished">Setiap kata baru</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>Word introductions (experimental)</source>
+        <translation type="unfinished">Pengenalan kata (eksperimental)</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>Highlight likely new words in finished captions.</source>
+        <translation type="unfinished">Sorot kata yang kemungkinan baru dalam teks layar yang sudah selesai.</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
         <source>New captions stay bright</source>
         <translation>Subtitle baru tetap terang</translation>
     </message>
@@ -5152,11 +5261,6 @@
         <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
         <source>&quot;You&quot; over what you say: as usual, in a badge, or not shown.</source>
         <translation>Label &quot;Kamu&quot; di atas ucapanmu bisa tampil seperti biasa, dalam lencana, atau disembunyikan.</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
-        <source>Off</source>
-        <translation>Mati</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
@@ -5624,18 +5728,18 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>CC-CEDICT, with pinyin. Lookups, your level, word introductions, the words you hear and save, and an Anki deck.</source>
-        <translation>CC-CEDICT, dengan pinyin. Pencarian kata, levelmu, pengenalan kata, kata yang kamu dengar dan simpan, dan dek Anki.</translation>
+        <source>CC-CEDICT, with pinyin. Lookups, your level, the words you hear and save, and an Anki deck.</source>
+        <translation type="unfinished">CC-CEDICT, dengan pinyin. Pencarian kata, levelmu, kata yang kamu dengar dan simpan, dan dek Anki.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>ECDICT, with meanings in Chinese. Lookups, your level, word introductions, the words you hear and save, and an Anki deck.</source>
-        <translation>ECDICT, dengan arti dalam bahasa Tionghoa. Pencarian kata, levelmu, pengenalan kata, kata yang kamu dengar dan simpan, dan dek Anki.</translation>
+        <source>ECDICT, with meanings in Chinese. Lookups, your level, the words you hear and save, and an Anki deck.</source>
+        <translation type="unfinished">ECDICT, dengan arti dalam bahasa Tionghoa. Pencarian kata, levelmu, kata yang kamu dengar dan simpan, dan dek Anki.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>From open data, meanings not checked by a person. Lookups, your level, word introductions, the words you hear and save, and an Anki deck.</source>
-        <translation>Dari data terbuka, arti belum diperiksa manusia. Pencarian kata, levelmu, pengenalan kata, kata yang kamu dengar dan simpan, dan dek Anki.</translation>
+        <source>From open data, meanings not checked by a person. Lookups, your level, the words you hear and save, and an Anki deck.</source>
+        <translation type="unfinished">Dari data terbuka, arti belum diperiksa manusia. Pencarian kata, levelmu, kata yang kamu dengar dan simpan, dan dek Anki.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -5674,8 +5778,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Captions and translation work; there are no lookups or word introductions yet. We&apos;ll add a dictionary when one passes our check.</source>
-        <translation>Subtitle dan terjemahan berfungsi; belum ada pencarian kata atau pengenalan kata. Kami akan menambahkan kamus saat ada yang lolos pemeriksaan kami.</translation>
+        <source>Captions and translation work; there are no lookups yet. We&apos;ll add a dictionary when one passes our check.</source>
+        <translation type="unfinished">Subtitle dan terjemahan berfungsi; belum ada pencarian kata. Kami akan menambahkan kamus saat ada yang lolos pemeriksaan kami.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -5893,8 +5997,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Choose what you&apos;re learning and which new words captions highlight. Your level estimates the words you know. Captions and translation work in every language without these choices.</source>
-        <translation>Pilih bahasa yang kamu pelajari dan kata baru yang ingin disorot di subtitle. Levelmu membantu memperkirakan kata yang kamu kenal. Subtitle dan terjemahan tetap berfungsi untuk semua bahasa.</translation>
+        <source>Choose what you&apos;re learning and set your level. Your level estimates the words you know. Captions and translation work in every language without these choices.</source>
+        <translation type="unfinished">Pilih yang sedang Anda pelajari dan atur tingkat Anda. Tingkat Anda memperkirakan kata yang Anda ketahui. Teks layar dan terjemahan berfungsi dalam setiap bahasa tanpa pilihan ini.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -5903,8 +6007,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>None yet. Pick one above for lookups, your level and word introductions.</source>
-        <translation>Belum ada. Pilih bahasa di atas untuk melihat arti kata, mengatur level, dan mengenal kata baru.</translation>
+        <source>None yet. Pick one above for lookups and your level.</source>
+        <translation type="unfinished">Belum ada. Pilih bahasa di atas untuk melihat arti kata dan mengatur level.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -5920,36 +6024,6 @@
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
         <source>Add language</source>
         <translation>Tambah bahasa</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Word introductions</source>
-        <translation>Pengenalan kata</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Choose how many likely new words captions highlight. Your level provides the estimate; click a word to correct it.</source>
-        <translation>Pilih berapa banyak kata yang kemungkinan baru bagimu untuk disorot. Perkiraan ini memakai levelmu. Klik kata untuk mengoreksi statusnya.</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>A few</source>
-        <translation>Beberapa</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Every new word</source>
-        <translation>Semua kata baru</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Dotted yellow marks a new word; dashed green marks one in your deck. A saved word uses its category&apos;s colour. Marks appear only on finished captions in a language you&apos;re learning.</source>
-        <translation>Garis titik-titik kuning menandai kata baru, garis putus-putus hijau menandai kata di dekmu. Kata tersimpan memakai warna kategorinya. Tanda hanya muncul di subtitle final dalam bahasa yang kamu pelajari.</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>After you hear a word a few times, it appears under Repeated words on the Words page. Add it to your deck there or from its lookup to include it in your next Anki export.</source>
-        <translation>Setelah beberapa kali kamu dengar, kata muncul di Kata yang sering terdengar pada halaman Kata. Tambahkan ke dek dari sana atau dari kartu kata agar ikut dalam ekspor Anki berikutnya.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -6167,6 +6241,11 @@
         <location filename="../src/polyglotic_desktop/ui_next/pack_row.py"/>
         <source>On this Mac: version {version}, {size}.</source>
         <translation>Di Mac ini: versi {version}, {size}.</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/pack_row.py"/>
+        <source>AI voice</source>
+        <translation type="unfinished">AI voice</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/pack_row.py"/>
@@ -6489,6 +6568,42 @@
     <name>LookupCard</name>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Egyptian</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">Mesir</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Levantine</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">Levant</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Gulf</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">Teluk</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Hijazi</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">Hijaz</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Moroccan</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">Maroko</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Tunisian</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">Tunisia</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
         <source>{classes} · {gloss}</source>
         <translation>{classes} · {gloss}</translation>
     </message>
@@ -6623,6 +6738,11 @@
         <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
         <source>Translated by a machine, not yet checked by a person</source>
         <translation>Terjemahan mesin yang belum diperiksa manusia</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>AI voice</source>
+        <translation type="unfinished">AI voice</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
@@ -7164,6 +7284,11 @@
         <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
         <source>Send code</source>
         <translation>Kirim kode</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
+        <source>I confirm that I am at least {age} years old.</source>
+        <translation type="unfinished">I confirm that I am at least {age} years old.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
@@ -7854,8 +7979,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/panels.py"/>
-        <source>A small syllable over each Cantonese character, its tone as a raised number (hai⁶), from the Cantonese dictionary - once you learn Cantonese and its dictionary is here.</source>
-        <translation>Suku kata kecil di atas setiap karakter Kanton, nadanya sebagai angka kecil di atas (hai⁶), dari kamus bahasa Kanton - begitu kamu belajar bahasa Kanton dan kamusnya sudah ada.</translation>
+        <source>A small syllable over each Cantonese character, its tone as a raised number (hai⁶), from the Cantonese dictionary - once its dictionary is here.</source>
+        <translation type="unfinished">Suku kata kecil di atas setiap karakter Kanton, nadanya sebagai angka kecil di atas (hai⁶), dari kamus bahasa Kanton - begitu kamusnya sudah ada.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/panels.py"/>
@@ -7884,8 +8009,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/panels.py"/>
-        <source>An accent over the stressed vowel of each Russian word (молоко́), from the Russian dictionary - none where the dictionary has a word stressed two ways (ру́ки, руки́): its card shows both. Once you learn Russian and its dictionary is here.</source>
-        <translation>Tanda aksen di atas vokal bertekanan setiap kata bahasa Rusia (молоко́), dari kamus bahasa Rusia - tidak ada jika kamus memberi tekanan dua cara pada sebuah kata (ру́ки, руки́): kartunya menunjukkan keduanya. Begitu kamu belajar bahasa Rusia dan kamusnya sudah ada.</translation>
+        <source>An accent over the stressed vowel of each Russian word (молоко́), from the Russian dictionary - none where the dictionary has a word stressed two ways (ру́ки, руки́): its card shows both. Shows once the Russian dictionary is here.</source>
+        <translation type="unfinished">Tanda aksen di atas vokal bertekanan setiap kata bahasa Rusia (молоко́), dari kamus bahasa Rusia - tidak ada jika kamus memberi tekanan dua cara pada sebuah kata (ру́ки, руки́): kartunya menunjukkan keduanya. Muncul begitu kamus bahasa Rusia sudah ada.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/panels.py"/>
@@ -8207,8 +8332,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/preset_popover.py"/>
-        <source>Calls and chats: your speech too</source>
-        <translation>Panggilan dan obrolan: suaramu juga</translation>
+        <source>Conversations: your speech too</source>
+        <translation type="unfinished">Percakapan dan obrolan: suaramu juga</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/preset_popover.py"/>
@@ -8927,6 +9052,16 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Play</source>
+        <translation>Play</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Play saved sentence aloud</source>
+        <translation>Play saved sentence aloud</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
         <source>Move to…</source>
         <translation>Pindahkan ke…</translation>
     </message>
@@ -8962,6 +9097,16 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Newest first</source>
+        <translation type="unfinished">Terbaru dahulu</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Oldest first</source>
+        <translation type="unfinished">Terlama dahulu</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
         <source>Filter by saved word</source>
         <translation>Saring menurut kata tersimpan</translation>
     </message>
@@ -8984,6 +9129,16 @@
         <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
         <source>All saved words</source>
         <translation>Semua kata tersimpan</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Stop saved sentence</source>
+        <translation>Stop saved sentence</translation>
     </message>
 </context>
 <context>
@@ -10057,6 +10212,16 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/transcript_window.py"/>
+        <source>Unsave caption</source>
+        <translation type="unfinished">Hapus subtitle tersimpan</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/transcript_window.py"/>
+        <source>Save caption</source>
+        <translation type="unfinished">Simpan subtitle</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/transcript_window.py"/>
         <source>{app} - shows my speech</source>
         <translation>{app} - menampilkan suaraku</translation>
     </message>
@@ -10519,6 +10684,11 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
+        <source>Check connection</source>
+        <translation type="unfinished">Check connection</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Use a code</source>
         <translation>Gunakan kode</translation>
     </message>
@@ -10581,6 +10751,21 @@
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Restore purchase</source>
         <translation>Pulihkan pembelian</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
+        <source>Checking the caption connection…</source>
+        <translation type="unfinished">Checking the caption connection…</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
+        <source>Captions can reach our server from here.</source>
+        <translation type="unfinished">Captions can reach our server from here.</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
+        <source>Captions can’t reach our server from here.</source>
+        <translation type="unfinished">Captions can’t reach our server from here.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
@@ -11079,6 +11264,16 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
+        <source>Stop</source>
+        <translation>Hentikan</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
+        <source>Play</source>
+        <translation>Play</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
         <source>Remove</source>
         <translation>Hapus</translation>
     </message>
@@ -11101,6 +11296,11 @@
         <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
         <source>Move to another category</source>
         <translation>Pindahkan ke kategori lain</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
+        <source>Play aloud</source>
+        <translation>Play aloud</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
@@ -11374,6 +11574,11 @@
         <location filename="../src/polyglotic_desktop/ui_next/words_page.py"/>
         <source>Anki import help</source>
         <translation>Bantuan impor ke Anki</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/words_page.py"/>
+        <source>Saved sentences</source>
+        <translation type="unfinished">Kalimat tersimpan</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/words_page.py"/>

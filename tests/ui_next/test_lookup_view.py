@@ -110,6 +110,9 @@ class Learner:
     def is_basic(self, language: str | None) -> bool:
         return language in self.basic
 
+    def pack_of(self, language: str | None) -> BasicDictionary | None:
+        return self.basic.get(language or "")
+
     def knowledge_of(self, language: str | None) -> Knowledge | None:
         if language in self.basic:
             return Knowledge.by_line(UNKNOWN_LEVEL_LINKS_FROM)

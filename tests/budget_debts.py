@@ -61,6 +61,30 @@ DEBTS: tuple[Debt, ...] = (
             " criteria of the first milestone: the hot paint path)"
         ),
     ),
+    Debt(
+        test=(
+            "tests/ui_next/test_reading_lines_shown.py::"
+            "test_a_resize_step_with_pinyin_is_within_a_frame[run-on]"
+        ),
+        budget=budgets.FRAME,
+        # 10 ms: 1.25 times the budget; 15 % over gpubox's worst median
+        # (8.7, before #1371) and 19 % over its worst since (8.4)
+        ceiling_ms=10.0,
+        measured=(
+            "median 8.1 and 8.4 ms (longest 9.7 and 9.3) on gpubox's Windows"
+            " runner on the 0.1.14 train 2026-11-29 (run 46236274496, the PC"
+            " 0% busy), after #1371 cut a probe from each step; 8.7 before it"
+            " (run 46222821597); 12.10 to 10.99 ms on GitHub's Windows. The"
+            " cause is 1010's quieter labels (cf595a685, 1d79bc62c,"
+            " 927ee58e1): shorter captions that run on, so a step lays out"
+            " 10.8 captions and composes 19.4 against main's 9.8 and 13.0"
+        ),
+        milestone="M1",
+        source=(
+            "polyglotic-hq 1108 (the 0.1.14 train; Claude's yes, 2026-11-29);"
+            " 933 ADR-015 (the display's debts: the hot paint path, display-4)"
+        ),
+    ),
 )
 """Every debt. Adding one is a reviewed change; each names its source."""
 

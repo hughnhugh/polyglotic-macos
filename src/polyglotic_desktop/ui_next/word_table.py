@@ -118,13 +118,21 @@ class Column(StrEnum):
     KNOWN = "known"  # Known
     STATUS = "status"  # the word's status: a menu of the others
     CATEGORY = "category"  # a saved word's category: a menu of the others
+    PLAY = "play"  # say a saved word aloud
     REMOVE = "remove"  # remove from the saved words
 
 
 ROOT = QModelIndex()
 """A table's rows have no parent: the model's root."""
 
-ACTIONS = (Column.ADD, Column.KNOWN, Column.STATUS, Column.CATEGORY, Column.REMOVE)
+ACTIONS = (
+    Column.ADD,
+    Column.KNOWN,
+    Column.STATUS,
+    Column.CATEGORY,
+    Column.PLAY,
+    Column.REMOVE,
+)
 
 
 def status_name(status: WordStatus) -> str:
@@ -160,6 +168,7 @@ class WordModel(QAbstractTableModel):
         self.columns = tuple(columns)
         self.words = rows
         self.items: list[Item] = []
+        self.playing: EntryId | None = None
 
     def set_items(self, items: list[Item]) -> None:
         self.beginResetModel()
@@ -207,6 +216,8 @@ class WordModel(QAbstractTableModel):
             return status_name(item.status)
         if column is Column.CATEGORY:
             return item.category.name if item.category else ""
+        if column is Column.PLAY:
+            return _tr("Stop") if item.entry_id == self.playing else _tr("Play")
         if column is Column.REMOVE:
             return _tr("Remove")
         return ""
@@ -227,6 +238,8 @@ class WordModel(QAbstractTableModel):
             )
         if column is Column.CATEGORY:
             return _tr("Move to another category")
+        if column is Column.PLAY:
+            return _tr("Stop") if item.entry_id == self.playing else _tr("Play aloud")
         if column is Column.REMOVE:
             return _tr("Remove from saved words")
         return ""
@@ -471,6 +484,7 @@ class WordTable(QTableView):
         # rows picked together (342): Shift and Ctrl, by mouse or keyboard
         self.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         self.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+
         self.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.setTabKeyNavigation(False)
         self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
@@ -496,6 +510,20 @@ class WordTable(QTableView):
         self.clicked.connect(self._clicked)
         self.selectionModel().selectionChanged.connect(self._picking)
         self.fit()
+
+    def set_playing(self, entry_id: EntryId | None) -> None:
+        """Update the saved-word action whose accessible state changed."""
+        if self.words.playing == entry_id:
+            return
+        self.words.playing = entry_id
+        if Column.PLAY not in self.words.columns or not self.words.items:
+            return
+        column = self.words.columns.index(Column.PLAY)
+        self.words.dataChanged.emit(
+            self.words.index(0, column),
+            self.words.index(len(self.words.items) - 1, column),
+            [Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.AccessibleTextRole],
+        )
 
     def _size_columns(self) -> None:
         """Each action column as wide as its words in the font the window's
@@ -544,6 +572,8 @@ class WordTable(QTableView):
             return _action_width([status_name(s) for s in WordStatus], font, "  ▾ ")
         if column is Column.CATEGORY:
             return style.px(150)
+        if column is Column.PLAY:
+            return _action_width([_tr("Play")], font)
         return style.px(48)  # Remove: ✕
 
     def set_items(self, items: list[Item]) -> None:

@@ -115,6 +115,21 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/account_page.py"/>
+        <source>Your purchase</source>
+        <translation type="unfinished">Your purchase</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/account_page.py"/>
+        <source>Cancel your subscription</source>
+        <translation type="unfinished">Cancel your subscription</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/account_page.py"/>
+        <source>Withdraw from a purchase</source>
+        <translation type="unfinished">Withdraw from a purchase</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/account_page.py"/>
         <source>Feedback</source>
         <translation>Góp ý</translation>
     </message>
@@ -153,8 +168,8 @@
     <name>CallNotice</name>
     <message>
         <location filename="../src/polyglotic_desktop/main.py"/>
-        <source>In some places everyone on a call has to agree before it&apos;s captioned. Tell the people you&apos;re talking with.</source>
-        <translation>Ở một số nơi, mọi người trong cuộc gọi phải đồng ý trước khi bật phụ đề. Hãy báo cho những người đang nói chuyện với bạn.</translation>
+        <source>In some places, everyone in a conversation has to agree before it&apos;s captioned. Tell the people you&apos;re talking with.</source>
+        <translation type="unfinished">Ở một số nơi, mọi người trong cuộc trò chuyện phải đồng ý trước khi bật phụ đề. Hãy báo cho những người đang nói chuyện với bạn.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/main.py"/>
@@ -782,6 +797,26 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Saved sentences</source>
+        <translation type="unfinished">Câu đã lưu</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Open Saved sentences on the Words page</source>
+        <translation type="unfinished">Mở Câu đã lưu trên trang Từ vựng</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Open Polyglotic</source>
+        <translation type="unfinished">Mở Polyglotic</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Open the main window</source>
+        <translation type="unfinished">Mở cửa sổ chính</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
         <source>Join windows</source>
         <translation>Gộp cửa sổ</translation>
     </message>
@@ -857,6 +892,16 @@
         <source>You: {now} words a minute, average {average}</source>
         <extracomment>Accessible name and tooltip for your own speaking pace row (microphone icon).</extracomment>
         <translation>Bạn: {now} từ/phút, trung bình {average}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Copy</source>
+        <translation type="unfinished">Sao chép</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Copy with time and language</source>
+        <translation type="unfinished">Sao chép kèm thời gian và ngôn ngữ</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
@@ -1188,8 +1233,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/colour_controls.py"/>
-        <source>Dark text on cream: for bright rooms, light apps, documents and calls.</source>
-        <translation>Chữ tối trên nền kem: cho phòng sáng, ứng dụng nền sáng, tài liệu và cuộc gọi.</translation>
+        <source>Dark text on cream: for bright rooms, light apps and documents.</source>
+        <translation type="unfinished">Chữ tối trên nền kem: cho phòng sáng, ứng dụng nền sáng và tài liệu.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/colour_controls.py"/>
@@ -1213,8 +1258,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/colour_controls.py"/>
-        <source>Dark ink on cream, a little crisper, readings in grey, Chinese in a textbook&apos;s handwriting: for bright rooms, light apps and calls.</source>
-        <translation>Mực đậm trên nền kem, rõ hơn một chút, cách đọc màu xám, tiếng Trung bằng nét chữ tay như sách giáo khoa: cho phòng sáng, ứng dụng sáng và cuộc gọi.</translation>
+        <source>Dark ink on cream, a little crisper, readings in grey, Chinese in a textbook&apos;s handwriting: for bright rooms, light apps and documents.</source>
+        <translation type="unfinished">Mực đậm trên nền kem, rõ hơn một chút, cách đọc màu xám, tiếng Trung bằng nét chữ tay như sách giáo khoa: cho phòng sáng, ứng dụng sáng và tài liệu.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/colour_controls.py"/>
@@ -1371,8 +1416,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
-        <source>You choose - each stays off unless you turn it on:</source>
-        <translation>Bạn chọn - mỗi mục đều tắt cho đến khi bạn bật:</translation>
+        <source>You choose what to share:</source>
+        <translation>Bạn chọn nội dung muốn chia sẻ:</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
@@ -1381,8 +1426,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
-        <source>How you use the app: how long you listen, how quickly captions appear, how many words you look up, and which well-known app you listen to most (like Discord, Zoom or Chrome). Never the words themselves, never audio, never the name of any other app.</source>
-        <translation>Cách bạn dùng ứng dụng: nghe bao lâu, phụ đề hiện nhanh thế nào, tra bao nhiêu từ, và ứng dụng phổ biến nào bạn nghe nhiều nhất (như Discord, Zoom hay Chrome). Không bao giờ có chính các từ, âm thanh hay tên của ứng dụng khác.</translation>
+        <source>How you use the app: how long you listen, how quickly captions appear, how many words you look up, and which well-known app you listen to most (like Chrome, Spotify or Steam). Never the words themselves, never audio, never the name of any other app.</source>
+        <translation type="unfinished">Cách bạn dùng ứng dụng: nghe bao lâu, phụ đề hiện nhanh thế nào, tra bao nhiêu từ, và ứng dụng phổ biến nào bạn nghe nhiều nhất (như Chrome, Spotify hay Steam). Không bao giờ có chính các từ, âm thanh hay tên của ứng dụng khác.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
@@ -1408,6 +1453,16 @@
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
         <source>Daily counts of how often you heard each dictionary word - no sentences, no times of day, nothing from your own mic. They help us improve levels and word suggestions. Your counts stay on this Mac either way.</source>
         <translation>Số lần bạn nghe mỗi từ trong từ điển theo từng ngày - không có câu, không có giờ, không có gì từ micrô của bạn. Chúng giúp chúng tôi cải thiện trình độ và gợi ý từ. Dù sao số liệu vẫn ở lại máy này.</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/consent.py"/>
+        <source>Help improve the dictionaries</source>
+        <translation type="unfinished">Help improve the dictionaries</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/consent.py"/>
+        <source>Rare words we miss. No names, numbers or links, never tied to you.</source>
+        <translation type="unfinished">Share rare words our dictionaries miss. Names, numbers, emails and links are left out, and words are never tied to you.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
@@ -1486,6 +1541,39 @@
         <location filename="../src/polyglotic_desktop/ui_next/copying.py"/>
         <source>Saved</source>
         <translation>Đã lưu</translation>
+    </message>
+</context>
+<context>
+    <name>CrashOffer</name>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Polyglotic closed unexpectedly</source>
+        <translation type="unfinished">Polyglotic đã đóng đột ngột</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Polyglotic closed unexpectedly last time. Send the crash details to help fix it?</source>
+        <translation type="unfinished">Lần trước Polyglotic đã đóng đột ngột. Gửi chi tiết sự cố để giúp khắc phục?</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>See what&apos;s sent</source>
+        <translation type="unfinished">Xem nội dung được gửi</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Don&apos;t send</source>
+        <translation type="unfinished">Không gửi</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Send</source>
+        <translation type="unfinished">Gửi</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Hide what&apos;s sent</source>
+        <translation type="unfinished">Ẩn nội dung được gửi</translation>
     </message>
 </context>
 <context>
@@ -3056,18 +3144,18 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>With one app added on Home, turn on Also caption everything else the PC plays: everything except that app gets a caption window of its own, labelled Everything else - a call in one window, the game or video in the other, nothing in both. Windows can leave out only one app, so it&apos;s there with one app at a time (Windows 11).</source>
-        <translation>Khi đã thêm một ứng dụng ở Trang chủ, bật Tạo phụ đề cho cả mọi âm thanh khác máy phát: mọi thứ trừ ứng dụng đó có cửa sổ phụ đề riêng, tên là Mọi thứ khác - cuộc gọi ở một cửa sổ, game hoặc video ở cửa sổ kia, không trùng lặp. Windows chỉ loại trừ được một ứng dụng, nên chỉ dùng được với một ứng dụng mỗi lúc (Windows 11).</translation>
+        <source>With one app added on Home, turn on Also caption everything else the PC plays: everything except that app gets a caption window of its own, labelled Everything else - a conversation in one window, the game or video in the other, nothing in both. Windows can leave out only one app, so it&apos;s there with one app at a time (Windows 11).</source>
+        <translation type="unfinished">Khi đã thêm một ứng dụng ở Trang chủ, bật Tạo phụ đề cho cả mọi âm thanh khác máy phát: mọi thứ trừ ứng dụng đó có cửa sổ phụ đề riêng, tên là Mọi thứ khác - cuộc trò chuyện ở một cửa sổ, game hoặc video ở cửa sổ kia, không trùng lặp. Windows chỉ loại trừ được một ứng dụng, nên chỉ dùng được với một ứng dụng mỗi lúc (Windows 11).</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>With one app added on Home, turn on Also caption everything else the Mac plays: everything except that app gets a caption window of its own, labelled Everything else - a call in one window, the game or video in the other, nothing in both. It&apos;s there with one app at a time.</source>
-        <translation>Khi đã thêm một ứng dụng ở Trang chủ, bật Tạo phụ đề cho cả mọi âm thanh khác máy phát: mọi thứ trừ ứng dụng đó có cửa sổ phụ đề riêng, tên là Mọi thứ khác - cuộc gọi ở một cửa sổ, game hoặc video ở cửa sổ kia, không trùng lặp. Chỉ dùng được với một ứng dụng mỗi lúc.</translation>
+        <source>With one app added on Home, turn on Also caption everything else the Mac plays: everything except that app gets a caption window of its own, labelled Everything else - a conversation in one window, the game or video in the other, nothing in both. It&apos;s there with one app at a time.</source>
+        <translation type="unfinished">Khi đã thêm một ứng dụng ở Trang chủ, bật Tạo phụ đề cho cả mọi âm thanh khác máy phát: mọi thứ trừ ứng dụng đó có cửa sổ phụ đề riêng, tên là Mọi thứ khác - cuộc trò chuyện ở một cửa sổ, game hoặc video ở cửa sổ kia, không trùng lặp. Chỉ dùng được với một ứng dụng mỗi lúc.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>With one app added on Home, turn on Also caption everything else the PC plays: everything except that app gets a caption window of its own, labelled Everything else - a call in one window, the game or video in the other, nothing in both. It&apos;s there with one app at a time.</source>
-        <translation>Khi đã thêm một ứng dụng ở Trang chủ, bật Tạo phụ đề cho cả mọi âm thanh khác máy phát: mọi thứ trừ ứng dụng đó có cửa sổ phụ đề riêng, tên là Mọi thứ khác - cuộc gọi ở một cửa sổ, game hoặc video ở cửa sổ kia, không trùng lặp. Chỉ dùng được với một ứng dụng mỗi lúc.</translation>
+        <source>With one app added on Home, turn on Also caption everything else the PC plays: everything except that app gets a caption window of its own, labelled Everything else - a conversation in one window, the game or video in the other, nothing in both. It&apos;s there with one app at a time.</source>
+        <translation type="unfinished">Khi đã thêm một ứng dụng ở Trang chủ, bật Tạo phụ đề cho cả mọi âm thanh khác máy phát: mọi thứ trừ ứng dụng đó có cửa sổ phụ đề riêng, tên là Mọi thứ khác - cuộc trò chuyện ở một cửa sổ, game hoặc video ở cửa sổ kia, không trùng lặp. Chỉ dùng được với một ứng dụng mỗi lúc.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
@@ -3251,29 +3339,25 @@
         <source>What we keep</source>
         <translation>Chúng tôi giữ gì</translation>
     </message>
-    <message numerus="yes">
+    <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>Only speech leaves this PC: our server turns it into captions and translations, and never stores the audio, the captions or the translations. This PC holds the last %Ln minute(s) of each app&apos;s finished speech in memory, and sends it again only when you ask. Your transcript never leaves this PC, and it&apos;s gone when you quit Polyglotic unless you save it. We keep your account, your minutes, a record of each session (never what was said or the app&apos;s name) and the dictionary words you look up, save or mark - never the sentence around them. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share), and you can delete your learning data on Account. The privacy notice, below, says it all.</source>
-        <translation>
-            <numerusform>Chỉ giọng nói rời khỏi máy này: máy chủ chuyển nó thành phụ đề và bản dịch, và không bao giờ lưu âm thanh, phụ đề hay bản dịch. Máy này giữ trong bộ nhớ %Ln phút lời nói đã xong gần nhất của mỗi ứng dụng, và chỉ gửi lại khi bạn yêu cầu. Bản ghi không bao giờ rời máy này, và mất khi bạn thoát Polyglotic trừ khi bạn lưu. Chúng tôi giữ tài khoản, số phút, bản ghi mỗi phiên (không bao giờ có nội dung nói hay tên ứng dụng) và các từ trong từ điển bạn tra, lưu hoặc đánh dấu - không bao giờ có câu xung quanh. Thống kê sử dụng và số lần nghe từ chỉ được chia sẻ nếu bạn bật (Tài khoản &gt; Chọn nội dung chia sẻ), và bạn có thể xóa dữ liệu học ở Tài khoản. Thông báo quyền riêng tư bên dưới nói đầy đủ.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>Only speech leaves this Mac: our server turns it into captions and translations, and never stores the audio, the captions or the translations. This Mac holds the last %Ln minute(s) of each app&apos;s finished speech in memory, and sends it again only when you ask. Your transcript never leaves this Mac, and it&apos;s gone when you quit Polyglotic unless you save it. We keep your account, your minutes, a record of each session (never what was said or the app&apos;s name) and the dictionary words you look up, save or mark - never the sentence around them. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share), and you can delete your learning data on Account. The privacy notice, below, says it all.</source>
-        <translation>
-            <numerusform>Chỉ giọng nói rời khỏi máy này: máy chủ chuyển nó thành phụ đề và bản dịch, và không bao giờ lưu âm thanh, phụ đề hay bản dịch. Máy này giữ trong bộ nhớ %Ln phút lời nói đã xong gần nhất của mỗi ứng dụng, và chỉ gửi lại khi bạn yêu cầu. Bản ghi không bao giờ rời máy này, và mất khi bạn thoát Polyglotic trừ khi bạn lưu. Chúng tôi giữ tài khoản, số phút, bản ghi mỗi phiên (không bao giờ có nội dung nói hay tên ứng dụng) và các từ trong từ điển bạn tra, lưu hoặc đánh dấu - không bao giờ có câu xung quanh. Thống kê sử dụng và số lần nghe từ chỉ được chia sẻ nếu bạn bật (Tài khoản &gt; Chọn nội dung chia sẻ), và bạn có thể xóa dữ liệu học ở Tài khoản. Thông báo quyền riêng tư bên dưới nói đầy đủ.</numerusform>
-        </translation>
+        <source>Only speech leaves this PC. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this PC until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share). The privacy notice has the rest.</source>
+        <translation type="unfinished">Chỉ lời nói rời khỏi PC này. Máy chủ chuyển lời nói thành phụ đề và bản dịch, đồng thời không lưu chúng hay âm thanh. Bản ghi ở lại trên PC này cho đến khi bạn thoát, trừ khi bạn lưu lại. Chúng tôi giữ tài khoản, số phút, bản ghi từng phiên (không bao giờ có nội dung đã nói) và các từ bạn tra, lưu hoặc đánh dấu. Thống kê sử dụng và số lượng từ chỉ được chia sẻ nếu bạn bật (Tài khoản &gt; Chọn nội dung chia sẻ). Thông báo quyền riêng tư có các chi tiết còn lại.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>Captioning a call</source>
-        <translation>Bật phụ đề cuộc gọi</translation>
+        <source>Only speech leaves this Mac. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this Mac until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share). The privacy notice has the rest.</source>
+        <translation type="unfinished">Chỉ lời nói rời khỏi Mac này. Máy chủ chuyển lời nói thành phụ đề và bản dịch, đồng thời không lưu chúng hay âm thanh. Bản ghi ở lại trên Mac này cho đến khi bạn thoát, trừ khi bạn lưu lại. Chúng tôi giữ tài khoản, số phút, bản ghi từng phiên (không bao giờ có nội dung đã nói) và các từ bạn tra, lưu hoặc đánh dấu. Thống kê sử dụng và số lượng từ chỉ được chia sẻ nếu bạn bật (Tài khoản &gt; Chọn nội dung chia sẻ). Thông báo quyền riêng tư có các chi tiết còn lại.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>In some places everyone on a call has to agree before it&apos;s captioned. Tell the people you&apos;re talking with.</source>
-        <translation>Ở một số nơi, mọi người trong cuộc gọi phải đồng ý trước khi bật phụ đề. Hãy báo cho những người đang nói chuyện với bạn.</translation>
+        <source>Captioning other people</source>
+        <translation type="unfinished">Bật phụ đề cuộc trò chuyện</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
+        <source>In some places, everyone in a conversation has to agree before it&apos;s captioned. Tell the people you&apos;re talking with.</source>
+        <translation type="unfinished">Ở một số nơi, mọi người trong cuộc trò chuyện phải đồng ý trước khi bật phụ đề. Hãy báo cho những người đang nói chuyện với bạn.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
@@ -4069,23 +4153,23 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
-        <source>Everything the PC plays is captioned - a call&apos;s voices too. To caption one app instead, choose it below.</source>
-        <translation>Mọi âm thanh máy phát đều được tạo phụ đề - kể cả giọng nói trong cuộc gọi. Để chỉ tạo phụ đề cho một ứng dụng, hãy chọn ứng dụng đó bên dưới.</translation>
+        <source>Everything the PC plays is captioned. To caption one app instead, choose it below.</source>
+        <translation type="unfinished">Mọi nội dung PC phát đều có phụ đề. Để chỉ tạo phụ đề cho một ứng dụng, hãy chọn ứng dụng đó bên dưới.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
-        <source>Everything the Mac plays is captioned - a call&apos;s voices too. To caption one app instead, choose it below.</source>
-        <translation>Mọi âm thanh máy phát đều được tạo phụ đề - kể cả giọng nói trong cuộc gọi. Để chỉ tạo phụ đề cho một ứng dụng, hãy chọn ứng dụng đó bên dưới.</translation>
+        <source>Everything the Mac plays is captioned. To caption one app instead, choose it below.</source>
+        <translation type="unfinished">Mọi nội dung Mac phát đều có phụ đề. Để chỉ tạo phụ đề cho một ứng dụng, hãy chọn ứng dụng đó bên dưới.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
-        <source>Everything the PC plays is captioned - a call&apos;s voices too.</source>
-        <translation>Mọi âm thanh máy phát đều được tạo phụ đề - kể cả giọng nói trong cuộc gọi.</translation>
+        <source>Everything the PC plays is captioned.</source>
+        <translation type="unfinished">Mọi nội dung PC phát đều có phụ đề.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
-        <source>Everything the Mac plays is captioned - a call&apos;s voices too.</source>
-        <translation>Mọi âm thanh máy phát đều được tạo phụ đề - kể cả giọng nói trong cuộc gọi.</translation>
+        <source>Everything the Mac plays is captioned.</source>
+        <translation type="unfinished">Mọi nội dung Mac phát đều có phụ đề.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
@@ -4935,6 +5019,31 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>Off</source>
+        <translation>Tắt</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>A few per caption</source>
+        <translation type="unfinished">Một vài từ mỗi phụ đề</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>Every new word</source>
+        <translation type="unfinished">Mọi từ mới</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>Word introductions (experimental)</source>
+        <translation type="unfinished">Giới thiệu từ (thử nghiệm)</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>Highlight likely new words in finished captions.</source>
+        <translation type="unfinished">Làm nổi bật những từ có thể là mới trong phụ đề đã hoàn tất.</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
         <source>New captions stay bright</source>
         <translation>Phụ đề mới giữ sáng</translation>
     </message>
@@ -5152,11 +5261,6 @@
         <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
         <source>&quot;You&quot; over what you say: as usual, in a badge, or not shown.</source>
         <translation>Nhãn “Bạn” trên lời bạn nói: như thường, trong huy hiệu hoặc ẩn.</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
-        <source>Off</source>
-        <translation>Tắt</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
@@ -5624,18 +5728,18 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>CC-CEDICT, with pinyin. Lookups, your level, word introductions, the words you hear and save, and an Anki deck.</source>
-        <translation>CC-CEDICT, có pinyin. Tra từ, trình độ của bạn, giới thiệu từ, các từ bạn nghe và lưu, và bộ thẻ Anki.</translation>
+        <source>CC-CEDICT, with pinyin. Lookups, your level, the words you hear and save, and an Anki deck.</source>
+        <translation type="unfinished">CC-CEDICT, có pinyin. Tra từ, trình độ của bạn, các từ bạn nghe và lưu, và bộ thẻ Anki.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>ECDICT, with meanings in Chinese. Lookups, your level, word introductions, the words you hear and save, and an Anki deck.</source>
-        <translation>ECDICT, có nghĩa bằng tiếng Trung. Tra từ, trình độ của bạn, giới thiệu từ, các từ bạn nghe và lưu, và bộ thẻ Anki.</translation>
+        <source>ECDICT, with meanings in Chinese. Lookups, your level, the words you hear and save, and an Anki deck.</source>
+        <translation type="unfinished">ECDICT, có nghĩa bằng tiếng Trung. Tra từ, trình độ của bạn, các từ bạn nghe và lưu, và bộ thẻ Anki.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>From open data, meanings not checked by a person. Lookups, your level, word introductions, the words you hear and save, and an Anki deck.</source>
-        <translation>Từ dữ liệu mở, nghĩa chưa được người kiểm tra. Tra từ, trình độ của bạn, giới thiệu từ, các từ bạn nghe và lưu, và bộ thẻ Anki.</translation>
+        <source>From open data, meanings not checked by a person. Lookups, your level, the words you hear and save, and an Anki deck.</source>
+        <translation type="unfinished">Từ dữ liệu mở, nghĩa chưa được người kiểm tra. Tra từ, trình độ của bạn, các từ bạn nghe và lưu, và bộ thẻ Anki.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -5674,8 +5778,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Captions and translation work; there are no lookups or word introductions yet. We&apos;ll add a dictionary when one passes our check.</source>
-        <translation>Phụ đề và bản dịch chạy được; chưa có tra từ hay giới thiệu từ. Chúng tôi sẽ thêm từ điển khi có một bộ vượt qua kiểm tra.</translation>
+        <source>Captions and translation work; there are no lookups yet. We&apos;ll add a dictionary when one passes our check.</source>
+        <translation type="unfinished">Phụ đề và bản dịch chạy được; chưa có tra từ. Chúng tôi sẽ thêm từ điển khi có một bộ vượt qua kiểm tra.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -5893,8 +5997,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Choose what you&apos;re learning and which new words captions highlight. Your level estimates the words you know. Captions and translation work in every language without these choices.</source>
-        <translation>Chọn ngôn ngữ đang học và những từ mới cần làm nổi bật. Trình độ giúp ước tính vốn từ của bạn. Bạn vẫn có thể dùng phụ đề và bản dịch ở mọi ngôn ngữ mà không cần thiết lập.</translation>
+        <source>Choose what you&apos;re learning and set your level. Your level estimates the words you know. Captions and translation work in every language without these choices.</source>
+        <translation type="unfinished">Chọn nội dung bạn đang học và đặt trình độ. Trình độ được dùng để ước tính những từ bạn đã biết. Phụ đề và bản dịch hoạt động ở mọi ngôn ngữ mà không cần các lựa chọn này.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -5903,8 +6007,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>None yet. Pick one above for lookups, your level and word introductions.</source>
-        <translation>Chưa có ngôn ngữ nào. Chọn một ngôn ngữ ở trên để tra từ, đặt trình độ và nhận gợi ý từ.</translation>
+        <source>None yet. Pick one above for lookups and your level.</source>
+        <translation type="unfinished">Chưa có ngôn ngữ nào. Chọn một ngôn ngữ ở trên để tra từ và đặt trình độ.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -5920,36 +6024,6 @@
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
         <source>Add language</source>
         <translation>Thêm ngôn ngữ</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Word introductions</source>
-        <translation>Giới thiệu từ</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Choose how many likely new words captions highlight. Your level provides the estimate; click a word to correct it.</source>
-        <translation>Chọn số từ có thể mới với bạn mà phụ đề làm nổi bật. Polyglotic ước tính theo trình độ; bấm vào từ để sửa trạng thái.</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>A few</source>
-        <translation>Một vài</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Every new word</source>
-        <translation>Mọi từ mới</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Dotted yellow marks a new word; dashed green marks one in your deck. A saved word uses its category&apos;s colour. Marks appear only on finished captions in a language you&apos;re learning.</source>
-        <translation>Chấm vàng đánh dấu từ mới, nét đứt xanh lá đánh dấu từ trong bộ thẻ. Từ đã lưu dùng màu danh mục. Dấu chỉ hiện trên phụ đề hoàn chỉnh của ngôn ngữ bạn đang học.</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>After you hear a word a few times, it appears under Repeated words on the Words page. Add it to your deck there or from its lookup to include it in your next Anki export.</source>
-        <translation>Khi nghe một từ vài lần, bạn sẽ thấy từ đó trong Từ nghe nhiều lần ở trang Từ vựng. Thêm từ vào bộ thẻ tại đó hoặc khi tra từ để xuất sang Anki lần sau.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -6167,6 +6241,11 @@
         <location filename="../src/polyglotic_desktop/ui_next/pack_row.py"/>
         <source>On this Mac: version {version}, {size}.</source>
         <translation>Trên máy này: phiên bản {version}, {size}.</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/pack_row.py"/>
+        <source>AI voice</source>
+        <translation type="unfinished">AI voice</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/pack_row.py"/>
@@ -6489,6 +6568,42 @@
     <name>LookupCard</name>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Egyptian</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">Ai Cập</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Levantine</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">Levant</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Gulf</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">Vùng Vịnh</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Hijazi</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">Hijaz</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Moroccan</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">Ma-rốc</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Tunisian</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">Tunisia</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
         <source>{classes} · {gloss}</source>
         <translation>{classes} · {gloss}</translation>
     </message>
@@ -6623,6 +6738,11 @@
         <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
         <source>Translated by a machine, not yet checked by a person</source>
         <translation>Bản dịch tự động, chưa được người kiểm tra</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>AI voice</source>
+        <translation type="unfinished">AI voice</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
@@ -7164,6 +7284,11 @@
         <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
         <source>Send code</source>
         <translation>Gửi mã</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
+        <source>I confirm that I am at least {age} years old.</source>
+        <translation type="unfinished">I confirm that I am at least {age} years old.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
@@ -7854,8 +7979,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/panels.py"/>
-        <source>A small syllable over each Cantonese character, its tone as a raised number (hai⁶), from the Cantonese dictionary - once you learn Cantonese and its dictionary is here.</source>
-        <translation>Một âm tiết nhỏ trên mỗi chữ tiếng Quảng Đông, thanh điệu là số nhỏ viết trên (hai⁶), từ từ điển tiếng Quảng Đông - khi bạn học tiếng Quảng Đông và từ điển của nó đã có ở đây.</translation>
+        <source>A small syllable over each Cantonese character, its tone as a raised number (hai⁶), from the Cantonese dictionary - once its dictionary is here.</source>
+        <translation type="unfinished">Một âm tiết nhỏ trên mỗi chữ tiếng Quảng Đông, thanh điệu là số nhỏ viết trên (hai⁶), từ từ điển tiếng Quảng Đông - khi từ điển đã có ở đây.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/panels.py"/>
@@ -7884,8 +8009,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/panels.py"/>
-        <source>An accent over the stressed vowel of each Russian word (молоко́), from the Russian dictionary - none where the dictionary has a word stressed two ways (ру́ки, руки́): its card shows both. Once you learn Russian and its dictionary is here.</source>
-        <translation>Một dấu trên nguyên âm được nhấn của mỗi từ tiếng Nga (молоко́), từ từ điển tiếng Nga - không có ở từ mà từ điển nhấn theo hai cách (ру́ки, руки́): thẻ của từ đó hiện cả hai. Khi bạn học tiếng Nga và từ điển của nó đã có ở đây.</translation>
+        <source>An accent over the stressed vowel of each Russian word (молоко́), from the Russian dictionary - none where the dictionary has a word stressed two ways (ру́ки, руки́): its card shows both. Shows once the Russian dictionary is here.</source>
+        <translation type="unfinished">Một dấu trên nguyên âm được nhấn của mỗi từ tiếng Nga (молоко́), từ từ điển tiếng Nga - không có ở từ mà từ điển nhấn theo hai cách (ру́ки, руки́): thẻ của từ đó hiện cả hai. Hiện khi từ điển tiếng Nga đã có ở đây.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/panels.py"/>
@@ -8207,8 +8332,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/preset_popover.py"/>
-        <source>Calls and chats: your speech too</source>
-        <translation>Cuộc gọi và trò chuyện: cả giọng nói của bạn</translation>
+        <source>Conversations: your speech too</source>
+        <translation type="unfinished">Cuộc trò chuyện và trò chuyện: cả giọng nói của bạn</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/preset_popover.py"/>
@@ -8927,6 +9052,16 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Play</source>
+        <translation>Play</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Play saved sentence aloud</source>
+        <translation>Play saved sentence aloud</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
         <source>Move to…</source>
         <translation>Chuyển đến…</translation>
     </message>
@@ -8962,6 +9097,16 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Newest first</source>
+        <translation type="unfinished">Mới nhất trước</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Oldest first</source>
+        <translation type="unfinished">Cũ nhất trước</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
         <source>Filter by saved word</source>
         <translation>Lọc theo từ đã lưu</translation>
     </message>
@@ -8984,6 +9129,16 @@
         <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
         <source>All saved words</source>
         <translation>Tất cả từ đã lưu</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Stop saved sentence</source>
+        <translation>Stop saved sentence</translation>
     </message>
 </context>
 <context>
@@ -10057,6 +10212,16 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/transcript_window.py"/>
+        <source>Unsave caption</source>
+        <translation type="unfinished">Bỏ lưu phụ đề</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/transcript_window.py"/>
+        <source>Save caption</source>
+        <translation type="unfinished">Lưu phụ đề</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/transcript_window.py"/>
         <source>{app} - shows my speech</source>
         <translation>{app} - hiện giọng nói của tôi</translation>
     </message>
@@ -10519,6 +10684,11 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
+        <source>Check connection</source>
+        <translation type="unfinished">Check connection</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Use a code</source>
         <translation>Dùng mã</translation>
     </message>
@@ -10581,6 +10751,21 @@
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Restore purchase</source>
         <translation>Khôi phục giao dịch mua</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
+        <source>Checking the caption connection…</source>
+        <translation type="unfinished">Checking the caption connection…</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
+        <source>Captions can reach our server from here.</source>
+        <translation type="unfinished">Captions can reach our server from here.</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
+        <source>Captions can’t reach our server from here.</source>
+        <translation type="unfinished">Captions can’t reach our server from here.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
@@ -11079,6 +11264,16 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
+        <source>Stop</source>
+        <translation>Dừng</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
+        <source>Play</source>
+        <translation>Play</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
         <source>Remove</source>
         <translation>Bỏ</translation>
     </message>
@@ -11101,6 +11296,11 @@
         <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
         <source>Move to another category</source>
         <translation>Chuyển sang danh mục khác</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
+        <source>Play aloud</source>
+        <translation>Play aloud</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
@@ -11374,6 +11574,11 @@
         <location filename="../src/polyglotic_desktop/ui_next/words_page.py"/>
         <source>Anki import help</source>
         <translation>Trợ giúp nhập vào Anki</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/words_page.py"/>
+        <source>Saved sentences</source>
+        <translation type="unfinished">Câu đã lưu</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/words_page.py"/>

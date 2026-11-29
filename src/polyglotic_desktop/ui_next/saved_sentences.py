@@ -18,8 +18,10 @@ sentences are read when first wanted). Holds caption text: never log it.
 
 from collections.abc import Callable, Sequence
 from datetime import datetime
+from html import escape
 
-from PySide6.QtCore import QDate, QLocale, QSize, Qt, QTimer
+from PySide6.QtCore import QSize, Qt, QTimer
+from PySide6.QtGui import QKeyEvent
 from PySide6.QtWidgets import (
     QApplication,
     QHBoxLayout,
@@ -34,10 +36,16 @@ from PySide6.QtWidgets import (
 from polyglotic_desktop.core.learning.saved_words import CategoryId
 from polyglotic_desktop.core.learning.sentences import SavedSentence, SentenceId
 from polyglotic_desktop.core.learning.vocabulary import Vocabulary
+from polyglotic_desktop.core.listening.caption_model import Words
+from polyglotic_desktop.core.listening.display import RowKind
+from polyglotic_desktop.core.listening.read_aloud import Stretch
 from polyglotic_desktop.core.shared import EntryId
 from polyglotic_desktop.perf import spans
 from polyglotic_desktop.ui_next import style
 from polyglotic_desktop.ui_next.controls import Card, Combo, Flow, label
+from polyglotic_desktop.ui_next.selection_reading import SAID_NOW, SelectionReading
+from polyglotic_desktop.ui_next.views.sentences import SideAloud
+from polyglotic_desktop.ui_next.word_speech import WordSpeech
 
 SHOWN = 20
 """Sentences listed at first, and how many more Show more adds."""
@@ -71,10 +79,21 @@ class SentenceRow(QWidget):
         colour: str,
         when: str,
         parent: QWidget,
+        speech: WordSpeech | None = None,
+        language: str = "",
     ) -> None:
         super().__init__(parent)
         self.setObjectName("words.sentence")
+        self.sentence = sentence
         self.sentence_id = sentence.id
+        self.speech = speech
+        self.language = language
+        self.side = SideAloud(
+            RowKind.ORIGINAL,
+            language,
+            (Stretch(sentence.original, 0),),
+            ((0, Words(RowKind.ORIGINAL, 0, 0, len(sentence.original))),),
+        )
         column = QVBoxLayout(self)
         column.setContentsMargins(0, 4, 0, 4)
         column.setSpacing(2)
@@ -83,13 +102,17 @@ class SentenceRow(QWidget):
         self.original = label(sentence.original, wrap=True)
         self.original.setObjectName("words.sentence_original")
         line.addWidget(self.original, 1)
+        self.play = QPushButton(_tr("Play"))
+        self.play.setObjectName("words.sentence_play")
+        self.play.setProperty("kind", "ghost")
+        self.play.setAccessibleName(_tr("Play saved sentence aloud"))
         self.move_to = QPushButton(_tr("Move to…"))
         self.move_to.setObjectName("words.sentence_move")
         self.move_to.setProperty("kind", "ghost")
         self.remove = QPushButton(_tr("Remove"))
         self.remove.setObjectName("words.sentence_remove")
         self.remove.setProperty("kind", "ghost")
-        for button in (self.move_to, self.remove):
+        for button in (self.play, self.move_to, self.remove):
             button.setCursor(Qt.CursorShape.PointingHandCursor)
             line.addWidget(button, 0, Qt.AlignmentFlag.AlignTop)
         column.addLayout(line)
@@ -97,11 +120,33 @@ class SentenceRow(QWidget):
             self.translation = label(sentence.translation, "Dim", wrap=True)
             self.translation.setObjectName("words.sentence_translation")
             column.addWidget(self.translation)
+        about_line = QHBoxLayout()
         about = " · ".join(p for p in (category, *sentence.speakers, when) if p)
         self.about = label(about, "Faint", wrap=True)
         self.about.setObjectName("words.sentence_about")
         self.about.setStyleSheet(f"QLabel {{ border-left: 3px solid {colour}; padding-left: 6px; }}")  # fmt: skip
-        column.addWidget(self.about)
+        about_line.addWidget(self.about, 1)
+        column.addLayout(about_line)
+
+    def light(self, words: dict[int, list[Words]]) -> None:
+        """Light the characters Say it reports as being spoken now."""
+        spans = sorted(
+            (word.start, word.end)
+            for places in words.values()
+            for word in places
+            if word.side is RowKind.ORIGINAL
+        )
+        if not spans:
+            self.original.setText(self.sentence.original)
+            return
+        start, end = min(a for a, _ in spans), max(b for _, b in spans)
+        text = self.sentence.original
+        colour = SAID_NOW.name()
+        self.original.setText(
+            escape(text[:start])
+            + f'<span style="background-color:{colour}">{escape(text[start:end])}</span>'
+            + escape(text[end:])
+        )
 
 
 class _Filter(Combo):
@@ -125,7 +170,12 @@ class SavedSentences(Card):
     """The Saved sentences card of one language's Words. `vocabulary` gives
     that language's vocabulary."""
 
-    def __init__(self, vocabulary: Callable[[], Vocabulary]) -> None:
+    def __init__(
+        self,
+        vocabulary: Callable[[], Vocabulary],
+        speech: WordSpeech | None = None,
+        language: str = "",
+    ) -> None:
         super().__init__(
             _tr("Saved sentences"),
             _tr(
@@ -135,6 +185,11 @@ class SavedSentences(Card):
         )
         self.setObjectName("words.sentences")
         self.vocabulary = vocabulary
+        self.speech = speech
+        self.reading: SelectionReading | None = None
+        self.language = language
+        if speech is not None:
+            speech.changed.connect(self._speech_changed)
         self.shown = SHOWN
         filters = Flow()
         self.search = QLineEdit()
@@ -154,6 +209,12 @@ class SavedSentences(Card):
         self.category.setObjectName("words.sentence_category")
         self.category.setAccessibleName(_tr("Filter by category"))
         self.category.currentIndexChanged.connect(lambda _: self.refresh())
+        self.sort = _Filter()
+        self.sort.setObjectName("words.sentence_sort")
+        self.sort.setAccessibleName(_tr("Newest first"))
+        self.sort.addItem(_tr("Newest first"), "newest")
+        self.sort.addItem(_tr("Oldest first"), "oldest")
+        self.sort.currentIndexChanged.connect(lambda _: self.refresh())
         self.word = _Filter()
         self.word.setSizeAdjustPolicy(Combo.SizeAdjustPolicy.AdjustToContents)
         self.word.setObjectName("words.sentence_word")
@@ -162,6 +223,7 @@ class SavedSentences(Card):
         filters.add_widget(self.search, 1)
         filters.addWidget(self.category)
         filters.addWidget(self.word)
+        filters.addWidget(self.sort)
         self.add(filters)
         self.said = label("", "Dim", wrap=True)
         self.said.setObjectName("words.sentences_said")
@@ -191,6 +253,45 @@ class SavedSentences(Card):
         self.empty.setObjectName("words.sentences_empty")
         self.add(self.empty)
         self.menu: QMenu | None = None
+
+    def use_speech(self, speech: WordSpeech) -> None:
+        """Use the app-wide speaker for rows made now and on later refreshes."""
+        if self.speech is speech:
+            return
+        if self.speech is not None:
+            self.speech.changed.disconnect(self._speech_changed)
+        self.speech = speech
+        speech.changed.connect(self._speech_changed)
+        for row in self._rows():
+            row.speech = speech
+
+    def use_say_it(self, reading: SelectionReading) -> None:
+        """Read saved sentences through the app-wide Say it path."""
+        if self.reading is reading:
+            return
+        if self.reading is not None:
+            self.reading.changed.disconnect(self._reading_changed)
+            self.reading.lit.disconnect(self._said_now)
+        self.reading = reading
+        reading.changed.connect(self._reading_changed)
+        reading.lit.connect(self._said_now)
+
+    def stop_own(self) -> None:
+        """Stop Say it only if it reads one of these rows."""
+        if self.reading is None:
+            return
+        for row in self._rows():
+            self.reading.stop_for(row)
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        if event.key() == Qt.Key.Key_Escape:
+            if self.reading is not None:
+                self.reading.stop()
+            if self.speech is not None:
+                self.speech.stop()
+            event.accept()
+            return
+        super().keyPressEvent(event)
 
     # -- the filters -------------------------------------------------------------
 
@@ -229,6 +330,8 @@ class SavedSentences(Card):
             category: CategoryId | None = self.category.currentData()
             word: EntryId | None = self.word.currentData()
             found = vocabulary.find_sentences(query, category, word)
+            if self.sort.currentData() == "oldest":
+                found = list(reversed(found))
             total = len(vocabulary.sentences)
             searching = bool(query.strip()) or category is not None or word is not None
             self._list([f.sentence for f in found[: self.shown]], vocabulary)
@@ -236,34 +339,97 @@ class SavedSentences(Card):
             self.said.setVisible(total > 0)
             self.more.setVisible(len(found) > self.shown)
             self.empty.setVisible(total == 0)
-            for each in (self.search, self.category, self.word):
+            for each in (
+                self.search,
+                self.category,
+                self.word,
+                self.sort,
+            ):
                 each.setVisible(total > 0)
 
     def _list(self, sentences: Sequence[SavedSentence], vocabulary: Vocabulary) -> None:
+        if self.reading is not None:
+            for old in self._rows():
+                self.reading.stop_for(old)
         while self.list.count():
             item = self.list.takeAt(0)
             gone = item.widget() if item is not None else None
             if gone is not None:  # gone from sight now, deleted soon after
                 gone.hide()
                 gone.deleteLater()
-        locale = QLocale()
         for sentence in sentences:
             category = vocabulary.category(sentence.category_id)
             row = SentenceRow(
                 sentence,
                 category.name if category else "",
                 category.color if category else style.current()["BORDER"],
-                _when(locale, sentence.saved_at),
+                _when(sentence.saved_at),
                 self.rows,
+                self.speech,
+                self.language,
             )
+            row.play.clicked.connect(lambda _=False, r=row: self._play(r))
             row.move_to.clicked.connect(
                 lambda _=False, r=row: self._move_menu(r.sentence_id, r)
             )
-            row.remove.clicked.connect(
-                lambda _=False, s=sentence.id: vocabulary.unsave_sentence(s)
-            )
+            row.remove.clicked.connect(lambda _=False, r=row: self._remove(r))
             self.list.addWidget(row)
             row.show()
+
+    def _play(self, row: SentenceRow) -> None:
+        if self.reading is not None:
+            if self.speech is not None:
+                self.speech.stop()
+            self.reading.toggle(row, row.side)
+
+    def _speech_changed(self) -> None:
+        self._reading_changed()
+
+    def _rows(self) -> list[SentenceRow]:
+        """The list's sentence rows, in order."""
+        rows: list[SentenceRow] = []
+        for at in range(self.list.count()):
+            item = self.list.itemAt(at)
+            row = item.widget() if item is not None else None
+            if isinstance(row, SentenceRow):
+                rows.append(row)
+        return rows
+
+    def _reading_changed(self) -> None:
+        for row in self._rows():
+            playing = self.reading is not None and self.reading.reads(row, row.side)
+            row.play.setText(_tr("Stop") if playing else _tr("Play"))
+            row.play.setAccessibleName(
+                _tr("Stop saved sentence")
+                if playing
+                else _tr("Play saved sentence aloud")
+            )
+
+    def _said_now(self, owner: object, words: dict[int, list[Words]]) -> None:
+        if isinstance(owner, SentenceRow):
+            owner.light(words)
+
+    def _remove(self, row: SentenceRow) -> None:
+        """Remove without moving the sentence that was directly below it.
+
+        Rebuilding the rows changes the page's height.  Moving the page by the
+        removed row's height after that layout pass keeps both the viewport and
+        the item under the pointer in place, including in a 1,000-row list.
+        """
+        if self.reading is not None:
+            self.reading.stop_for(row)
+        page = self.parentWidget()
+        while page is not None and not hasattr(page, "verticalScrollBar"):
+            page = page.parentWidget()
+        bar = page.verticalScrollBar() if page is not None else None
+        before = bar.value() if bar is not None else 0
+        self.list.removeWidget(row)
+        row.hide()
+        self.vocabulary().unsave_sentence(row.sentence_id)
+        row.deleteLater()
+        if bar is not None:
+            # Restore after the replacement rows have their final geometry.
+            QTimer.singleShot(0, lambda: bar.setValue(before))
 
     def _show_more(self) -> None:
         self.shown += SHOWN
@@ -282,8 +448,6 @@ class SavedSentences(Card):
         menu.popup(row.move_to.mapToGlobal(row.move_to.rect().bottomLeft()))
 
 
-def _when(locale: QLocale, at: datetime) -> str:
-    """When it was saved, as the PC writes a short date."""
-    local = at.astimezone()
-    day = QDate(local.year, local.month, local.day)
-    return locale.toString(day, QLocale.FormatType.ShortFormat)
+def _when(at: datetime) -> str:
+    """When it was saved in local time, in the tester-requested fixed form."""
+    return at.astimezone().strftime("%Y-%m-%d %H:%M")

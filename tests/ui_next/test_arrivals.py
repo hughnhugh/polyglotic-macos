@@ -202,7 +202,7 @@ def test_nothing_jumps_the_text_rises_into_place_and_the_new_caption_follows(
 def test_scrolled_back_caption_window_stays_held_when_an_original_shrinks(
     qapp: QApplication, clock: Clock
 ) -> None:
-    window = opened(qapp, clock, captions=0)
+    window = opened(qapp, clock, captions=0, show_pace=True)
     try:
         window.resize(760, 300)
         window.set_language("")

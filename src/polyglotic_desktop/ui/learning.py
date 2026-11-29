@@ -223,6 +223,7 @@ class LearningTools(QObject):
         self.learning_damaged.connect(self._learning_damaged)
         self.learning_deleted.connect(self._learning_deleted)
         self.vocabulary = vocabulary
+        self.empty_lookup: Callable[[str, str], bool] = lambda _word, _language: False
         self._dictionary = dictionary
         self._pack = pack
         self._absent: BasicDictionary | None = None
@@ -675,6 +676,18 @@ class LearningTools(QObject):
         if not isinstance(dictionary, ChineseDictionary):
             return found
         return as_names(found, dictionary.named_by_sound(line, said))
+
+    def pack_of(self, language: str | None) -> BasicDictionary | None:
+        """The pack on this PC for a row in `language`, learned or not: its
+        own tools' once its language is learned and open (`of`), else the
+        one lookups use (`basic`) - so a line heard in a language not
+        learned still gets its reading line (polyglotic-hq 1010: a tester's
+        mixed Cantonese, Japanese and English stream showed none). One
+        pack either way: a learned one's tools hold the same `basic` (327).
+        None: no pack of its language here."""
+        if not language:
+            return None
+        return self.basic.get(language) or self.basic.get(learned_code(language))
 
     def is_basic(self, language: str | None) -> bool:
         """Whether a row in `language` is looked up in a pack only - no

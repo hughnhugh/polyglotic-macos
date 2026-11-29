@@ -765,7 +765,10 @@ def test_learning_coming_into_view_asks_for_the_old_list_to_be_checked(
 
 
 def test_a_built_in_dictionarys_recordings_come_for_its_learner_and_are_said(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, qapp: QApplication
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    qapp: QApplication,
+    caplog: pytest.LogCaptureFixture,
 ) -> None:
     """CC-CEDICT is built into the app: its recorded words come as riders of
     their own (decision 0197) - only while Chinese is learned, at the daily
@@ -820,9 +823,20 @@ def test_a_built_in_dictionarys_recordings_come_for_its_learner_and_are_said(
         assert recordings.voices() == () and packs.recorded_line("zh") == (0, "")
 
         learned.append("zh")
+        caplog.set_level(logging.INFO, logger="polyglotic_desktop")
         packs = chinese_delivery()
         packs.check_updates()
-        until(lambda: bool(recordings.voices()))
+        # The downloads' thread and the stand-in's run Python: the event
+        # loop's turns let the interpreter go between them (`turns`), as
+        # `until`'s QTest.qWait doesn't. A built-in's riders are fetched
+        # quietly, so one failure waits for the next daily check: a miss
+        # says what was asked and what the downloads said (polyglotic-hq
+        # 1108: gpubox's run on 2026-11-29 said only "never happened").
+        assert turns(lambda: bool(recordings.voices())), (
+            "no recordings came; the stand-in was asked"
+            f" {[path for path, _, _ in stand_in.requests]}; the downloads said"
+            f" {[r.getMessage() for r in caplog.records if 'pack' in r.getMessage()]}"
+        )
         (voice,) = recordings.voices()
         assert voice.language == "zh-CN"
         assert recordings.clip(voice, "我们") == OGG_HEAD + b"OggS-women"

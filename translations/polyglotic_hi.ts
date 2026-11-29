@@ -115,6 +115,21 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/account_page.py"/>
+        <source>Your purchase</source>
+        <translation type="unfinished">Your purchase</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/account_page.py"/>
+        <source>Cancel your subscription</source>
+        <translation type="unfinished">Cancel your subscription</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/account_page.py"/>
+        <source>Withdraw from a purchase</source>
+        <translation type="unfinished">Withdraw from a purchase</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/account_page.py"/>
         <source>Feedback</source>
         <translation>फ़ीडबैक</translation>
     </message>
@@ -153,8 +168,8 @@
     <name>CallNotice</name>
     <message>
         <location filename="../src/polyglotic_desktop/main.py"/>
-        <source>In some places everyone on a call has to agree before it&apos;s captioned. Tell the people you&apos;re talking with.</source>
-        <translation>कुछ जगहों पर कॉल के कैप्शन बनाने से पहले सभी की सहमति ज़रूरी है। कॉल में शामिल लोगों को बताएँ।</translation>
+        <source>In some places, everyone in a conversation has to agree before it&apos;s captioned. Tell the people you&apos;re talking with.</source>
+        <translation type="unfinished">कुछ जगहों पर बातचीत के कैप्शन बनाने से पहले सभी की सहमति ज़रूरी है। बातचीत में शामिल लोगों को बताएँ।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/main.py"/>
@@ -782,6 +797,26 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Saved sentences</source>
+        <translation type="unfinished">सहेजे गए वाक्य</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Open Saved sentences on the Words page</source>
+        <translation type="unfinished">शब्द पेज पर सहेजे गए वाक्य खोलें</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Open Polyglotic</source>
+        <translation type="unfinished">Polyglotic खोलें</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Open the main window</source>
+        <translation type="unfinished">मुख्य विंडो खोलें</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
         <source>Join windows</source>
         <translation>विंडो जोड़ें</translation>
     </message>
@@ -857,6 +892,16 @@
         <source>You: {now} words a minute, average {average}</source>
         <extracomment>Accessible name and tooltip for your own speaking pace row (microphone icon).</extracomment>
         <translation>आप: {now} शब्द प्रति मिनट, औसत {average}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Copy</source>
+        <translation type="unfinished">कॉपी करें</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Copy with time and language</source>
+        <translation type="unfinished">समय और भाषा के साथ कॉपी करें</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
@@ -1189,8 +1234,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/colour_controls.py"/>
-        <source>Dark text on cream: for bright rooms, light apps, documents and calls.</source>
-        <translation>क्रीम पर गहरा टेक्स्ट: रोशन कमरों, हल्के ऐप, दस्तावेज़ों और कॉल के लिए।</translation>
+        <source>Dark text on cream: for bright rooms, light apps and documents.</source>
+        <translation type="unfinished">क्रीम पर गहरा टेक्स्ट: रोशन कमरों, हल्के ऐप, दस्तावेज़ों के लिए।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/colour_controls.py"/>
@@ -1214,8 +1259,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/colour_controls.py"/>
-        <source>Dark ink on cream, a little crisper, readings in grey, Chinese in a textbook&apos;s handwriting: for bright rooms, light apps and calls.</source>
-        <translation>क्रीम पर गहरी स्याही, थोड़ा और साफ़, उच्चारण धूसर में, चीनी पाठ्यपुस्तक की लिखावट में: रोशन कमरों, हल्के ऐप और कॉल के लिए।</translation>
+        <source>Dark ink on cream, a little crisper, readings in grey, Chinese in a textbook&apos;s handwriting: for bright rooms, light apps and documents.</source>
+        <translation type="unfinished">क्रीम पर गहरी स्याही, थोड़ा और साफ़, उच्चारण धूसर में, चीनी पाठ्यपुस्तक की लिखावट में: रोशन कमरों, हल्के ऐप के लिए।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/colour_controls.py"/>
@@ -1372,8 +1417,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
-        <source>You choose - each stays off unless you turn it on:</source>
-        <translation>आप चुनें - हर एक तब तक बंद रहता है जब तक आप उसे चालू न करें:</translation>
+        <source>You choose what to share:</source>
+        <translation>आप चुनते हैं कि क्या साझा करना है:</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
@@ -1382,8 +1427,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
-        <source>How you use the app: how long you listen, how quickly captions appear, how many words you look up, and which well-known app you listen to most (like Discord, Zoom or Chrome). Never the words themselves, never audio, never the name of any other app.</source>
-        <translation>आप ऐप कैसे इस्तेमाल करते हैं: कितनी देर सुनते हैं, कैप्शन कितनी जल्दी आते हैं, कितने शब्द खोजते हैं, और कौन-सा जाना-माना ऐप सबसे ज़्यादा सुनते हैं (जैसे Discord, Zoom या Chrome)। शब्द कभी नहीं, आवाज़ कभी नहीं, किसी और ऐप का नाम कभी नहीं।</translation>
+        <source>How you use the app: how long you listen, how quickly captions appear, how many words you look up, and which well-known app you listen to most (like Chrome, Spotify or Steam). Never the words themselves, never audio, never the name of any other app.</source>
+        <translation type="unfinished">आप ऐप कैसे इस्तेमाल करते हैं: कितनी देर सुनते हैं, कैप्शन कितनी जल्दी आते हैं, कितने शब्द खोजते हैं, और कौन-सा जाना-माना ऐप सबसे ज़्यादा सुनते हैं (जैसे Chrome, Spotify या Steam)। शब्द कभी नहीं, आवाज़ कभी नहीं, किसी और ऐप का नाम कभी नहीं।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
@@ -1409,6 +1454,16 @@
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
         <source>Daily counts of how often you heard each dictionary word - no sentences, no times of day, nothing from your own mic. They help us improve levels and word suggestions. Your counts stay on this Mac either way.</source>
         <translation>आपने हर शब्दकोश-शब्द कितनी बार सुना, इसकी रोज़ की गिनती - कोई वाक्य नहीं, दिन का कोई समय नहीं, आपके अपने माइक से कुछ नहीं। इससे हम स्तर और शब्द सुझाव बेहतर बनाते हैं। आपकी गिनती हर हाल में इस Mac पर रहती है।</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/consent.py"/>
+        <source>Help improve the dictionaries</source>
+        <translation type="unfinished">Help improve the dictionaries</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/consent.py"/>
+        <source>Rare words we miss. No names, numbers or links, never tied to you.</source>
+        <translation type="unfinished">Share rare words our dictionaries miss. Names, numbers, emails and links are left out, and words are never tied to you.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
@@ -1487,6 +1542,39 @@
         <location filename="../src/polyglotic_desktop/ui_next/copying.py"/>
         <source>Saved</source>
         <translation>सहेजा गया</translation>
+    </message>
+</context>
+<context>
+    <name>CrashOffer</name>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Polyglotic closed unexpectedly</source>
+        <translation type="unfinished">Polyglotic अचानक बंद हो गया</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Polyglotic closed unexpectedly last time. Send the crash details to help fix it?</source>
+        <translation type="unfinished">पिछली बार Polyglotic अचानक बंद हो गया था। इसे ठीक करने में मदद के लिए क्रैश की जानकारी भेजें?</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>See what&apos;s sent</source>
+        <translation type="unfinished">देखें क्या भेजा जाएगा</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Don&apos;t send</source>
+        <translation type="unfinished">न भेजें</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Send</source>
+        <translation type="unfinished">भेजें</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Hide what&apos;s sent</source>
+        <translation type="unfinished">जो भेजा जाएगा, उसे छिपाएँ</translation>
     </message>
 </context>
 <context>
@@ -3069,18 +3157,18 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>With one app added on Home, turn on Also caption everything else the PC plays: everything except that app gets a caption window of its own, labelled Everything else - a call in one window, the game or video in the other, nothing in both. Windows can leave out only one app, so it&apos;s there with one app at a time (Windows 11).</source>
-        <translation>होम पर एक ऐप जोड़कर, पीसी पर चलने वाली बाकी हर चीज़ का भी कैप्शन चालू करें: उस ऐप को छोड़कर बाकी सब को अपनी कैप्शन विंडो मिलती है, जिस पर बाकी सब लिखा होता है - एक विंडो में कॉल, दूसरी में गेम या वीडियो, दोनों में कुछ भी दोहराया नहीं। Windows सिर्फ़ एक ऐप को छोड़ सकता है, इसलिए यह एक समय में एक ऐप के साथ ही है (Windows 11)।</translation>
+        <source>With one app added on Home, turn on Also caption everything else the PC plays: everything except that app gets a caption window of its own, labelled Everything else - a conversation in one window, the game or video in the other, nothing in both. Windows can leave out only one app, so it&apos;s there with one app at a time (Windows 11).</source>
+        <translation type="unfinished">होम पर एक ऐप जोड़कर, पीसी पर चलने वाली बाकी हर चीज़ का भी कैप्शन चालू करें: उस ऐप को छोड़कर बाकी सब को अपनी कैप्शन विंडो मिलती है, जिस पर बाकी सब लिखा होता है - एक विंडो में बातचीत, दूसरी में गेम या वीडियो, दोनों में कुछ भी दोहराया नहीं। Windows सिर्फ़ एक ऐप को छोड़ सकता है, इसलिए यह एक समय में एक ऐप के साथ ही है (Windows 11)।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>With one app added on Home, turn on Also caption everything else the Mac plays: everything except that app gets a caption window of its own, labelled Everything else - a call in one window, the game or video in the other, nothing in both. It&apos;s there with one app at a time.</source>
-        <translation>होम पर एक ऐप जोड़कर, Mac पर चलने वाली बाकी हर चीज़ का भी कैप्शन चालू करें: उस ऐप को छोड़कर बाकी सब को अपनी कैप्शन विंडो मिलती है, जिस पर बाकी सब लिखा होता है - एक विंडो में कॉल, दूसरी में गेम या वीडियो, दोनों में कुछ भी दोहराया नहीं। यह एक समय में एक ऐप के साथ ही है।</translation>
+        <source>With one app added on Home, turn on Also caption everything else the Mac plays: everything except that app gets a caption window of its own, labelled Everything else - a conversation in one window, the game or video in the other, nothing in both. It&apos;s there with one app at a time.</source>
+        <translation type="unfinished">होम पर एक ऐप जोड़कर, Mac पर चलने वाली बाकी हर चीज़ का भी कैप्शन चालू करें: उस ऐप को छोड़कर बाकी सब को अपनी कैप्शन विंडो मिलती है, जिस पर बाकी सब लिखा होता है - एक विंडो में बातचीत, दूसरी में गेम या वीडियो, दोनों में कुछ भी दोहराया नहीं। यह एक समय में एक ऐप के साथ ही है।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>With one app added on Home, turn on Also caption everything else the PC plays: everything except that app gets a caption window of its own, labelled Everything else - a call in one window, the game or video in the other, nothing in both. It&apos;s there with one app at a time.</source>
-        <translation>होम पर एक ऐप जोड़कर, पीसी पर चलने वाली बाकी हर चीज़ का भी कैप्शन चालू करें: उस ऐप को छोड़कर बाकी सब को अपनी कैप्शन विंडो मिलती है, जिस पर बाकी सब लिखा होता है - एक विंडो में कॉल, दूसरी में गेम या वीडियो, दोनों में कुछ भी दोहराया नहीं। यह एक समय में एक ऐप के साथ ही है।</translation>
+        <source>With one app added on Home, turn on Also caption everything else the PC plays: everything except that app gets a caption window of its own, labelled Everything else - a conversation in one window, the game or video in the other, nothing in both. It&apos;s there with one app at a time.</source>
+        <translation type="unfinished">होम पर एक ऐप जोड़कर, पीसी पर चलने वाली बाकी हर चीज़ का भी कैप्शन चालू करें: उस ऐप को छोड़कर बाकी सब को अपनी कैप्शन विंडो मिलती है, जिस पर बाकी सब लिखा होता है - एक विंडो में बातचीत, दूसरी में गेम या वीडियो, दोनों में कुछ भी दोहराया नहीं। यह एक समय में एक ऐप के साथ ही है।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
@@ -3265,31 +3353,25 @@
         <source>What we keep</source>
         <translation>हम क्या रखते हैं</translation>
     </message>
-    <message numerus="yes">
+    <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>Only speech leaves this PC: our server turns it into captions and translations, and never stores the audio, the captions or the translations. This PC holds the last %Ln minute(s) of each app&apos;s finished speech in memory, and sends it again only when you ask. Your transcript never leaves this PC, and it&apos;s gone when you quit Polyglotic unless you save it. We keep your account, your minutes, a record of each session (never what was said or the app&apos;s name) and the dictionary words you look up, save or mark - never the sentence around them. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share), and you can delete your learning data on Account. The privacy notice, below, says it all.</source>
-        <translation>
-            <numerusform>इस पीसी से सिर्फ़ बोली बाहर जाती है: हमारा सर्वर उसे कैप्शन और अनुवाद में बदलता है, और आवाज़, कैप्शन या अनुवाद कभी सहेजता नहीं। यह पीसी हर ऐप की पूरी हुई बोली के आखिरी %Ln मिनट मेमोरी में रखता है, और उसे फिर से सिर्फ़ तभी भेजता है जब आप कहें। आपका ट्रांसक्रिप्ट कभी इस पीसी से बाहर नहीं जाता, और Polyglotic से बाहर निकलने पर चला जाता है, जब तक आप उसे सहेज न लें। हम रखते हैं: आपका खाता, आपके मिनट, हर सत्र का रिकॉर्ड (कभी यह नहीं कि क्या कहा गया या ऐप का नाम) और शब्दकोश के जो शब्द आप खोजते, सहेजते या चिह्नित करते हैं - उनके आसपास का वाक्य कभी नहीं। उपयोग के आँकड़े और शब्दों की गिनती तभी साझा होती है जब आप उन्हें चालू करें (खाता &gt; क्या साझा करें, चुनें), और आप खाता पेज पर अपना सीखने का डेटा मिटा सकते हैं। नीचे दी गई निजता सूचना में सब कुछ लिखा है।</numerusform>
-            <numerusform>इस पीसी से सिर्फ़ बोली बाहर जाती है: हमारा सर्वर उसे कैप्शन और अनुवाद में बदलता है, और आवाज़, कैप्शन या अनुवाद कभी सहेजता नहीं। यह पीसी हर ऐप की पूरी हुई बोली के आखिरी %Ln मिनट मेमोरी में रखता है, और उसे फिर से सिर्फ़ तभी भेजता है जब आप कहें। आपका ट्रांसक्रिप्ट कभी इस पीसी से बाहर नहीं जाता, और Polyglotic से बाहर निकलने पर चला जाता है, जब तक आप उसे सहेज न लें। हम रखते हैं: आपका खाता, आपके मिनट, हर सत्र का रिकॉर्ड (कभी यह नहीं कि क्या कहा गया या ऐप का नाम) और शब्दकोश के जो शब्द आप खोजते, सहेजते या चिह्नित करते हैं - उनके आसपास का वाक्य कभी नहीं। उपयोग के आँकड़े और शब्दों की गिनती तभी साझा होती है जब आप उन्हें चालू करें (खाता &gt; क्या साझा करें, चुनें), और आप खाता पेज पर अपना सीखने का डेटा मिटा सकते हैं। नीचे दी गई निजता सूचना में सब कुछ लिखा है।</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>Only speech leaves this Mac: our server turns it into captions and translations, and never stores the audio, the captions or the translations. This Mac holds the last %Ln minute(s) of each app&apos;s finished speech in memory, and sends it again only when you ask. Your transcript never leaves this Mac, and it&apos;s gone when you quit Polyglotic unless you save it. We keep your account, your minutes, a record of each session (never what was said or the app&apos;s name) and the dictionary words you look up, save or mark - never the sentence around them. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share), and you can delete your learning data on Account. The privacy notice, below, says it all.</source>
-        <translation>
-            <numerusform>इस Mac से सिर्फ़ बोली बाहर जाती है: हमारा सर्वर उसे कैप्शन और अनुवाद में बदलता है, और आवाज़, कैप्शन या अनुवाद कभी सहेजता नहीं। यह Mac हर ऐप की पूरी हुई बोली के आखिरी %Ln मिनट मेमोरी में रखता है, और उसे फिर से सिर्फ़ तभी भेजता है जब आप कहें। आपका ट्रांसक्रिप्ट कभी इस Mac से बाहर नहीं जाता, और Polyglotic से बाहर निकलने पर चला जाता है, जब तक आप उसे सहेज न लें। हम रखते हैं: आपका खाता, आपके मिनट, हर सत्र का रिकॉर्ड (कभी यह नहीं कि क्या कहा गया या ऐप का नाम) और शब्दकोश के जो शब्द आप खोजते, सहेजते या चिह्नित करते हैं - उनके आसपास का वाक्य कभी नहीं। उपयोग के आँकड़े और शब्दों की गिनती तभी साझा होती है जब आप उन्हें चालू करें (खाता &gt; क्या साझा करें, चुनें), और आप खाता पेज पर अपना सीखने का डेटा मिटा सकते हैं। नीचे दी गई निजता सूचना में सब कुछ लिखा है।</numerusform>
-            <numerusform>इस Mac से सिर्फ़ बोली बाहर जाती है: हमारा सर्वर उसे कैप्शन और अनुवाद में बदलता है, और आवाज़, कैप्शन या अनुवाद कभी सहेजता नहीं। यह Mac हर ऐप की पूरी हुई बोली के आखिरी %Ln मिनट मेमोरी में रखता है, और उसे फिर से सिर्फ़ तभी भेजता है जब आप कहें। आपका ट्रांसक्रिप्ट कभी इस Mac से बाहर नहीं जाता, और Polyglotic से बाहर निकलने पर चला जाता है, जब तक आप उसे सहेज न लें। हम रखते हैं: आपका खाता, आपके मिनट, हर सत्र का रिकॉर्ड (कभी यह नहीं कि क्या कहा गया या ऐप का नाम) और शब्दकोश के जो शब्द आप खोजते, सहेजते या चिह्नित करते हैं - उनके आसपास का वाक्य कभी नहीं। उपयोग के आँकड़े और शब्दों की गिनती तभी साझा होती है जब आप उन्हें चालू करें (खाता &gt; क्या साझा करें, चुनें), और आप खाता पेज पर अपना सीखने का डेटा मिटा सकते हैं। नीचे दी गई निजता सूचना में सब कुछ लिखा है।</numerusform>
-        </translation>
+        <source>Only speech leaves this PC. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this PC until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share). The privacy notice has the rest.</source>
+        <translation type="unfinished">इस पीसी से सिर्फ़ बोली हुई आवाज़ बाहर जाती है। हमारा सर्वर उसे कैप्शन और अनुवाद में बदलता है और उन्हें या ऑडियो को स्टोर नहीं करता। ट्रांसक्रिप्ट इस पीसी पर तब तक रहती है जब तक आप ऐप बंद नहीं करते, जब तक कि आप उसे सेव न करें। हम आपका खाता, आपके मिनट, हर सत्र का रिकॉर्ड (कही गई बातें कभी नहीं) और आपके खोजे, सेव या चिह्नित किए हुए शब्द रखते हैं। उपयोग के आँकड़े और शब्दों की गिनती तभी साझा होती है जब आप उन्हें चालू करते हैं (खाता &gt; चुनें कि क्या साझा करना है)। बाकी जानकारी गोपनीयता सूचना में है।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>Captioning a call</source>
-        <translation>कॉल के कैप्शन बनाना</translation>
+        <source>Only speech leaves this Mac. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this Mac until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share). The privacy notice has the rest.</source>
+        <translation type="unfinished">इस Mac से सिर्फ़ बोली हुई आवाज़ बाहर जाती है। हमारा सर्वर उसे कैप्शन और अनुवाद में बदलता है और उन्हें या ऑडियो को स्टोर नहीं करता। ट्रांसक्रिप्ट इस Mac पर तब तक रहती है जब तक आप ऐप बंद नहीं करते, जब तक कि आप उसे सेव न करें। हम आपका खाता, आपके मिनट, हर सत्र का रिकॉर्ड (कही गई बातें कभी नहीं) और आपके खोजे, सेव या चिह्नित किए हुए शब्द रखते हैं। उपयोग के आँकड़े और शब्दों की गिनती तभी साझा होती है जब आप उन्हें चालू करते हैं (खाता &gt; चुनें कि क्या साझा करना है)। बाकी जानकारी गोपनीयता सूचना में है।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>In some places everyone on a call has to agree before it&apos;s captioned. Tell the people you&apos;re talking with.</source>
-        <translation>कुछ जगहों पर कॉल के कैप्शन बनाने से पहले सभी की सहमति ज़रूरी है। कॉल में शामिल लोगों को बताएँ।</translation>
+        <source>Captioning other people</source>
+        <translation type="unfinished">बातचीत के कैप्शन बनाना</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
+        <source>In some places, everyone in a conversation has to agree before it&apos;s captioned. Tell the people you&apos;re talking with.</source>
+        <translation type="unfinished">कुछ जगहों पर बातचीत के कैप्शन बनाने से पहले सभी की सहमति ज़रूरी है। बातचीत में शामिल लोगों को बताएँ।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
@@ -4087,23 +4169,23 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
-        <source>Everything the PC plays is captioned - a call&apos;s voices too. To caption one app instead, choose it below.</source>
-        <translation>पीसी पर चलने वाले सब कुछ का कैप्शन बनता है - कॉल की आवाज़ों का भी। इसके बजाय एक ऐप का कैप्शन बनाने के लिए, उसे नीचे चुनें।</translation>
+        <source>Everything the PC plays is captioned. To caption one app instead, choose it below.</source>
+        <translation type="unfinished">पीसी पर चलने वाली हर चीज़ के कैप्शन बनते हैं। इसके बजाय एक ऐप का कैप्शन बनाने के लिए, उसे नीचे चुनें।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
-        <source>Everything the Mac plays is captioned - a call&apos;s voices too. To caption one app instead, choose it below.</source>
-        <translation>Mac पर चलने वाले सब कुछ का कैप्शन बनता है - कॉल की आवाज़ों का भी। इसके बजाय एक ऐप का कैप्शन बनाने के लिए, उसे नीचे चुनें।</translation>
+        <source>Everything the Mac plays is captioned. To caption one app instead, choose it below.</source>
+        <translation type="unfinished">Mac पर चलने वाली हर चीज़ के कैप्शन बनते हैं। इसके बजाय एक ऐप का कैप्शन बनाने के लिए, उसे नीचे चुनें।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
-        <source>Everything the PC plays is captioned - a call&apos;s voices too.</source>
-        <translation>पीसी पर चलने वाले सब कुछ का कैप्शन बनता है - कॉल की आवाज़ों का भी।</translation>
+        <source>Everything the PC plays is captioned.</source>
+        <translation type="unfinished">पीसी पर चलने वाली हर चीज़ के कैप्शन बनते हैं।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
-        <source>Everything the Mac plays is captioned - a call&apos;s voices too.</source>
-        <translation>Mac पर चलने वाले सब कुछ का कैप्शन बनता है - कॉल की आवाज़ों का भी।</translation>
+        <source>Everything the Mac plays is captioned.</source>
+        <translation type="unfinished">Mac पर चलने वाली हर चीज़ के कैप्शन बनते हैं।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
@@ -4960,6 +5042,31 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>Off</source>
+        <translation>बंद</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>A few per caption</source>
+        <translation type="unfinished">हर कैप्शन में कुछ</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>Every new word</source>
+        <translation type="unfinished">हर नया शब्द</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>Word introductions (experimental)</source>
+        <translation type="unfinished">शब्द परिचय (प्रायोगिक)</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>Highlight likely new words in finished captions.</source>
+        <translation type="unfinished">पूरे हो चुके कैप्शन में संभावित नए शब्दों को हाइलाइट करें।</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
         <source>New captions stay bright</source>
         <translation>नए कैप्शन चमकीले रहते हैं</translation>
     </message>
@@ -5177,11 +5284,6 @@
         <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
         <source>&quot;You&quot; over what you say: as usual, in a badge, or not shown.</source>
         <translation>आपकी बात के ऊपर “आप” दिखाएँ: सामान्य रूप में, बैज में, या छिपाएँ।</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
-        <source>Off</source>
-        <translation>बंद</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
@@ -5652,18 +5754,18 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>CC-CEDICT, with pinyin. Lookups, your level, word introductions, the words you hear and save, and an Anki deck.</source>
-        <translation>CC-CEDICT, पिनयिन के साथ। शब्द खोज, आपका स्तर, शब्द परिचय, आपके सुने और सहेजे शब्द, और एक Anki डेक।</translation>
+        <source>CC-CEDICT, with pinyin. Lookups, your level, the words you hear and save, and an Anki deck.</source>
+        <translation type="unfinished">CC-CEDICT, पिनयिन के साथ। शब्द खोज, आपका स्तर, आपके सुने और सहेजे शब्द, और एक Anki डेक।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>ECDICT, with meanings in Chinese. Lookups, your level, word introductions, the words you hear and save, and an Anki deck.</source>
-        <translation>ECDICT, चीनी में अर्थों के साथ। शब्द खोज, आपका स्तर, शब्द परिचय, आपके सुने और सहेजे शब्द, और एक Anki डेक।</translation>
+        <source>ECDICT, with meanings in Chinese. Lookups, your level, the words you hear and save, and an Anki deck.</source>
+        <translation type="unfinished">ECDICT, चीनी में अर्थों के साथ। शब्द खोज, आपका स्तर, आपके सुने और सहेजे शब्द, और एक Anki डेक।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>From open data, meanings not checked by a person. Lookups, your level, word introductions, the words you hear and save, and an Anki deck.</source>
-        <translation>खुले डेटा से, अर्थ किसी व्यक्ति ने नहीं जाँचे। शब्द खोज, आपका स्तर, शब्द परिचय, आपके सुने और सहेजे शब्द, और एक Anki डेक।</translation>
+        <source>From open data, meanings not checked by a person. Lookups, your level, the words you hear and save, and an Anki deck.</source>
+        <translation type="unfinished">खुले डेटा से, अर्थ किसी व्यक्ति ने नहीं जाँचे। शब्द खोज, आपका स्तर, आपके सुने और सहेजे शब्द, और एक Anki डेक।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -5702,8 +5804,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Captions and translation work; there are no lookups or word introductions yet. We&apos;ll add a dictionary when one passes our check.</source>
-        <translation>कैप्शन और अनुवाद काम करते हैं; अभी शब्द खोज या शब्द परिचय नहीं हैं। जब कोई शब्दकोश हमारी जाँच में पास होगा, हम उसे जोड़ेंगे।</translation>
+        <source>Captions and translation work; there are no lookups yet. We&apos;ll add a dictionary when one passes our check.</source>
+        <translation type="unfinished">कैप्शन और अनुवाद काम करते हैं; अभी शब्द खोज नहीं है। जब कोई शब्दकोश हमारी जाँच में पास होगा, हम उसे जोड़ेंगे।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -5923,8 +6025,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Choose what you&apos;re learning and which new words captions highlight. Your level estimates the words you know. Captions and translation work in every language without these choices.</source>
-        <translation>चुनें कि आप क्या सीख रहे हैं और कैप्शन में कौन-से नए शब्द उभरें। आपके स्तर से अनुमान लगता है कि आपको कौन-से शब्द आते हैं। इन सेटिंग के बिना भी हर भाषा में कैप्शन और अनुवाद काम करते हैं।</translation>
+        <source>Choose what you&apos;re learning and set your level. Your level estimates the words you know. Captions and translation work in every language without these choices.</source>
+        <translation type="unfinished">चुनें कि आप क्या सीख रहे हैं और अपना स्तर तय करें। आपके स्तर से उन शब्दों का अनुमान लगाया जाता है जिन्हें आप जानते हैं। इन विकल्पों के बिना भी कैप्शन और अनुवाद हर भाषा में काम करते हैं।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -5933,8 +6035,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>None yet. Pick one above for lookups, your level and word introductions.</source>
-        <translation>अभी कोई भाषा नहीं है। शब्दों के अर्थ देखने, अपना स्तर तय करने और नए शब्दों से परिचय के लिए ऊपर से भाषा चुनें।</translation>
+        <source>None yet. Pick one above for lookups and your level.</source>
+        <translation type="unfinished">अभी कोई भाषा नहीं है। शब्दों के अर्थ देखने और अपना स्तर तय करने के लिए ऊपर से भाषा चुनें।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -5950,36 +6052,6 @@
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
         <source>Add language</source>
         <translation>भाषा जोड़ें</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Word introductions</source>
-        <translation>शब्द परिचय</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Choose how many likely new words captions highlight. Your level provides the estimate; click a word to correct it.</source>
-        <translation>चुनें कि कैप्शन में कितने ऐसे शब्द उभरें जो शायद आपके लिए नए हैं। इसका अनुमान आपके स्तर से लगता है। किसी शब्द का अनुमान सुधारने के लिए उस पर क्लिक करें।</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>A few</source>
-        <translation>कुछ</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Every new word</source>
-        <translation>हर नया शब्द</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Dotted yellow marks a new word; dashed green marks one in your deck. A saved word uses its category&apos;s colour. Marks appear only on finished captions in a language you&apos;re learning.</source>
-        <translation>नए शब्द के नीचे पीले बिंदु होते हैं और डेक के शब्द के नीचे हरी टूटी रेखा। सहेजे शब्द अपनी श्रेणी के रंग में दिखते हैं। ये निशान सिर्फ़ आपकी सीखी जा रही भाषा के पूरे कैप्शन में दिखते हैं।</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>After you hear a word a few times, it appears under Repeated words on the Words page. Add it to your deck there or from its lookup to include it in your next Anki export.</source>
-        <translation>कोई शब्द कई बार सुनने पर शब्द पेज के बार-बार सुने शब्दों में दिखता है। अगले Anki एक्सपोर्ट में शामिल करने के लिए उसे वहीं से या उसका अर्थ देखते समय डेक में जोड़ें।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -6198,6 +6270,11 @@
         <location filename="../src/polyglotic_desktop/ui_next/pack_row.py"/>
         <source>On this Mac: version {version}, {size}.</source>
         <translation>इस Mac पर: संस्करण {version}, {size}।</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/pack_row.py"/>
+        <source>AI voice</source>
+        <translation type="unfinished">AI voice</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/pack_row.py"/>
@@ -6521,6 +6598,42 @@
     <name>LookupCard</name>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Egyptian</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">मिस्री</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Levantine</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">लेवेंटाइन</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Gulf</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">खाड़ी</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Hijazi</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">हिजाज़ी</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Moroccan</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">मोरक्को</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Tunisian</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">ट्यूनीशियाई</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
         <source>{classes} · {gloss}</source>
         <translation>{classes} · {gloss}</translation>
     </message>
@@ -6657,6 +6770,11 @@
         <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
         <source>Translated by a machine, not yet checked by a person</source>
         <translation>मशीनी अनुवाद, इंसान ने अभी जाँचा नहीं है</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>AI voice</source>
+        <translation type="unfinished">AI voice</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
@@ -7202,6 +7320,11 @@
         <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
         <source>Send code</source>
         <translation>कोड भेजें</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
+        <source>I confirm that I am at least {age} years old.</source>
+        <translation type="unfinished">I confirm that I am at least {age} years old.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
@@ -7892,8 +8015,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/panels.py"/>
-        <source>A small syllable over each Cantonese character, its tone as a raised number (hai⁶), from the Cantonese dictionary - once you learn Cantonese and its dictionary is here.</source>
-        <translation>हर कैंटोनीज़ अक्षर के ऊपर एक छोटा अक्षरांश, उसका स्वर ऊपर लिखी संख्या के रूप में (hai⁶), कैंटोनीज़ शब्दकोश से - जब आप कैंटोनीज़ सीखते हों और उसका शब्दकोश यहाँ हो।</translation>
+        <source>A small syllable over each Cantonese character, its tone as a raised number (hai⁶), from the Cantonese dictionary - once its dictionary is here.</source>
+        <translation type="unfinished">हर कैंटोनीज़ अक्षर के ऊपर एक छोटा अक्षरांश, उसका स्वर ऊपर लिखी संख्या के रूप में (hai⁶), कैंटोनीज़ शब्दकोश से - जब वह यहाँ हो।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/panels.py"/>
@@ -7922,8 +8045,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/panels.py"/>
-        <source>An accent over the stressed vowel of each Russian word (молоко́), from the Russian dictionary - none where the dictionary has a word stressed two ways (ру́ки, руки́): its card shows both. Once you learn Russian and its dictionary is here.</source>
-        <translation>हर रूसी शब्द के बलाघात वाले स्वर के ऊपर एक चिह्न (молоко́), रूसी शब्दकोश से - जहाँ शब्दकोश किसी शब्द पर दो तरह से बल देता है (ру́ки, руки́) वहाँ कोई नहीं: उसका कार्ड दोनों दिखाता है। जब आप रूसी सीखते हों और उसका शब्दकोश यहाँ हो।</translation>
+        <source>An accent over the stressed vowel of each Russian word (молоко́), from the Russian dictionary - none where the dictionary has a word stressed two ways (ру́ки, руки́): its card shows both. Shows once the Russian dictionary is here.</source>
+        <translation type="unfinished">हर रूसी शब्द के बलाघात वाले स्वर के ऊपर एक चिह्न (молоко́), रूसी शब्दकोश से - जहाँ शब्दकोश किसी शब्द पर दो तरह से बल देता है (ру́ки, руки́) वहाँ कोई नहीं: उसका कार्ड दोनों दिखाता है। रूसी शब्दकोश यहाँ होने पर दिखता है।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/panels.py"/>
@@ -8246,8 +8369,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/preset_popover.py"/>
-        <source>Calls and chats: your speech too</source>
-        <translation>कॉल और चैट: आपकी बोली भी</translation>
+        <source>Conversations: your speech too</source>
+        <translation type="unfinished">बातचीत और चैट: आपकी बोली भी</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/preset_popover.py"/>
@@ -8970,6 +9093,16 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Play</source>
+        <translation>Play</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Play saved sentence aloud</source>
+        <translation>Play saved sentence aloud</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
         <source>Move to…</source>
         <translation>यहाँ ले जाएँ…</translation>
     </message>
@@ -9005,6 +9138,16 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Newest first</source>
+        <translation type="unfinished">सबसे नया पहले</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Oldest first</source>
+        <translation type="unfinished">सबसे पुराना पहले</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
         <source>Filter by saved word</source>
         <translation>सहेजे शब्द से फ़िल्टर करें</translation>
     </message>
@@ -9027,6 +9170,16 @@
         <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
         <source>All saved words</source>
         <translation>सभी सहेजे शब्द</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Stop saved sentence</source>
+        <translation>Stop saved sentence</translation>
     </message>
 </context>
 <context>
@@ -10105,6 +10258,16 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/transcript_window.py"/>
+        <source>Unsave caption</source>
+        <translation type="unfinished">सहेजा गया कैप्शन हटाएँ</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/transcript_window.py"/>
+        <source>Save caption</source>
+        <translation type="unfinished">कैप्शन सहेजें</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/transcript_window.py"/>
         <source>{app} - shows my speech</source>
         <translation>{app} - मेरी बोली दिखाता है</translation>
     </message>
@@ -10571,6 +10734,11 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
+        <source>Check connection</source>
+        <translation type="unfinished">Check connection</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Use a code</source>
         <translation>कोड इस्तेमाल करें</translation>
     </message>
@@ -10633,6 +10801,21 @@
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Restore purchase</source>
         <translation>खरीद बहाल करें</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
+        <source>Checking the caption connection…</source>
+        <translation type="unfinished">Checking the caption connection…</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
+        <source>Captions can reach our server from here.</source>
+        <translation type="unfinished">Captions can reach our server from here.</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
+        <source>Captions can’t reach our server from here.</source>
+        <translation type="unfinished">Captions can’t reach our server from here.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
@@ -11138,6 +11321,16 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
+        <source>Stop</source>
+        <translation>रोकें</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
+        <source>Play</source>
+        <translation>Play</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
         <source>Remove</source>
         <translation>हटाएँ</translation>
     </message>
@@ -11160,6 +11353,11 @@
         <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
         <source>Move to another category</source>
         <translation>दूसरी श्रेणी में ले जाएँ</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
+        <source>Play aloud</source>
+        <translation>Play aloud</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
@@ -11439,6 +11637,11 @@
         <location filename="../src/polyglotic_desktop/ui_next/words_page.py"/>
         <source>Anki import help</source>
         <translation>Anki में इंपोर्ट की मदद</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/words_page.py"/>
+        <source>Saved sentences</source>
+        <translation type="unfinished">सहेजे गए वाक्य</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/words_page.py"/>

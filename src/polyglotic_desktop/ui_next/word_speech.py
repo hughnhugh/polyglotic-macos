@@ -53,6 +53,7 @@ class WordSpeech(QObject):
         recorded: Callable[[Voice, str], bool] = lambda _voice, _word: False,
         recorded_voices: Callable[[], tuple[Voice, ...]] | None = None,
         better: BetterVoice | None = None,
+        generated: Callable[[Voice, str], bool] = lambda _voice, _word: False,
     ) -> None:
         """`hush`: told when the app's own sound plays (the speech
         pipeline's), from the speaker's thread; `open_url`: opens Windows'
@@ -66,6 +67,7 @@ class WordSpeech(QObject):
         super().__init__(parent)
         self.speaker = speaker
         self._recorded = recorded
+        self._generated = generated
         self._recorded_voices = recorded_voices
         self.hush = hush
         self._open_url = open_url
@@ -134,6 +136,13 @@ class WordSpeech(QObject):
         if self.voice(language, text, recorded_as) is None:
             return Say.NO_VOICE
         return Say.SPEAKING if self.speaking == self.key(text, language) else Say.READY
+
+    def generated_voice(
+        self, language: str, text: str, recorded_as: Sequence[str] = ()
+    ) -> bool:
+        """Whether the clip selected for this word is pack-generated speech."""
+        chosen = self._choose(language, text, recorded_as)
+        return chosen is not None and self._generated(*chosen)
 
     def toggle(self, text: str, language: str, recorded_as: Sequence[str] = ()) -> None:
         """A click on the button (or its key): says the word, or stops it.

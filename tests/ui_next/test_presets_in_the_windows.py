@@ -166,13 +166,12 @@ def test_cog_pace_is_a_plain_switch_and_reopens_saved(
     assert popover.rows["show_pace"] is popover.pace_switch
     assert popover.pace_switch.text() == "Show speaking pace (WPM)"
     assert popover.pace_switch.accessibleName() == "Show speaking pace (WPM)"
-    assert popover.pace_switch.isChecked()
+    assert not popover.pace_switch.isChecked()
     assert popover.findChild(QPushButton, "settings_popover.pace_undo") is None
     popover.pace_switch.click()
-    assert window.pace.isHidden()
+    assert window.pace.isVisible()
     popover.pace_switch.click()
-    assert window.choices.show_pace and window.pace.isVisible()
-    popover.pace_switch.click()
+    assert not window.choices.show_pace and window.pace.isHidden()
     windows.save_now()
     restored = CaptionWindows(store, MIC, lambda: [FULL_HD])
     try:

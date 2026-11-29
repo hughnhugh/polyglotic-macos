@@ -284,6 +284,8 @@ class CaptionWindows(QObject):
     """An app's key: stop captioning it (its window's close)."""
     transcript_wanted = Signal(str)
     all_settings_wanted = Signal()
+    saved_sentences_wanted = Signal()
+    main_window_wanted = Signal()
     opacity_wanted = Signal(float)
     links_wanted = Signal(bool, tuple)
     class_colours_wanted = Signal(bool)
@@ -662,6 +664,8 @@ class CaptionWindows(QObject):
         window.unlock_wanted.connect(self.unlock_wanted)
         window.hide_wanted.connect(self.hide_wanted)
         window.all_settings_wanted.connect(self.all_settings_wanted)
+        window.saved_sentences_wanted.connect(self.saved_sentences_wanted)
+        window.main_window_wanted.connect(self.main_window_wanted)
         window.opacity_wanted.connect(
             lambda opacity: self._set_opacity(window, opacity)
         )
@@ -985,8 +989,11 @@ class CaptionWindows(QObject):
         low, high = CAPTION_TEXT_SIZES
         chosen = round(min(high, max(low, size)), 2)
         sizes = dict(window.choices.language_sizes)
-        if chosen == sizes.get(code, 1.0):
+        if code in sizes and chosen == sizes[code]:
             return
+        # Dict order records which member of a script family the learner
+        # sized most recently. Re-choosing an existing language moves it last.
+        sizes.pop(code, None)
         sizes[code] = chosen
         window.choices = replace(window.choices, language_sizes=sizes)
         window.set_language_sizes(sizes)

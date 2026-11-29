@@ -59,9 +59,34 @@ change is being confirmed.
 
 ### New
 
+- The caption bar has two new buttons: one opens your Saved sentences, the other brings back the main window.
+- Account shows cancel and withdraw links where they apply.
+- Generated word-pack voices are labelled as AI voices.
+- Sign-up asks for age confirmation where a country's age floor is higher.
+- Mainland China sign-in asks separately before speech crosses a border.
+- Checkout can check the caption connection before payment.
+- Play saved sentences and words aloud from Words.
+
 ### Better
 
+- Arabic lookups find everyday Egyptian, Levantine, Gulf and Maghrebi words, labelled by dialect.
+- A caption's bookmark fills once it's saved. Click it again to remove the sentence, in the transcript too.
+- Select words in a caption and copy them on their own. Right-click Copy now leaves out the time and language.
+- Right-click's Copy with time and language still copies a line with its time and language.
+- Words per minute start off, and a line's language is named only when it changes. Your own choices stay.
+- Japanese starts with both kana and romaji readings, unless you've chosen.
+- Settings can share rare words our dictionaries miss (Help improve the dictionaries).
+- New-word introductions are off by default; turn them on in the Lab.
+- Saved sentences show their saved time, can be sorted, and have quick section links with counts.
+- Back to live shows its key, so you know Space (or your own key) takes you there.
+
 ### Fixed
+
+- Japanese, Cantonese and Russian lines show their reading line even when you aren't learning that language.
+- Steady and Calm no longer leave a line grey after its words were said, or show a joined line twice.
+- Cantonese lines take the same text size as Mandarin unless you set their own.
+- Removing a saved sentence no longer moves the Words page away from your place.
+- Space and other in-window hotkeys work again after you click away and back.
 
 ## 0.1.13 - 2026-11-28
 

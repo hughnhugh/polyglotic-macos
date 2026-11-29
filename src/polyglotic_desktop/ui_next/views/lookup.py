@@ -223,6 +223,13 @@ class Learner(Protocol):
         decision 0175)."""
         ...
 
+    def pack_of(self, language: str | None) -> BasicDictionary | None:
+        """The pack on this PC for a row in `language`, learned or not - its
+        own learner's once learned (`of`), else the one its lookups use -
+        or None: no pack of its language here. What its reading line is
+        read from (`reading_lines.reader`; polyglotic-hq 1010)."""
+        ...
+
     def knowledge_of(self, language: str | None) -> Knowledge | None:
         """What the learner knows in a row's `language`: the one answer per
         word (polyglotic-hq 373) - None where no dictionary here knows its
@@ -609,6 +616,12 @@ class Lookup:
         `names_first`, polyglotic-hq 464)."""
         entries = self._tools().lookup(word)
         shown = self._shown
+        if not entries and self.pinned and shown is not None and not shown.history:
+            tools = self._tools()
+            report = getattr(tools, "empty_lookup", None)
+            language = shown.language or getattr(tools, "language", None)
+            if report is not None and language is not None:
+                report(word, language)
         if (
             shown is not None
             and not shown.history

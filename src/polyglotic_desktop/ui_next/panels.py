@@ -1451,8 +1451,8 @@ class ReadingLinesPanel(_LookGroup):
             _tr("Jyutping above Cantonese"),
             _tr(
                 "A small syllable over each Cantonese character, its tone as a "
-                "raised number (hai⁶), from the Cantonese dictionary - once you "
-                "learn Cantonese and its dictionary is here."
+                "raised number (hai⁶), from the Cantonese dictionary - once its "
+                "dictionary is here."
             ),
             lambda on: view.set_reading_line("yue", on),
         )
@@ -1489,8 +1489,8 @@ class ReadingLinesPanel(_LookGroup):
             _tr(
                 "An accent over the stressed vowel of each Russian word (молоко́), "
                 "from the Russian dictionary - none where the dictionary has a word "
-                "stressed two ways (ру́ки, руки́): its card shows both. Once you "
-                "learn Russian and its dictionary is here."
+                "stressed two ways (ру́ки, руки́): its card shows both. Shows once "
+                "the Russian dictionary is here."
             ),
             lambda on: view.set_reading_line("ru", on),
         )

@@ -3,8 +3,7 @@
 One plain screen, the same everywhere (project 012, agreed 2026-11-04).
 What the service needs - the account, the minutes listened, connection
 data, and learning data as dictionary entries and times - is explained,
-not asked: it isn't optional. Three choices are asked, each off until the
-user says yes:
+not asked: it isn't optional. Three choices are asked:
 - **Usage statistics** - how the app is used, with no words or audio;
 - **Crash reports** - what went wrong in the code, with no captions;
 - **Share how often you hear words** - daily counts per dictionary word,
@@ -58,13 +57,28 @@ main window leaves (`ui_next.main_window.FRAME`)."""
 MIN_SCROLL = 120
 """The least the explanation and choices get on the tiniest screen: a few
 lines, scrolling."""
-WIDEST = 680
+WIDEST = 740
 """The widest it grows, in px at a text size factor of 1.0 (`TextDialog.
 at_text_size`), before its explanation scrolls on a screen with the room
 (`_fit`): at the app's Normal (1.3 since decision 0244) a screen 1040 px
 tall scrolled it at its least width in Linux's fonts, wider than Windows'
-(polyglotic-hq 524). Its paragraphs' lines stay readable at it."""
+(polyglotic-hq 524). 680 until the fourth choice, Help improve the
+dictionaries (1056), which scrolled it at Normal and Windows' 110 % on
+Linux; range 680-800, where its paragraphs' lines stay readable."""
 WIDEN_STEP = 20
+
+USAGE_DEFAULT_COUNTRIES = frozenset({"AU", "CA", "NZ", "US"})
+"""Countries where content-free usage statistics start on (RULES #29).
+
+Every other country, including the EU, EEA, UK and Switzerland, starts off.
+The country is the OS region on a fresh first run; an existing choice always
+wins instead.
+"""
+
+
+def usage_on_by_default(country: str | None) -> bool:
+    """The fresh-profile usage default for an ISO 3166-1 alpha-2 country."""
+    return country is not None and country.upper() in USAGE_DEFAULT_COUNTRIES
 
 
 def agreement_needed(current: ConsentChoice | None) -> bool:
@@ -84,13 +98,15 @@ class ConsentDialog(TextDialog):
         parent: QWidget | None = None,
         clock: Callable[[], datetime] = lambda: datetime.now(UTC),
         tester: bool | None = None,
+        country: str | None = None,
     ) -> None:
         """`current`: the choices so far (from settings), or None at first
-        run - then every choice starts off. `clock`: when the tester says
+        run - then the regional usage default applies. `clock`: when the tester says
         yes. `tester`: whether the account is an alpha tester's - then usage
         statistics and crash reports are on, and stay on (polyglotic-hq
         275); None: not known yet (the first run asks before the code), and
-        the screen says it as a fact for testers."""
+        the screen says it as a fact for testers. `country`: the OS region's
+        ISO country code, used only when `current` is None."""
         super().__init__(parent)
         self.asks = agreement_needed(current)
         """Whether the screen asks for the yes (else it says when it was given)."""
@@ -127,7 +143,7 @@ class ConsentDialog(TextDialog):
         notice.addStretch(1)
         layout.addLayout(notice)
 
-        choose = QLabel(self.tr("You choose - each stays off unless you turn it on:"))
+        choose = QLabel(self.tr("You choose what to share:"))
         choose.setWordWrap(True)
         layout.addWidget(choose)
         self.usage = self._choice(
@@ -136,7 +152,7 @@ class ConsentDialog(TextDialog):
             self.tr(
                 "How you use the app: how long you listen, how quickly captions "
                 "appear, how many words you look up, and which well-known app you "
-                "listen to most (like Discord, Zoom or Chrome). Never the words "
+                "listen to most (like Chrome, Spotify or Steam). Never the words "
                 "themselves, never audio, never the name of any other app."
             ),
             layout,
@@ -169,10 +185,22 @@ class ConsentDialog(TextDialog):
             ),
             layout,
         )
+        self.word_gaps = self._choice(
+            "word_gaps",
+            self.tr("Help improve the dictionaries"),
+            self.tr(
+                "Rare words we miss. No names, numbers or links, never tied to you."
+            ),
+            layout,
+        )
         if current is not None:
             self.usage.setChecked(current.usage)
             self.crashes.setChecked(current.crashes)
             self.exposures.setChecked(current.exposures)
+            self.word_gaps.setChecked(current.word_gaps)
+        else:
+            self.usage.setChecked(usage_on_by_default(country))
+            self.word_gaps.setChecked(usage_on_by_default(country))
         self.tester = tester
         if tester:
             for box in (self.usage, self.crashes):
@@ -427,10 +455,11 @@ class ConsentDialog(TextDialog):
         layout.addWidget(detail)
         return box
 
-    def choices(self) -> tuple[bool, bool, bool]:
-        """(usage statistics, crash reports, sharing exposure counts)."""
+    def choices(self) -> tuple[bool, bool, bool, bool]:
+        """Usage, crashes, exposure counts, and dictionary gaps."""
         return (
             self.usage.isChecked(),
             self.crashes.isChecked(),
             self.exposures.isChecked(),
+            self.word_gaps.isChecked(),
         )

@@ -154,6 +154,45 @@ def test_scrolled_back_new_lines_are_counted_until_back_to_live(
     assert window.transcript.scroll.following
 
 
+def test_back_to_live_keycap_follows_its_key_and_none(window: TranscriptWindow) -> None:
+    window.list.scroll_by(400)
+    window.refresh()
+    window.set_live_keys("F9")
+    assert window.pill.keycap.text() == "F9" and window.pill.keycap.isVisible()
+    window.set_live_keys("")
+    assert window.pill.keycap.isHidden()
+
+
+@pytest.mark.parametrize("text_scale", [1.0, 2.0], ids=["100%", "200%"])
+def test_back_to_live_keycap_fits_or_drops_at_the_least_width(
+    qapp: QApplication, text_scale: float
+) -> None:
+    style.use_text_scale(text_scale)
+    shown = TranscriptWindow("Discord.exe", made_up(), DISCORD, TranscriptChoices())
+    shown.show()
+    try:
+        shown.list.scroll_by(400)
+        shown.refresh()
+        shown.resize(shown.minimumWidth(), shown.height())
+        shown.set_live_keys("Space")
+        shown._place_overlays()
+        qapp.processEvents()
+        assert shown.pill.keycap.isVisible()
+        assert shown.pill.words.text() == "Back to live"
+        assert shown.pill.words.width() >= shown.pill.words.sizeHint().width()
+        shown.set_live_keys("Control+" * 20 + "Page Down")
+        shown._place_overlays()
+        qapp.processEvents()
+        assert shown.pill.keycap.isHidden()
+        assert shown.pill.words.text() == "Back to live"
+        assert shown.pill.words.width() >= shown.pill.words.sizeHint().width()
+        assert shown.pill.x() >= 0
+        assert shown.pill.x() + shown.pill.width() <= shown.list.width()
+    finally:
+        shown.close()
+        style.use_text_scale(1.0)
+
+
 def test_search_counts_matches_and_says_when_there_are_none(
     window: TranscriptWindow,
 ) -> None:

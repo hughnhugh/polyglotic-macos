@@ -477,7 +477,9 @@ def test_a_source_is_named_on_its_first_card_not_on_every_one(
         and "You" in yours[0]
         and all("You" not in label for label in yours[1:])
     )
-    assert all("English" in label for label in labels)
+    # one language throughout: named on the first card only (1010)
+    assert "English" in labels[0]
+    assert all("English" not in label for label in labels[1:])
 
 
 # -- after 553's first recording of the stack (2026-11-20) ---------------------------

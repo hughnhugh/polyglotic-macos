@@ -90,6 +90,7 @@ def entry_from_record(record: EntryRecord) -> DictionaryEntry:
         meanings=record.meanings,
         sense_classes=record.sense_classes,
         sense_prefixes=record.sense_prefixes,
+        sense_dialects=record.sense_dialects,
         frequency_rank=record.frequency_rank,
         levels=record.levels,
         is_name=record.headword[:1].isupper() and len(record.headword) > 1,

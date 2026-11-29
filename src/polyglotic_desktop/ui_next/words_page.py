@@ -62,7 +62,7 @@ from PySide6.QtCore import (
     Signal,
     Slot,
 )
-from PySide6.QtGui import QColor, QPalette, QShowEvent
+from PySide6.QtGui import QColor, QHideEvent, QKeyEvent, QPalette, QShowEvent
 from PySide6.QtWidgets import (
     QApplication,
     QFileDialog,
@@ -110,6 +110,7 @@ from polyglotic_desktop.ui_next.lookup_card import LookupCard
 from polyglotic_desktop.ui_next.main_window import WORDS_COLUMN
 from polyglotic_desktop.ui_next.save_folder import SaveFolder
 from polyglotic_desktop.ui_next.saved_sentences import SavedSentences
+from polyglotic_desktop.ui_next.selection_reading import SelectionReading
 from polyglotic_desktop.ui_next.views.lookup import WordAt
 from polyglotic_desktop.ui_next.views.placement import area_for
 from polyglotic_desktop.ui_next.views.words import (
@@ -126,6 +127,7 @@ from polyglotic_desktop.ui_next.views.words import (
     level_line,
     word_text,
 )
+from polyglotic_desktop.ui_next.word_speech import WordSpeech
 from polyglotic_desktop.ui_next.word_table import (
     Column,
     Item,
@@ -316,6 +318,7 @@ class LanguageWords(QWidget):
         learner: WordsLearner,
         card: LookupCard | None,
         save_folder: SaveFolder | None = None,
+        speech: WordSpeech | None = None,
     ) -> None:
         """`save_folder`: where the exports' save dialogs open (none:
         Documents, the last export's folder remembered while it's open)."""
@@ -325,6 +328,9 @@ class LanguageWords(QWidget):
         self.content.setSpacing(16)  # as the page's own column (`home.Page`)
         self.learner = learner
         self.card = card
+        self.speech = speech
+        if speech is not None:
+            speech.changed.connect(self._speech_changed)
         self.save_folder = save_folder or SaveFolder()
         self.rows = WordRows(self._text)
         chinese = learner.is_chinese
@@ -337,6 +343,7 @@ class LanguageWords(QWidget):
         self._later.timeout.connect(self.refresh)
 
         level = Card(_tr("Your level"))
+        self.level_card = level
         line = QHBoxLayout()
         self.level = label("", wrap=True)
         self.level.setObjectName("words.level")
@@ -367,6 +374,7 @@ class LanguageWords(QWidget):
                 "New words you hear often, most frequent first. Add useful ones to your deck."
             ),
         )
+        self.hearing_card = hearing
         self.hearing = WordTable(
             "words.keep_hearing",
             (Column.WORD, Column.MEANING, Column.ADD, Column.KNOWN),
@@ -407,6 +415,7 @@ class LanguageWords(QWidget):
             _tr("Your words"),
             _tr("Every word you have heard, saved or given a status."),
         )
+        self.words_card = words
         filters = Flow()
         self.status = Combo()
         self.status.setObjectName("words.filter")
@@ -462,6 +471,7 @@ class LanguageWords(QWidget):
                 "and white because captions use them for translations and speech."
             ),
         )
+        self.saved_card = saved
         self.categories = QWidget()
         self.category_rows = _column(self.categories)
         saved.add(self.categories)
@@ -478,7 +488,13 @@ class LanguageWords(QWidget):
         saved.add(add)
         self.saved = WordTable(
             "words.saved",
-            (Column.WORD, Column.MEANING, Column.CATEGORY, Column.REMOVE),
+            (
+                Column.WORD,
+                Column.MEANING,
+                Column.CATEGORY,
+                Column.PLAY,
+                Column.REMOVE,
+            ),
             self.rows,
             chinese,
         )
@@ -507,7 +523,9 @@ class LanguageWords(QWidget):
         saved.add(self.saved_empty)
         self.content.addWidget(saved)
 
-        self.sentences = SavedSentences(lambda: self.learner.vocabulary)
+        self.sentences = SavedSentences(
+            lambda: self.learner.vocabulary, speech, language_of(learner)
+        )
         """Saved sentences, searched (polyglotic-hq 459)."""
         self._sentences_dirty = True
         self.content.addWidget(self.sentences)
@@ -519,6 +537,7 @@ class LanguageWords(QWidget):
                 "import into Anki, or as an Anki deck to open in Anki."
             ),
         )
+        self.export_card = export
         choice = Flow()  # the buttons under the choice where it's narrow (354)
         self.only_new = WrapCheckBox(_tr("Only words not yet exported in this format"))
         self.only_new.setObjectName("words.export_only_new")
@@ -548,6 +567,26 @@ class LanguageWords(QWidget):
         self.exporting: threading.Thread | None = None
         """The export writing its file, on a thread of its own (273)."""
         self._written.connect(self._export_written)  # queued: from that thread
+        self.section_links = QWidget()
+        self.section_links.setObjectName("words.section_links")
+        section_flow = Flow(self.section_links)
+        self._section_buttons: list[tuple[QPushButton, Card, str]] = []
+        for name, title, target in (
+            ("level", _tr("Your level"), self.level_card),
+            ("heard", _tr("What you've heard"), self.heard),
+            ("repeated", _tr("Repeated words"), self.hearing_card),
+            ("words", _tr("Your words"), self.words_card),
+            ("saved", _tr("Saved words"), self.saved_card),
+            ("sentences", _tr("Saved sentences"), self.sentences),
+            ("export", _tr("Export to Anki"), self.export_card),
+        ):
+            button = _button(title, f"words.section_link.{name}")
+            button.setProperty("kind", "ghost")
+            button.clicked.connect(lambda _=False, widget=target: self._go_to(widget))
+            section_flow.addWidget(button)
+            self._section_buttons.append((button, target, title))
+        # Directly below the language summary, before the first card.
+        self.content.insertWidget(1, self.section_links)
         self.content.addWidget(export)
         self._read_parts: tuple[QWidget, ...] = (
             self.heard, self.summary, hearing, words, saved, self.sentences, export
@@ -617,6 +656,33 @@ class LanguageWords(QWidget):
             if self._sentences_dirty:  # read the first time it shows (459)
                 self._sentences_dirty = False
                 self.sentences.refresh()
+            self._refresh_section_links()
+
+    def _go_to(self, widget: QWidget) -> None:
+        """Bring a Words section named by the overview links into view."""
+        page = self.parentWidget()
+        while page is not None and not isinstance(page, QScrollArea):
+            page = page.parentWidget()
+        if page is not None:
+            page.ensureWidgetVisible(widget, 0, style.px(12))
+
+    def _refresh_section_links(self) -> None:
+        """Keep the at-a-glance section counts with the current vocabulary.
+        Your level's link is its name alone: a level isn't a count (1098)."""
+        vocabulary = self.learner.vocabulary
+        counts: dict[Card, int] = {
+            self.heard: self.heard.words_met,
+            self.hearing_card: len(vocabulary.keep_hearing(MAX_ROWS)),
+            self.words_card: len(vocabulary.met_words()),
+            self.saved_card: len(vocabulary.saved_words),
+            self.sentences: len(vocabulary.sentences),
+            self.export_card: len(vocabulary.saved_words),
+        }
+        for button, target, title in self._section_buttons:
+            count = counts.get(target)
+            button.setText(
+                title if count is None else f"{title} ({QLocale().toString(count)})"
+            )
 
     def count(self) -> None:
         """Its words met counted for its heading alone, while it's closed
@@ -827,6 +893,38 @@ class LanguageWords(QWidget):
             self.menu.popup(cell.bottomLeft())
         elif column == Column.REMOVE:
             vocabulary.unsave(entry_id)
+        elif column == Column.PLAY and self.speech is not None:
+            text = self.rows.text(entry_id)
+            if text is not None:
+                if self.sentences.reading is not None:
+                    self.sentences.reading.stop()
+                self.speech.toggle(text.headword, language_of(self.learner))
+
+    def use_speech(self, speech: WordSpeech) -> None:
+        """Use the shared word speaker without connecting its signal twice."""
+        if self.speech is speech:
+            return
+        if self.speech is not None:
+            self.speech.changed.disconnect(self._speech_changed)
+        self.speech = speech
+        speech.changed.connect(self._speech_changed)
+        self.sentences.use_speech(speech)
+        self._speech_changed()
+
+    def _speech_changed(self) -> None:
+        """Keep saved-word Play/Stop text and accessibility state current."""
+        playing: EntryId | None = None
+        if self.speech is not None:
+            language = language_of(self.learner)
+            for item in self.saved.words.items:
+                text = self.rows.text(item.entry_id)
+                if (
+                    text is not None
+                    and self.speech.state(text.headword, language).value == "speaking"
+                ):
+                    playing = item.entry_id
+                    break
+        self.saved.set_playing(playing)
 
     def _for_picked(self, table: WordTable, bar: SelectionBar, key: str) -> None:
         """An action for every word picked in `table` (342): a status for
@@ -1188,6 +1286,7 @@ class WordsPage(Page):
         card: LookupCard | None,
         save_folder: SaveFolder | None = None,
         opened: OpenLanguages | None = None,
+        speech: WordSpeech | None = None,
     ) -> None:
         """`opened`: which sections were left open (none: this run only)."""
         super().__init__(_tr("Words"), WORDS_COLUMN)
@@ -1199,6 +1298,8 @@ class WordsPage(Page):
         self.opened = opened or OpenLanguages()
         self._card = card
         self._folder = save_folder or SaveFolder()
+        self._speech = speech
+        self._say_it: SelectionReading | None = None
         groups = language_groups([language_of(e) for e in each], self.opened.opened)
         self.languages: list[LanguageWords] = []
         self.sections: list[LanguageSection] = []
@@ -1207,7 +1308,7 @@ class WordsPage(Page):
         self.content.addStretch(1)
 
     def _add(self, learner: WordsLearner, group: LanguageGroup) -> None:
-        words = LanguageWords(learner, self._card, self._folder)
+        words = LanguageWords(learner, self._card, self._folder, self._speech)
         words.change_level_wanted.connect(
             lambda c=group.language: self.change_level_wanted.emit(c)
         )
@@ -1222,6 +1323,42 @@ class WordsPage(Page):
         )
         self.languages.append(words)
         self.sections.append(section)
+        if self._say_it is not None:
+            words.sentences.use_say_it(self._say_it)
+
+    def use_speech(self, speech: WordSpeech) -> None:
+        """Give every language section the shared Say it speaker."""
+        self._speech = speech
+        for words in self.languages:
+            words.use_speech(speech)
+
+    def use_say_it(self, reading: SelectionReading) -> None:
+        """Give each saved-sentence section the app-wide Say it reader."""
+        self._say_it = reading
+        for words in self.languages:
+            words.sentences.use_say_it(reading)
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        if event.key() == Qt.Key.Key_Escape:
+            self._stop_speech()
+            event.accept()
+            return
+        super().keyPressEvent(event)
+
+    def hideEvent(self, event: QHideEvent) -> None:
+        # only this page's own: a Say it in a caption window or transcript,
+        # or the word card's speaker, keeps going when the page goes
+        for words in self.languages:
+            words.sentences.stop_own()
+            if self._speech is not None and words.saved.words.playing is not None:
+                self._speech.stop()
+        super().hideEvent(event)
+
+    def _stop_speech(self) -> None:
+        if self._say_it is not None:
+            self._say_it.stop()
+        if self._speech is not None:
+            self._speech.stop()
 
     def add_learner(self, learner: WordsLearner) -> None:
         """A full language opened during the run (Learning's "Learn it", a

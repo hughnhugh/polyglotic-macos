@@ -112,11 +112,13 @@ def test_checks_on_windows_run_on_any_runner_labelled_checks() -> None:
     `windows`, so it takes Checks (Windows) once it has `checks` and no
     other job: the UI lab's goldens and timings, and the release's secrets,
     stay on the user's PC by its labels alone. Its pytest took 16 minutes
-    there (12-13 on the user's PC), so the job has 30."""
+    there (12-13 on the user's PC) when the job had 30; on 2026-11-28 and
+    2026-11-29 it took 29 there, a minute short, so the job has 45
+    (polyglotic-hq 1108)."""
     windows = yaml.safe_load((WORKFLOWS / "windows.yml").read_text(encoding="utf-8"))
     release = yaml.safe_load((WORKFLOWS / "release.yml").read_text(encoding="utf-8"))
     assert windows["jobs"]["checks"]["runs-on"] == ["checks"]
-    assert windows["jobs"]["checks"]["timeout-minutes"] >= 30
+    assert windows["jobs"]["checks"]["timeout-minutes"] >= 45
     on_this_pc = ["self-hosted", "windows"]
     assert windows["jobs"]["ui-lab"]["runs-on"] == on_this_pc
     assert release["jobs"]["release"]["runs-on"] == on_this_pc
@@ -292,7 +294,7 @@ def test_the_start_is_timed_alone_and_the_heavy_steps_share_the_pc() -> None:
     ]
     assert len(shared) == 2
     assert all(
-        r.startswith("uv run --no-sync python -m tools.ci_lock shared -- ")
+        r.startswith("uv run --no-sync python -m tools.ci_lock shared ") and " -- " in r
         for r in shared
     )
 
@@ -341,6 +343,42 @@ def test_the_ui_labs_walks_outwait_a_whole_checks_run() -> None:
     ]
     assert len(locked) >= 7  # five walks, the languages, the starts
     assert not [r for r in locked if "--most-minutes" in r]  # the job's, once
+
+
+def test_the_ui_lab_gates_memory_before_each_pass_and_lowers_untimed_priority() -> None:
+    """polyglotic-hq 1023: before the gate's first pass and before each
+    language and text-size pass, CI waits for `ui_lab.min_free_gb` (3.5 GB,
+    range 2-12) so live and the user's PC keep headroom. The untimed
+    `languages` pass runs at below-normal priority; timed `alone` passes stay
+    at normal priority so normal-priority background work cannot preempt
+    their 4-50 ms wall-clock budgets."""
+    windows = workflow("windows.yml")
+    lab = windows["jobs"]["ui-lab"]
+    checks = windows["jobs"]["checks"]
+
+    floor = ci_lock.checked_min_free_gb(float(lab["env"][ci_lock.MIN_FREE_GB_VARIABLE]))
+    assert floor == ci_lock.MIN_FREE_GB.default
+    assert ci_lock.MIN_FREE_GB_VARIABLE not in (checks.get("env") or {})
+
+    passes = [
+        str(step.get("run", ""))
+        for step in lab["steps"]
+        if "tools.ui_lab" in str(step.get("run", ""))
+    ]
+    assert len(passes) == 6  # first pass, 200%, languages, largest, zh_CN, zh_TW
+    assert all("tools.ci_lock " in run for run in passes)
+    assert not [run for run in passes if "--min-free-gb" in run]
+
+    languages_pass = [run for run in passes if "tools.ui_lab languages" in run]
+    timed_passes = [run for run in passes if "tools.ui_lab languages" not in run]
+    assert len(languages_pass) == 1
+    assert "--below-normal" in languages_pass[0]
+    assert "tools.ui_lab languages" in languages_pass[0]
+    assert "--jobs 2" in languages_pass[0]
+    assert all(
+        "tools.ci_lock alone" in run and "--below-normal" not in run
+        for run in timed_passes
+    )
 
 
 def test_main_is_the_ui_labs_mandatory_timing_measurement() -> None:
@@ -668,7 +706,7 @@ def test_the_macos_jobs_learner_part_runs_as_a_learners_mac() -> None:
     def at(text: str) -> int:
         return next(i for i, r in enumerate(runs) if text in r)
 
-    sweep, pack = at("tools.macos_settings_sweep"), at("tools.package.build")
+    sweep, pack = at("tools.macos_sweep_evidence"), at("tools.package.build")
     checks = at('macos_learner_checks "$OUT/learner" --app dist/Polyglotic.app')
     shown = at('macos_learner_checks "$OUT/learner" --show')
     published = at("tools/package/macos_update_from_release.sh")
@@ -688,5 +726,13 @@ def test_the_macos_jobs_learner_part_runs_as_a_learners_mac() -> None:
         for s in steps
         if uses(s, "actions/upload-artifact@") and "measure.json" in s["with"]["path"]
     ]
-    for part in ("learner/", "from-release/", "sweep/*.png", "sweep/*.json"):
+    for part in (
+        "learner/",
+        "from-release/",
+        "sweep/*.png",
+        "sweep/*.json",
+        "sweep/native-crash.ips",
+        "sweep/native-crash.crash",
+        "sweep/crash.log",
+    ):
         assert "${{ env.OUT }}/" + part in kept["with"]["path"]

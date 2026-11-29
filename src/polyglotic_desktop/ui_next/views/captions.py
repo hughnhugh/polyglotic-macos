@@ -168,7 +168,7 @@ class Labels:
     you: SourceLabel = _YOU
     spoken: Callable[[Sequence[Language]], str] | None = None
     delay: Callable[[CaptionDelay], str] | None = None
-    language_once: bool = False
+    language_once: bool = True
     source_once: bool = False
     """With `language_once`: the source too is named when it changes or
     after `NAMED_AGAIN_SEC`, not over every caption (Steady's cards, each a
@@ -221,7 +221,9 @@ class Labels:
             (caption.language,) if caption.language else ()
         )
         named = self.show_language and heard and self.spoken is not None
-        if named and self.language_once and not self.show_time and before is not None:
+        # with the time on every header too (a caption window's): it was
+        # named over every caption there (polyglotic-hq 1010)
+        if named and self.language_once and before is not None:
             was = before.languages_heard or (
                 (before.language,) if before.language else ()
             )

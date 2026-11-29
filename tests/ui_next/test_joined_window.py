@@ -25,6 +25,7 @@ from polyglotic_desktop.ui.recorded_captions import APP, MIC, OKAY, finished
 from polyglotic_desktop.ui_next import style
 from polyglotic_desktop.ui_next.caption_window import (
     CAPTION_TEXT_SIZES,
+    DESTINATIONS,
     MIN_PANEL,
     CaptionWindow,
     _Drag,
@@ -147,10 +148,9 @@ def test_join_puts_every_window_in_one_a_column_each_in_the_apps_order(
     widths = [c.width() for c in window.columns]
     assert max(widths) - min(widths) <= 1 and sum(widths) == window.width()
     flags = window.windowFlags()
+    assert not flags & Qt.WindowType.WindowDoesNotAcceptFocus
     if sys.platform == "win32":
         assert flags & Qt.WindowType.WindowMinimizeButtonHint
-    else:
-        assert flags & Qt.WindowType.WindowDoesNotAcceptFocus
     assert window.testAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
 
 
@@ -169,6 +169,37 @@ def test_join_takes_the_commanding_windows_place_and_height_and_the_widths_toget
     assert window.width == 400 + 500 + 450
     assert window.centre[0] == pytest.approx(commanding.centre[0], abs=1)
     assert joined(windows).choices.preset is Preset.TOP_CENTRE
+
+
+def test_a_joined_window_has_its_saved_sentences_and_main_window_once(
+    windows: CaptionWindows, qapp: QApplication
+) -> None:
+    """polyglotic-hq 1010: the bar's two ways out, once a joined window - on
+    its first column, as its last holds the window's own controls - and on
+    each window again once they separate."""
+    wanted: list[str] = []
+    windows.saved_sentences_wanted.connect(lambda: wanted.append("saved"))
+    windows.main_window_wanted.connect(lambda: wanted.append("main"))
+    windows.join("b")
+    window = joined(windows)
+    for column in window.columns:
+        column.hovered = True
+        column._show_band(True)
+    qapp.processEvents()
+    shown = [
+        [not column.buttons[name].isHidden() for column in window.columns]
+        for name in DESTINATIONS
+    ]
+    assert shown == [[True, False, False]] * 2
+    first = window.columns[0]
+    first.buttons["saved_sentences"].click()
+    first.buttons["main_window"].click()
+    assert wanted == ["saved", "main"]
+    windows.separate()
+    qapp.processEvents()
+    for each in windows.windows.values():
+        each._fit_band()
+        assert all(not each.buttons[name].isHidden() for name in DESTINATIONS)
 
 
 def test_pace_and_largest_text_do_not_grow_a_joined_caption_surface(
@@ -581,10 +612,9 @@ def test_caption_bar_shortcut_can_reach_each_joined_column(
         windows.open_bar_controls()
         qapp.processEvents()
         assert [w for w in columns if w.keyboard_bar_open] == [column]
-        if sys.platform != "win32":
-            assert (
-                column.window().windowFlags() & Qt.WindowType.WindowDoesNotAcceptFocus
-            )
+        assert not (
+            column.window().windowFlags() & Qt.WindowType.WindowDoesNotAcceptFocus
+        )
 
 
 # -- lock, hide, the notice line ---------------------------------------------------------

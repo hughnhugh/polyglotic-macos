@@ -109,7 +109,6 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QMenu,
     QMessageBox,
-    QPushButton,
     QScrollArea,
     QScrollBar,
     QSizePolicy,
@@ -134,7 +133,7 @@ from polyglotic_desktop.core.listening.transcript import (
     translation_text,
 )
 from polyglotic_desktop.perf import spans
-from polyglotic_desktop.ui_next import reading_lines, style, wheel
+from polyglotic_desktop.ui_next import glyphs, reading_lines, style, wheel
 from polyglotic_desktop.ui_next.caption_layout import (
     CaptionLayout,
     CaptionStyle,
@@ -147,6 +146,7 @@ from polyglotic_desktop.ui_next.caption_layout import (
 from polyglotic_desktop.ui_next.caption_marks import Learner
 from polyglotic_desktop.ui_next.caption_selection import word_rects
 from polyglotic_desktop.ui_next.caption_window import (
+    LivePill,
     Marked,
     live_tip,
     notice_text,
@@ -195,8 +195,10 @@ from polyglotic_desktop.ui_next.views.lookup import WordAt, with_counterpart
 from polyglotic_desktop.ui_next.views.placement import Rect
 from polyglotic_desktop.ui_next.views.scroll import Anchor, Placed
 from polyglotic_desktop.ui_next.views.sentences import (
+    SavedLines,
     Selected,
     SideAloud,
+    forget_unsaved,
     selected_sentence,
     sides_aloud,
     worth_saving,
@@ -325,6 +327,9 @@ def stylesheet(theme: style.Theme) -> str:
     interface's (`style.stylesheet`, which the panels in its rail need),
     and the transcript's own parts."""
     c = TranscriptColors.of(theme)
+    ink = QColor(c.accent_text)
+    red, green, blue = ink.red(), ink.green(), ink.blue()
+    key_ink = f"{red},{green},{blue}"
     return (
         style.stylesheet(theme)
         + f"""
@@ -337,8 +342,13 @@ QWidget#transcript_window\\.strip QToolButton:checked {{ background: {c.surface_
 QWidget#transcript_window\\.strip QToolButton[chip="true"] {{ border: 1px solid {c.border}; }}
 QToolButton::menu-indicator {{ image: none; width: 0; }}
 QPushButton#transcript_window\\.back_to_live {{ background: {c.accent};
-  color: {c.accent_text}; border: none; border-radius: 10px; padding: 3px 14px;
-  font-weight: 600; }}
+  border: none; border-radius: 10px; }}
+QPushButton#transcript_window\\.back_to_live QLabel#live_pill\\.words {{
+  color: {c.accent_text}; background: transparent; font-weight: 600; }}
+QPushButton#transcript_window\\.back_to_live QLabel#live_pill\\.keycap {{
+  color: rgba({key_ink},{LivePill.KEY_INK_ALPHA}); background: rgba({key_ink},24);
+  border: 1px solid rgba({key_ink},95); border-radius: {LivePill.KEY_RADIUS_PX}px;
+  padding: 0px 4px; font-weight: 400; }}
 QLabel#transcript_window\\.notice {{ background: {c.surface}; border: 1px solid {c.border};
   border-radius: 9px; padding: 2px 12px; }}
 QLabel[foot="true"] {{ color: {c.dim}; font-size: {style.px(12)}px; }}
@@ -431,6 +441,9 @@ class TranscriptList(QWidget):
         self._saved: dict[int, tuple[object, list[list[Mark]]]] = {}
         self._formats: dict[tuple[str, str], QTextCharFormat] = {}
         self._syncing = False
+        self._saved_occurrences: SavedLines = {}
+        """Its lines in Saved sentences (`SavedLines`): a line heard is one
+        bookmark; kept up to date by `learning_changed`."""
         self.bar = QScrollBar(Qt.Orientation.Vertical, self)
         self.bar.setObjectName("transcript_window.scrollbar")
         self.bar.setCursor(Qt.CursorShape.ArrowCursor)
@@ -591,6 +604,10 @@ class TranscriptList(QWidget):
         if what == Changed.SAVED_WORDS.value:
             self._saved.clear()
             self.update()
+        # a sentence unsaved elsewhere (the Words page, its caption window):
+        # its line's bookmark empty again
+        if what == Changed.SENTENCES.value and forget_unsaved(self._saved_occurrences):
+            self.update()
         style = self.engine.style
         if what in (Changed.STATUSES.value, Changed.LEVEL.value) and (
             style.follows_known
@@ -702,6 +719,13 @@ class TranscriptList(QWidget):
             self.placed.append(
                 (line, QRectF(PAD, top, width, rows_top - top + laid.height))
             )
+            if self.hovered_line == line.key:
+                glyphs.paint(
+                    painter,
+                    self.save_glyph(line.key),
+                    self._save_rect(line.key),
+                    QColor(colors.text),
+                )
         painter.restore()
         if not lines:
             self._paint_empty(painter)
@@ -896,6 +920,22 @@ class TranscriptList(QWidget):
                 return line
         return None
 
+    def save_glyph(self, key: int) -> glyphs.Glyph:
+        """Line `key`'s bookmark: filled while it is in Saved sentences."""
+        return (
+            glyphs.Glyph.SAVE_FILLED
+            if key in self._saved_occurrences
+            else glyphs.Glyph.SAVE
+        )
+
+    def _save_rect(self, key: int) -> QRectF:
+        """The hovered transcript line's bookmark, in list coordinates."""
+        side = style.px(24)
+        line = next((rect for found, rect in self.placed if found.key == key), None)
+        if line is None:
+            return QRectF()
+        return QRectF(line.right() - side, line.top(), side, side)
+
     def mouseMoveEvent(self, event: QMouseEvent) -> None:
         pos = event.position()
         if self._press is not None:  # the left button is down: a drag selects
@@ -910,6 +950,7 @@ class TranscriptList(QWidget):
         self.setCursor(
             Qt.CursorShape.PointingHandCursor
             if word is not None
+            or (line is not None and self._save_rect(line.key).contains(pos))
             else Qt.CursorShape.ArrowCursor
         )
         self._hover(word)
@@ -930,8 +971,15 @@ class TranscriptList(QWidget):
         if event.button() != Qt.MouseButton.LeftButton:
             super().mousePressEvent(event)
             return
+        QApplication.setActiveWindow(self.window())
         self.setFocus(Qt.FocusReason.MouseFocusReason)
         pos = event.position()
+        line = self.line_at(pos.y())
+        if line is not None and self._save_rect(line.key).contains(pos):
+            self.save_line(line)
+            self._press = None
+            event.accept()
+            return
         spot = self.spot_at(pos)
         shift = event.modifiers() & Qt.KeyboardModifier.ShiftModifier
         if shift and self.anchor is not None and spot is not None:
@@ -1269,7 +1317,8 @@ class TranscriptList(QWidget):
 
     def line_menu(self, line: Line) -> QMenu:
         """A line's right-click menu: Copy, Copy what was said and Copy the
-        translation (with one shown)."""
+        translation (with one shown), then its bookmark's Save or Unsave
+        caption (polyglotic-hq 1010) where there's a learner."""
         menu = QMenu(self)
         menu.addAction(_tr("Copy"), lambda: self.copy_wanted.emit(line.key, "both"))
         menu.addAction(
@@ -1281,7 +1330,49 @@ class TranscriptList(QWidget):
                 _tr("Copy the translation"),
                 lambda: self.copy_wanted.emit(line.key, "translation"),
             )
+        if self.learner is not None:
+            saved = line.key in self._saved_occurrences
+            menu.addAction(
+                _tr("Unsave caption") if saved else _tr("Save caption"),
+                lambda: self.save_line(line),
+            )
         return menu
+
+    def save_line(self, line: Line) -> bool:
+        """Toggle one transcript occurrence in Saved sentences."""
+        if self.learner is None:
+            return False
+        # taken out first: unsaving publishes the change `learning_changed`
+        # follows, while this runs
+        already = self._saved_occurrences.pop(line.key, None)
+        if already is not None:
+            vocabulary, sentence_id = already
+            vocabulary.unsave_sentence(sentence_id)
+            self.update()
+            return True
+        pieces = [(line, row, 0, len(row.text)) for row in line.rows]
+        found = selected_sentence(
+            pieces, self._speaker, self.transcript.captions.caption
+        )
+        if found is None:
+            return False
+        vocabulary = self.learner.of(found.language).vocabulary
+        category = vocabulary.category("saved") or (
+            vocabulary.categories[0] if vocabulary.categories else None
+        )
+        if category is None:
+            return False
+        sentence = vocabulary.save_sentence(
+            found.parts,
+            found.original,
+            found.translation,
+            category.id,
+            found.translation_language,
+        )
+        self._saved_occurrences[line.key] = (vocabulary, sentence.id)
+        show_toast(saved_to_text(category.name), self, QCursor.pos())
+        self.update()
+        return True
 
 
 # -- the settings rail -------------------------------------------------------------------
@@ -1458,11 +1549,14 @@ class TranscriptWindow(QWidget):
         self.foot.setContentsMargins(PAD, 4, PAD, 6)
         column.addWidget(self.foot)
 
-        self.pill = QPushButton(self.list)
+        self.pill = LivePill(self.list)
         self.pill.setObjectName("transcript_window.back_to_live")
         self.pill.setCursor(Qt.CursorShape.PointingHandCursor)
         self.pill.clicked.connect(self.go_live)
         self.pill.setToolTip(live_tip(""))
+        self._live_text = ""
+        self._live_short = ""
+        """Back to live's words without the count, for a narrow window."""
         self.pill.hide()
         self.notice = QLabel(self.list)
         self.notice.setObjectName("transcript_window.notice")
@@ -1717,11 +1811,13 @@ class TranscriptWindow(QWidget):
         if foot.following:
             self.pill.hide()
         else:
-            self.pill.setText(
+            self._live_text = (
                 _tr("Back to live · {n} new").format(n=foot.new)
                 if foot.new
                 else _tr("Back to live")
             )
+            self._live_short = _tr("Back to live")
+            self._fit_live_pill()
             self.pill.adjustSize()
             self.pill.show()
         self._place_overlays()
@@ -1730,6 +1826,8 @@ class TranscriptWindow(QWidget):
     def _place_overlays(self) -> None:
         width = self.list.width() - self.list.bar.width()
         if self.pill.isVisible():
+            self._fit_live_pill()
+            self.pill.adjustSize()
             self.pill.move(
                 (width - self.pill.width()) // 2,
                 self.list.height() - self.pill.height() - 10,
@@ -1762,9 +1860,15 @@ class TranscriptWindow(QWidget):
         self.refresh()
 
     def set_live_keys(self, keys: str) -> None:
-        """Back to live's hotkey as the OS writes it ("" none), on its tip
-        (polyglotic-hq 567)."""
+        """Cache Back to live's OS-written key for its pill and tip."""
+        self.pill.set_key(keys)
         self.pill.setToolTip(live_tip(keys))
+        self._fit_live_pill()
+
+    def _fit_live_pill(self) -> None:
+        width = self.list.width() - self.list.bar.width() - 12
+        self.pill.setText(self._live_text, self._live_short)
+        self.pill.fit(width)
 
     # -- the rail -------------------------------------------------------------------------
 

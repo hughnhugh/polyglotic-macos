@@ -471,8 +471,10 @@ def test_on_linux_the_basic_voice_says_so_and_that_recordings_are_natural(
         qapp.processEvents()
 
 
+@pytest.mark.parametrize("generated", [False, True])
 def test_recorded_word_does_not_wake_system_voices_until_needed(
     qapp: QApplication,
+    generated: bool,
 ) -> None:
     """646: when a word has a pack recording, pinning and playing it must not
     query the OS speaker's voices (which on Linux starts speech-dispatcher)."""
@@ -493,12 +495,15 @@ def test_recorded_word_does_not_wake_system_voices_until_needed(
         open_url=Opened(),
         recorded=lambda _v, word: word == "电脑",
         recorded_voices=lambda: (recorded,),
+        generated=lambda _v, word: generated and word == "电脑",
     )
     card = LookupCard(learner())
     card.use_speech(speech)
     try:
         pin(card, "电脑")
         assert asks == 0 and glyph(card) is glyphs.Glyph.SPEAKER
+        qapp.processEvents()
+        assert any(text.text == "AI voice" for text in card._painted.texts) is generated
         card.do("say")
         assert asks == 0 and speaker.said == [("电脑", recorded.id, 1.0)]
         # A word without a recording asks the OS speaker on demand

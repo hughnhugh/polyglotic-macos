@@ -79,7 +79,7 @@ MAINLAND = passes(("66.66", "118.88", "198.88"), ("126.66", "228.88", "388.88"))
 COMMUNITY = passes(("59.66", "106.88", "178.88"), ("113.66", "205.88", "348.88"))
 
 
-def sign_in(lab: Lab, *, mainland: bool) -> QWidget:
+def sign_in(lab: Lab, *, mainland: bool) -> EmailSignIn:
     dialog = EmailSignIn(
         lambda: Region("CN" if mainland else "AU"),
         lambda *_: "challenge",
@@ -87,7 +87,7 @@ def sign_in(lab: Lab, *, mainland: bool) -> QWidget:
         lambda _: None,
     )
     dialog.adjustSize()
-    return _shown(lab, dialog, "margin", "dark")
+    return _shown(lab, dialog, "margin", "dark", focus=dialog.email)
 
 
 def allowance(lab: Lab, *, exhausted: bool) -> QWidget:

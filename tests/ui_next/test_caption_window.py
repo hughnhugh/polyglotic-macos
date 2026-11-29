@@ -80,6 +80,7 @@ from polyglotic_desktop.ui_next.caption_selection import word_rects
 from polyglotic_desktop.ui_next.caption_surface import PAD
 from polyglotic_desktop.ui_next.caption_window import (
     BAND_HEIGHT,
+    DESTINATIONS,
     MIN_PANEL,
     POINT_POLL_MS,
     POINT_REST,
@@ -356,7 +357,7 @@ def test_caption_header_and_pace_follow_panel_opacity_without_backing_box(
 
     scene = "#4a5a6a"
     opacity = percent / 100
-    shown = window_of(qapp, captions=0)
+    shown = window_of(qapp, captions=0, show_pace=True)
     try:
         at_one_moment(shown)
         shown.always_shown = True
@@ -595,7 +596,7 @@ def test_pace_clears_real_glyph_ink_at_normal_size(
     qapp: QApplication, mode: CaptionMode
 ) -> None:
     """The normal full-width layout starts below, rather than under, pace."""
-    shown = window_of(qapp, captions=0)
+    shown = window_of(qapp, captions=0, show_pace=True)
     at_one_moment(shown)
     shown.resize(760, 270)
     shown.set_text_size(1.0)
@@ -875,7 +876,7 @@ def test_finished_captions_route_from_the_session_to_their_real_windows_and_pace
 def test_pace_clears_every_bar_control_at_each_width(
     qapp: QApplication, own_pace: int
 ) -> None:
-    shown = window_of(qapp, captions=0)
+    shown = window_of(qapp, captions=0, show_pace=True)
     try:
         shown.set_pace(165, 145, own_pace, own_pace)
         shown._show_band(True)
@@ -1197,10 +1198,12 @@ def test_the_strip_is_the_label_and_four_buttons_at_every_width(
     window: CaptionWindow, qapp: QApplication
 ) -> None:
     """The user, 2026-11-07: a minimal strip, no fold; when it's narrow the
-    label shortens first."""
-    assert list(window.buttons) == list(STRIP)
+    label shortens first. Saved sentences and Open Polyglotic after Word
+    links (polyglotic-hq 1010), never folded either; close stays last."""
+    assert list(window.buttons) == ["links", *DESTINATIONS, *STRIP[1:]]
+    assert list(window.buttons)[-1] == "stop"
     assert [b.defaultAction() for b in window.buttons.values()] == [
-        window.controls[name] for name in STRIP
+        window.controls[name] for name in window.buttons
     ]
     window.hovered = True
     window._show_band(True)
@@ -1264,10 +1267,10 @@ def test_the_settings_popover_has_the_rest_in_order(
     assert not popover.isVisible()
 
 
-def test_the_popover_never_takes_the_focus(window: CaptionWindow) -> None:
-    """A full-screen game can minimise when it loses focus: the popover and
-    the window are shown without activating, and on Windows a click on
-    them doesn't activate them (WS_EX_NOACTIVATE)."""
+def test_the_caption_window_is_shown_passively_but_can_take_focus(
+    window: CaptionWindow,
+) -> None:
+    """Showing captions is passive; clicking their text can activate them."""
     window.hovered = True
     window._show_band(True)
     window.toggle_settings()
@@ -1275,11 +1278,12 @@ def test_the_popover_never_takes_the_focus(window: CaptionWindow) -> None:
     assert popover is not None
     # on Linux the popover takes the keyboard while it's open (570): its test
     # is test_popover_takes_the_keyboard.py
+    assert not window.windowFlags() & Qt.WindowType.WindowDoesNotAcceptFocus
+    if sys.platform == "win32":
+        assert window.windowFlags() & Qt.WindowType.WindowMinimizeButtonHint
     for shown in (window,) if popover.takes_the_keyboard else (window, popover):
-        if shown is popover or sys.platform != "win32":
+        if shown is popover:
             assert shown.windowFlags() & Qt.WindowType.WindowDoesNotAcceptFocus
-        else:
-            assert shown.windowFlags() & Qt.WindowType.WindowMinimizeButtonHint
         assert shown.testAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
     assert all(
         child.focusPolicy() == Qt.FocusPolicy.NoFocus
@@ -1587,7 +1591,9 @@ def test_show_my_speech_here_adds_my_lines(window: CaptionWindow) -> None:
     window.set_show_mic(True)
     assert window.view.apply(mine)
     assert window.view.lines[-1].by_you
-    assert window.view.lines[-1].label.startswith("You \u00b7 Mandarin \u00b7 ")
+    # Mandarin, as the line before: named only when it changes (1010)
+    assert window.view.lines[-1].label.startswith("You \u00b7 ")
+    assert "Mandarin" not in window.view.lines[-1].label
     assert window.view.lines[-1].label_color == ""
     assert window.mic_button.isChecked() and not window.tag.mic
 
@@ -2374,6 +2380,8 @@ def test_the_strips_buttons_have_names_a_screen_reader_can_say(
         "report": "Report a problem",
         "settings": "Settings",
         "stop": "Stop captioning Discord",
+        "saved_sentences": "Saved sentences",
+        "main_window": "Open Polyglotic",
     }
     chip = QAccessible.queryAccessibleInterface(window.preset_chip)
     assert chip.text(QAccessible.Text.Name) == "Preset: Everyday"  # in words (593)
@@ -2557,7 +2565,7 @@ def test_a_look_change_that_leaves_the_labels_keeps_every_line(
 def test_show_caption_info_hides_and_restores_header_and_reclaims_height(
     qapp: QApplication,
 ) -> None:
-    shown = window_of(qapp, captions=0, show_mic=True)
+    shown = window_of(qapp, captions=0, show_mic=True, show_pace=True)
     try:
         at_one_moment(shown)
         shown.always_shown = True
@@ -2628,7 +2636,7 @@ def test_show_caption_info_hides_and_restores_header_and_reclaims_height(
 def test_show_caption_info_hides_video_header_and_reclaims_height(
     qapp: QApplication,
 ) -> None:
-    shown = window_of(qapp, captions=0)
+    shown = window_of(qapp, captions=0, show_pace=True)
     try:
         at_one_moment(shown)
         shown.always_shown = True
@@ -2684,7 +2692,7 @@ def test_pc_plays_header_omits_source_keeps_you_and_second_source(
     shown = CaptionWindow(
         "everything",
         WHOLE_SYSTEM,
-        replace(WindowChoices(), show_mic=True),
+        replace(WindowChoices(), show_mic=True, show_pace=True),
         SourceLabel(pc_plays, "#f5a97f"),
         mic=MIC,
         areas=areas,
@@ -2732,7 +2740,7 @@ def test_video_mode_omits_pc_plays_source_and_keeps_you(
     shown = CaptionWindow(
         "everything",
         WHOLE_SYSTEM,
-        replace(WindowChoices(), show_mic=True),
+        replace(WindowChoices(), show_mic=True, show_pace=True),
         SourceLabel(pc_plays, "#f5a97f"),
         mic=MIC,
         areas=areas,

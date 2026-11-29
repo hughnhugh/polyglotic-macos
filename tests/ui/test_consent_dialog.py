@@ -1,14 +1,15 @@
-"""The consent screen and deleting learning data (offscreen): every choice
-off until the user says yes, the current choices shown from settings,
+"""The consent screen and deleting learning data (offscreen): regional usage
+defaults, the current choices shown from settings,
 what the service needs explained but not asked; deleting on this PC is a
 choice of its own."""
 
+import logging
 import os
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
-from PySide6.QtCore import QRect, Qt
+from PySide6.QtCore import QLocale, QRect, Qt
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import (
@@ -24,9 +25,17 @@ from polyglotic_desktop.core.shared.papers import (
     TESTER_AGREEMENT,
     TESTER_AGREEMENT_VERSION,
 )
-from polyglotic_desktop.main import window_theme
+from polyglotic_desktop.main import (
+    first_run_from_os_region,
+    usage_statistics_country,
+    window_theme,
+)
 from polyglotic_desktop.ports.consent import Agreement, ConsentChoice
-from polyglotic_desktop.ui.consent import ConsentDialog, agreement_needed
+from polyglotic_desktop.ui.consent import (
+    ConsentDialog,
+    agreement_needed,
+    usage_on_by_default,
+)
 from polyglotic_desktop.ui.delete_learning import DeleteLearningDialog
 from polyglotic_desktop.ui_next import style
 from polyglotic_desktop.ui_next.os_words import pc_or_mac
@@ -41,23 +50,105 @@ def test_every_choice_is_off_until_the_user_says_yes(qapp: QApplication) -> None
         "consent.usage",
         "consent.crashes",
         "consent.exposures",
+        "consent.word_gaps",
         "consent.agreement",
     ]
     assert [b.text() for b in boxes] == [
         "Usage statistics",
         "Crash reports",
         "Share how often you hear words",
+        "Help improve the dictionaries",
         "I agree to the tester agreement.",
     ]
     assert not any(b.isChecked() for b in boxes)
-    assert dialog.choices() == (False, False, False)
+    assert dialog.choices() == (False, False, False, False)
     dialog.exposures.setChecked(True)
-    assert dialog.choices() == (False, False, True)
+    assert dialog.choices() == (False, False, True, False)
+
+
+@pytest.mark.parametrize("country", ["AU", "US", "CA", "NZ"])
+def test_fresh_profiles_share_usage_in_the_four_default_countries(
+    qapp: QApplication, country: str
+) -> None:
+    assert usage_on_by_default(country)
+    assert ConsentDialog(country=country).choices() == (True, False, False, True)
+
+
+@pytest.mark.parametrize("country", ["DE", "GB", "CH", "JP", None])
+def test_fresh_profiles_do_not_share_usage_in_any_other_region(
+    qapp: QApplication, country: str | None
+) -> None:
+    assert not usage_on_by_default(country)
+    assert ConsentDialog(country=country).choices() == (False, False, False, False)
 
 
 def test_settings_show_the_choices_so_far(qapp: QApplication) -> None:
     current = ConsentChoice("id", datetime(2026, 11, 4, tzinfo=UTC), True, False, True)
-    assert ConsentDialog(current).choices() == (True, False, True)
+    assert ConsentDialog(current, country="DE").choices() == (True, False, True, False)
+
+    opted_out = ConsentChoice(
+        "0.1.13-choice", datetime(2026, 11, 26, tzinfo=UTC), False, True, False
+    )
+    assert ConsentDialog(opted_out, country="US").choices() == (
+        False,
+        True,
+        False,
+        False,
+    )
+
+
+@pytest.mark.parametrize(
+    ("locale_name", "expected"), [("en_AU", True), ("de_DE", False)]
+)
+def test_first_run_wires_the_os_region_to_the_usage_choice(
+    qapp: QApplication,
+    caplog: pytest.LogCaptureFixture,
+    locale_name: str,
+    expected: bool,
+) -> None:
+    """The startup boundary, not only the dialog, chooses the regional default."""
+    caplog.set_level(logging.INFO, logger="polyglotic_desktop.main")
+    country = usage_statistics_country(None, lambda: QLocale(locale_name))
+
+    assert country is not None
+    assert ConsentDialog(country=country).choices()[0] is expected
+    assert "usage-statistics default country source: OS region" in caplog.messages
+    assert all(country not in message for message in caplog.messages)
+
+
+@pytest.mark.parametrize(
+    ("locale_name", "expected"), [("en_AU", True), ("de_DE", False)]
+)
+def test_startup_passes_the_os_region_to_first_run(
+    qapp: QApplication,
+    locale_name: str,
+    expected: bool,
+) -> None:
+    """The startup seam hands the OS region to the real first-run choice."""
+
+    def first_run_choice(country: str | None) -> object:
+        return ConsentDialog(country=country).choices()[0]
+
+    usage = first_run_from_os_region(
+        None, first_run_choice, lambda: QLocale(locale_name)
+    )
+
+    assert usage is expected
+
+
+def test_existing_choice_does_not_read_the_os_region() -> None:
+    existing = ConsentChoice(
+        "0.1.13-choice", datetime(2026, 11, 26, tzinfo=UTC), False, False, False
+    )
+    reads = 0
+
+    def read_region() -> QLocale:
+        nonlocal reads
+        reads += 1
+        return QLocale("en_US")
+
+    assert usage_statistics_country(existing, read_region) is None
+    assert reads == 0
 
 
 AGREED = Agreement(TESTER_AGREEMENT_VERSION, datetime(2026, 11, 16, 9, tzinfo=UTC))

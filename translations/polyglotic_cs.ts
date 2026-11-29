@@ -115,6 +115,21 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/account_page.py"/>
+        <source>Your purchase</source>
+        <translation type="unfinished">Your purchase</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/account_page.py"/>
+        <source>Cancel your subscription</source>
+        <translation type="unfinished">Cancel your subscription</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/account_page.py"/>
+        <source>Withdraw from a purchase</source>
+        <translation type="unfinished">Withdraw from a purchase</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/account_page.py"/>
         <source>Feedback</source>
         <translation>Zpětná vazba</translation>
     </message>
@@ -153,8 +168,8 @@
     <name>CallNotice</name>
     <message>
         <location filename="../src/polyglotic_desktop/main.py"/>
-        <source>In some places everyone on a call has to agree before it&apos;s captioned. Tell the people you&apos;re talking with.</source>
-        <translation>Na některých místech je k titulkování hovoru nutný souhlas všech účastníků. Řekněte jim, že používáte titulky.</translation>
+        <source>In some places, everyone in a conversation has to agree before it&apos;s captioned. Tell the people you&apos;re talking with.</source>
+        <translation type="unfinished">Na některých místech je k titulkování konverzace nutný souhlas všech účastníků. Řekněte jim, že používáte titulky.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/main.py"/>
@@ -782,6 +797,26 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Saved sentences</source>
+        <translation type="unfinished">Uložené věty</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Open Saved sentences on the Words page</source>
+        <translation type="unfinished">Otevřít Uložené věty na stránce Slova</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Open Polyglotic</source>
+        <translation type="unfinished">Otevřít Polyglotic</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Open the main window</source>
+        <translation type="unfinished">Otevřít hlavní okno</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
         <source>Join windows</source>
         <translation>Spojit okna</translation>
     </message>
@@ -857,6 +892,16 @@
         <source>You: {now} words a minute, average {average}</source>
         <extracomment>Accessible name and tooltip for your own speaking pace row (microphone icon).</extracomment>
         <translation>Vy: {now} slov za minutu, průměr {average}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Copy</source>
+        <translation type="unfinished">Kopírovat</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Copy with time and language</source>
+        <translation type="unfinished">Kopírovat s časem a jazykem</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
@@ -1190,8 +1235,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/colour_controls.py"/>
-        <source>Dark text on cream: for bright rooms, light apps, documents and calls.</source>
-        <translation>Tmavý text na krémové: pro světlé místnosti, světlé aplikace, dokumenty a hovory.</translation>
+        <source>Dark text on cream: for bright rooms, light apps and documents.</source>
+        <translation type="unfinished">Tmavý text na krémové: pro světlé místnosti, světlé aplikace, dokumenty.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/colour_controls.py"/>
@@ -1215,8 +1260,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/colour_controls.py"/>
-        <source>Dark ink on cream, a little crisper, readings in grey, Chinese in a textbook&apos;s handwriting: for bright rooms, light apps and calls.</source>
-        <translation>Tmavý inkoust na krémové, o něco ostřejší, výslovnost šedě, čínština písmem z učebnice: pro světlé místnosti, světlé aplikace a hovory.</translation>
+        <source>Dark ink on cream, a little crisper, readings in grey, Chinese in a textbook&apos;s handwriting: for bright rooms, light apps and documents.</source>
+        <translation type="unfinished">Tmavý inkoust na krémové, o něco ostřejší, výslovnost šedě, čínština písmem z učebnice: pro světlé místnosti, světlé aplikace.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/colour_controls.py"/>
@@ -1373,8 +1418,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
-        <source>You choose - each stays off unless you turn it on:</source>
-        <translation>Vyberte si – každá položka zůstane vypnutá, dokud ji nezapnete:</translation>
+        <source>You choose what to share:</source>
+        <translation>Vyberte, co chcete sdílet:</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
@@ -1383,8 +1428,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
-        <source>How you use the app: how long you listen, how quickly captions appear, how many words you look up, and which well-known app you listen to most (like Discord, Zoom or Chrome). Never the words themselves, never audio, never the name of any other app.</source>
-        <translation>Jak aplikaci používáte: jak dlouho posloucháte, jak rychle se titulky objevují, kolik slov vyhledáte a kterou známou aplikaci posloucháte nejvíc (třeba Discord, Zoom nebo Chrome). Nikdy samotná slova, nikdy zvuk, nikdy název jiné aplikace.</translation>
+        <source>How you use the app: how long you listen, how quickly captions appear, how many words you look up, and which well-known app you listen to most (like Chrome, Spotify or Steam). Never the words themselves, never audio, never the name of any other app.</source>
+        <translation type="unfinished">Jak aplikaci používáte: jak dlouho posloucháte, jak rychle se titulky objevují, kolik slov vyhledáte a kterou známou aplikaci posloucháte nejvíc (třeba Chrome, Spotify nebo Steam). Nikdy samotná slova, nikdy zvuk, nikdy název jiné aplikace.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
@@ -1410,6 +1455,16 @@
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
         <source>Daily counts of how often you heard each dictionary word - no sentences, no times of day, nothing from your own mic. They help us improve levels and word suggestions. Your counts stay on this Mac either way.</source>
         <translation>Denní počty, kolikrát jste slyšeli každé slovo ze slovníku – žádné věty, žádné denní časy, nic z vašeho mikrofonu. Pomáhají nám vylepšovat úrovně a návrhy slov. Vaše počty zůstávají v tomto Macu tak jako tak.</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/consent.py"/>
+        <source>Help improve the dictionaries</source>
+        <translation type="unfinished">Help improve the dictionaries</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/consent.py"/>
+        <source>Rare words we miss. No names, numbers or links, never tied to you.</source>
+        <translation type="unfinished">Share rare words our dictionaries miss. Names, numbers, emails and links are left out, and words are never tied to you.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/consent.py"/>
@@ -1488,6 +1543,39 @@
         <location filename="../src/polyglotic_desktop/ui_next/copying.py"/>
         <source>Saved</source>
         <translation>Uloženo</translation>
+    </message>
+</context>
+<context>
+    <name>CrashOffer</name>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Polyglotic closed unexpectedly</source>
+        <translation type="unfinished">Polyglotic se neočekávaně zavřel</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Polyglotic closed unexpectedly last time. Send the crash details to help fix it?</source>
+        <translation type="unfinished">Polyglotic se minule neočekávaně zavřel. Odeslat podrobnosti o pádu, aby šlo chybu opravit?</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>See what&apos;s sent</source>
+        <translation type="unfinished">Zobrazit, co se odešle</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Don&apos;t send</source>
+        <translation type="unfinished">Neodesílat</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Send</source>
+        <translation type="unfinished">Odeslat</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/crash_offer.py"/>
+        <source>Hide what&apos;s sent</source>
+        <translation type="unfinished">Skrýt, co se odešle</translation>
     </message>
 </context>
 <context>
@@ -3082,18 +3170,18 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>With one app added on Home, turn on Also caption everything else the PC plays: everything except that app gets a caption window of its own, labelled Everything else - a call in one window, the game or video in the other, nothing in both. Windows can leave out only one app, so it&apos;s there with one app at a time (Windows 11).</source>
-        <translation>S jednou aplikací přidanou na stránce Domů zapněte Titulkovat i vše ostatní, co počítač přehrává: vše kromě té aplikace dostane vlastní okno titulků označené Vše ostatní – hovor v jednom okně, hra nebo video v druhém, nic v obou. Windows umí vynechat jen jednu aplikaci, takže to jde vždy jen s jednou aplikací (Windows 11).</translation>
+        <source>With one app added on Home, turn on Also caption everything else the PC plays: everything except that app gets a caption window of its own, labelled Everything else - a conversation in one window, the game or video in the other, nothing in both. Windows can leave out only one app, so it&apos;s there with one app at a time (Windows 11).</source>
+        <translation type="unfinished">S jednou aplikací přidanou na stránce Domů zapněte Titulkovat i vše ostatní, co počítač přehrává: vše kromě té aplikace dostane vlastní okno titulků označené Vše ostatní – konverzace v jednom okně, hra nebo video v druhém, nic v obou. Windows umí vynechat jen jednu aplikaci, takže to jde vždy jen s jednou aplikací (Windows 11).</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>With one app added on Home, turn on Also caption everything else the Mac plays: everything except that app gets a caption window of its own, labelled Everything else - a call in one window, the game or video in the other, nothing in both. It&apos;s there with one app at a time.</source>
-        <translation>S jednou aplikací přidanou na stránce Domů zapněte Titulkovat i vše ostatní, co počítač přehrává: vše kromě té aplikace dostane vlastní okno titulků označené Vše ostatní – hovor v jednom okně, hra nebo video v druhém, nic v obou. Jde to vždy jen s jednou aplikací.</translation>
+        <source>With one app added on Home, turn on Also caption everything else the Mac plays: everything except that app gets a caption window of its own, labelled Everything else - a conversation in one window, the game or video in the other, nothing in both. It&apos;s there with one app at a time.</source>
+        <translation type="unfinished">S jednou aplikací přidanou na stránce Domů zapněte Titulkovat i vše ostatní, co počítač přehrává: vše kromě té aplikace dostane vlastní okno titulků označené Vše ostatní – konverzace v jednom okně, hra nebo video v druhém, nic v obou. Jde to vždy jen s jednou aplikací.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>With one app added on Home, turn on Also caption everything else the PC plays: everything except that app gets a caption window of its own, labelled Everything else - a call in one window, the game or video in the other, nothing in both. It&apos;s there with one app at a time.</source>
-        <translation>S jednou aplikací přidanou na stránce Domů zapněte Titulkovat i vše ostatní, co počítač přehrává: vše kromě té aplikace dostane vlastní okno titulků označené Vše ostatní – hovor v jednom okně, hra nebo video v druhém, nic v obou. Jde to vždy jen s jednou aplikací.</translation>
+        <source>With one app added on Home, turn on Also caption everything else the PC plays: everything except that app gets a caption window of its own, labelled Everything else - a conversation in one window, the game or video in the other, nothing in both. It&apos;s there with one app at a time.</source>
+        <translation type="unfinished">S jednou aplikací přidanou na stránce Domů zapněte Titulkovat i vše ostatní, co počítač přehrává: vše kromě té aplikace dostane vlastní okno titulků označené Vše ostatní – konverzace v jednom okně, hra nebo video v druhém, nic v obou. Jde to vždy jen s jednou aplikací.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
@@ -3279,33 +3367,25 @@
         <source>What we keep</source>
         <translation>Co uchováváme</translation>
     </message>
-    <message numerus="yes">
+    <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>Only speech leaves this PC: our server turns it into captions and translations, and never stores the audio, the captions or the translations. This PC holds the last %Ln minute(s) of each app&apos;s finished speech in memory, and sends it again only when you ask. Your transcript never leaves this PC, and it&apos;s gone when you quit Polyglotic unless you save it. We keep your account, your minutes, a record of each session (never what was said or the app&apos;s name) and the dictionary words you look up, save or mark - never the sentence around them. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share), and you can delete your learning data on Account. The privacy notice, below, says it all.</source>
-        <translation>
-            <numerusform>Tento počítač opouští jen řeč: náš server z ní dělá titulky a překlady a nikdy neukládá zvuk, titulky ani překlady. Tento počítač drží v paměti poslední %Ln minutu hotové řeči každé aplikace a znovu ji odešle, jen když o to požádáte. Váš přepis nikdy neopustí tento počítač a po ukončení Polyglotic zmizí, pokud ho neuložíte. Uchováváme váš účet, vaše minuty, záznam každé relace (nikdy to, co zaznělo, ani název aplikace) a slova ze slovníku, která vyhledáte, uložíte nebo označíte – nikdy větu kolem nich. Statistiky používání a počty slov se sdílejí, jen pokud je zapnete (Účet &gt; Zvolit, co sdílet), a data učení můžete smazat na stránce Účet. Zásady ochrany soukromí níže říkají vše.</numerusform>
-            <numerusform>Tento počítač opouští jen řeč: náš server z ní dělá titulky a překlady a nikdy neukládá zvuk, titulky ani překlady. Tento počítač drží v paměti poslední %Ln minuty hotové řeči každé aplikace a znovu ji odešle, jen když o to požádáte. Váš přepis nikdy neopustí tento počítač a po ukončení Polyglotic zmizí, pokud ho neuložíte. Uchováváme váš účet, vaše minuty, záznam každé relace (nikdy to, co zaznělo, ani název aplikace) a slova ze slovníku, která vyhledáte, uložíte nebo označíte – nikdy větu kolem nich. Statistiky používání a počty slov se sdílejí, jen pokud je zapnete (Účet &gt; Zvolit, co sdílet), a data učení můžete smazat na stránce Účet. Zásady ochrany soukromí níže říkají vše.</numerusform>
-            <numerusform>Tento počítač opouští jen řeč: náš server z ní dělá titulky a překlady a nikdy neukládá zvuk, titulky ani překlady. Tento počítač drží v paměti poslední %Ln minut hotové řeči každé aplikace a znovu ji odešle, jen když o to požádáte. Váš přepis nikdy neopustí tento počítač a po ukončení Polyglotic zmizí, pokud ho neuložíte. Uchováváme váš účet, vaše minuty, záznam každé relace (nikdy to, co zaznělo, ani název aplikace) a slova ze slovníku, která vyhledáte, uložíte nebo označíte – nikdy větu kolem nich. Statistiky používání a počty slov se sdílejí, jen pokud je zapnete (Účet &gt; Zvolit, co sdílet), a data učení můžete smazat na stránce Účet. Zásady ochrany soukromí níže říkají vše.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>Only speech leaves this Mac: our server turns it into captions and translations, and never stores the audio, the captions or the translations. This Mac holds the last %Ln minute(s) of each app&apos;s finished speech in memory, and sends it again only when you ask. Your transcript never leaves this Mac, and it&apos;s gone when you quit Polyglotic unless you save it. We keep your account, your minutes, a record of each session (never what was said or the app&apos;s name) and the dictionary words you look up, save or mark - never the sentence around them. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share), and you can delete your learning data on Account. The privacy notice, below, says it all.</source>
-        <translation>
-            <numerusform>Tento Mac opouští jen řeč: náš server z ní dělá titulky a překlady a nikdy neukládá zvuk, titulky ani překlady. Tento Mac drží v paměti poslední %Ln minutu hotové řeči každé aplikace a znovu ji odešle, jen když o to požádáte. Váš přepis nikdy neopustí tento Mac a po ukončení Polyglotic zmizí, pokud ho neuložíte. Uchováváme váš účet, vaše minuty, záznam každé relace (nikdy to, co zaznělo, ani název aplikace) a slova ze slovníku, která vyhledáte, uložíte nebo označíte – nikdy větu kolem nich. Statistiky používání a počty slov se sdílejí, jen pokud je zapnete (Účet &gt; Zvolit, co sdílet), a data učení můžete smazat na stránce Účet. Zásady ochrany soukromí níže říkají vše.</numerusform>
-            <numerusform>Tento Mac opouští jen řeč: náš server z ní dělá titulky a překlady a nikdy neukládá zvuk, titulky ani překlady. Tento Mac drží v paměti poslední %Ln minuty hotové řeči každé aplikace a znovu ji odešle, jen když o to požádáte. Váš přepis nikdy neopustí tento Mac a po ukončení Polyglotic zmizí, pokud ho neuložíte. Uchováváme váš účet, vaše minuty, záznam každé relace (nikdy to, co zaznělo, ani název aplikace) a slova ze slovníku, která vyhledáte, uložíte nebo označíte – nikdy větu kolem nich. Statistiky používání a počty slov se sdílejí, jen pokud je zapnete (Účet &gt; Zvolit, co sdílet), a data učení můžete smazat na stránce Účet. Zásady ochrany soukromí níže říkají vše.</numerusform>
-            <numerusform>Tento Mac opouští jen řeč: náš server z ní dělá titulky a překlady a nikdy neukládá zvuk, titulky ani překlady. Tento Mac drží v paměti poslední %Ln minut hotové řeči každé aplikace a znovu ji odešle, jen když o to požádáte. Váš přepis nikdy neopustí tento Mac a po ukončení Polyglotic zmizí, pokud ho neuložíte. Uchováváme váš účet, vaše minuty, záznam každé relace (nikdy to, co zaznělo, ani název aplikace) a slova ze slovníku, která vyhledáte, uložíte nebo označíte – nikdy větu kolem nich. Statistiky používání a počty slov se sdílejí, jen pokud je zapnete (Účet &gt; Zvolit, co sdílet), a data učení můžete smazat na stránce Účet. Zásady ochrany soukromí níže říkají vše.</numerusform>
-        </translation>
+        <source>Only speech leaves this PC. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this PC until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share). The privacy notice has the rest.</source>
+        <translation type="unfinished">Z tohoto počítače odchází pouze řeč. Náš server ji převede na titulky a překlady a neukládá je ani zvuk. Přepis zůstává na tomto počítače do ukončení aplikace, pokud jej neuložíte. Uchováváme váš účet, minuty, záznam každé relace (nikdy ne to, co bylo řečeno) a slova, která vyhledáte, uložíte nebo označíte. Statistiky používání a počty slov se sdílejí jen tehdy, když je zapnete (Účet &gt; Zvolit, co sdílet). Zbytek je v oznámení o ochraně soukromí.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>Captioning a call</source>
-        <translation>Titulky při hovoru</translation>
+        <source>Only speech leaves this Mac. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this Mac until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share). The privacy notice has the rest.</source>
+        <translation type="unfinished">Z tohoto Mac odchází pouze řeč. Náš server ji převede na titulky a překlady a neukládá je ani zvuk. Přepis zůstává na tomto Mac do ukončení aplikace, pokud jej neuložíte. Uchováváme váš účet, minuty, záznam každé relace (nikdy ne to, co bylo řečeno) a slova, která vyhledáte, uložíte nebo označíte. Statistiky používání a počty slov se sdílejí jen tehdy, když je zapnete (Účet &gt; Zvolit, co sdílet). Zbytek je v oznámení o ochraně soukromí.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>In some places everyone on a call has to agree before it&apos;s captioned. Tell the people you&apos;re talking with.</source>
-        <translation>Na některých místech je k titulkování hovoru nutný souhlas všech účastníků. Řekněte jim, že používáte titulky.</translation>
+        <source>Captioning other people</source>
+        <translation type="unfinished">Titulky při konverzace</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
+        <source>In some places, everyone in a conversation has to agree before it&apos;s captioned. Tell the people you&apos;re talking with.</source>
+        <translation type="unfinished">Na některých místech je k titulkování konverzace nutný souhlas všech účastníků. Řekněte jim, že používáte titulky.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
@@ -4105,23 +4185,23 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
-        <source>Everything the PC plays is captioned - a call&apos;s voices too. To caption one app instead, choose it below.</source>
-        <translation>Titulkuje se vše, co počítač přehrává – i hlasy z hovoru. Chcete-li místo toho titulkovat jednu aplikaci, vyberte ji níže.</translation>
+        <source>Everything the PC plays is captioned. To caption one app instead, choose it below.</source>
+        <translation type="unfinished">Vše, co počítač přehrává, je opatřeno titulky. Chcete-li místo toho titulkovat jednu aplikaci, vyberte ji níže.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
-        <source>Everything the Mac plays is captioned - a call&apos;s voices too. To caption one app instead, choose it below.</source>
-        <translation>Titulkuje se vše, co počítač přehrává – i hlasy z hovoru. Chcete-li místo toho titulkovat jednu aplikaci, vyberte ji níže.</translation>
+        <source>Everything the Mac plays is captioned. To caption one app instead, choose it below.</source>
+        <translation type="unfinished">Vše, co Mac přehrává, je opatřeno titulky. Chcete-li místo toho titulkovat jednu aplikaci, vyberte ji níže.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
-        <source>Everything the PC plays is captioned - a call&apos;s voices too.</source>
-        <translation>Titulkuje se vše, co počítač přehrává – i hlasy z hovoru.</translation>
+        <source>Everything the PC plays is captioned.</source>
+        <translation type="unfinished">Vše, co počítač přehrává, je opatřeno titulky.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
-        <source>Everything the Mac plays is captioned - a call&apos;s voices too.</source>
-        <translation>Titulkuje se vše, co počítač přehrává – i hlasy z hovoru.</translation>
+        <source>Everything the Mac plays is captioned.</source>
+        <translation type="unfinished">Vše, co Mac přehrává, je opatřeno titulky.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/home.py"/>
@@ -4985,6 +5065,31 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>Off</source>
+        <translation>Vyp.</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>A few per caption</source>
+        <translation type="unfinished">Několik v každém titulku</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>Every new word</source>
+        <translation type="unfinished">Každé nové slovo</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>Word introductions (experimental)</source>
+        <translation type="unfinished">Představování slov (experimentální)</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
+        <source>Highlight likely new words in finished captions.</source>
+        <translation type="unfinished">Zvýraznit pravděpodobně nová slova v dokončených titulcích.</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
         <source>New captions stay bright</source>
         <translation>Nové titulky zůstávají jasné</translation>
     </message>
@@ -5202,11 +5307,6 @@
         <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
         <source>&quot;You&quot; over what you say: as usual, in a badge, or not shown.</source>
         <translation>Označení „Vy“ nad vaší řečí: běžné, se štítkem nebo skryté.</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
-        <source>Off</source>
-        <translation>Vyp.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lab_panel.py"/>
@@ -5680,18 +5780,18 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>CC-CEDICT, with pinyin. Lookups, your level, word introductions, the words you hear and save, and an Anki deck.</source>
-        <translation>CC-CEDICT s pinyinem. Vyhledávání, vaše úroveň, představování slov, slova, která slyšíte a ukládáte, a balíček pro Anki.</translation>
+        <source>CC-CEDICT, with pinyin. Lookups, your level, the words you hear and save, and an Anki deck.</source>
+        <translation type="unfinished">CC-CEDICT s pinyinem. Vyhledávání, vaše úroveň, slova, která slyšíte a ukládáte, a balíček pro Anki.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>ECDICT, with meanings in Chinese. Lookups, your level, word introductions, the words you hear and save, and an Anki deck.</source>
-        <translation>ECDICT s významy v čínštině. Vyhledávání, vaše úroveň, představování slov, slova, která slyšíte a ukládáte, a balíček pro Anki.</translation>
+        <source>ECDICT, with meanings in Chinese. Lookups, your level, the words you hear and save, and an Anki deck.</source>
+        <translation type="unfinished">ECDICT s významy v čínštině. Vyhledávání, vaše úroveň, slova, která slyšíte a ukládáte, a balíček pro Anki.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>From open data, meanings not checked by a person. Lookups, your level, word introductions, the words you hear and save, and an Anki deck.</source>
-        <translation>Z otevřených dat, významy nezkontroloval člověk. Vyhledávání, vaše úroveň, představování slov, slova, která slyšíte a ukládáte, a balíček pro Anki.</translation>
+        <source>From open data, meanings not checked by a person. Lookups, your level, the words you hear and save, and an Anki deck.</source>
+        <translation type="unfinished">Z otevřených dat, významy nezkontroloval člověk. Vyhledávání, vaše úroveň, slova, která slyšíte a ukládáte, a balíček pro Anki.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -5730,8 +5830,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Captions and translation work; there are no lookups or word introductions yet. We&apos;ll add a dictionary when one passes our check.</source>
-        <translation>Titulky a překlad fungují; vyhledávání ani představování slov zatím nejsou. Slovník přidáme, až nějaký projde naší kontrolou.</translation>
+        <source>Captions and translation work; there are no lookups yet. We&apos;ll add a dictionary when one passes our check.</source>
+        <translation type="unfinished">Titulky a překlad fungují; vyhledávání zatím není. Slovník přidáme, až nějaký projde naší kontrolou.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -5953,8 +6053,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Choose what you&apos;re learning and which new words captions highlight. Your level estimates the words you know. Captions and translation work in every language without these choices.</source>
-        <translation>Vyberte, co se učíte a která nová slova mají titulky zvýrazňovat. Podle úrovně se odhaduje, která slova už znáte. Titulky a překlad fungují ve všech jazycích i bez tohoto nastavení.</translation>
+        <source>Choose what you&apos;re learning and set your level. Your level estimates the words you know. Captions and translation work in every language without these choices.</source>
+        <translation type="unfinished">Vyberte, co se učíte, a nastavte svou úroveň. Podle úrovně se odhadují slova, která znáte. Titulky a překlad fungují ve všech jazycích i bez těchto voleb.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -5963,8 +6063,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>None yet. Pick one above for lookups, your level and word introductions.</source>
-        <translation>Zatím žádný jazyk. Vyberte ho výše, abyste mohli vyhledávat slova, nastavit úroveň a zvýrazňovat nová slova.</translation>
+        <source>None yet. Pick one above for lookups and your level.</source>
+        <translation type="unfinished">Zatím žádný jazyk. Vyberte ho výše, abyste mohli vyhledávat slova a nastavit úroveň.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -5980,36 +6080,6 @@
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
         <source>Add language</source>
         <translation>Přidat jazyk</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Word introductions</source>
-        <translation>Představování slov</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Choose how many likely new words captions highlight. Your level provides the estimate; click a word to correct it.</source>
-        <translation>Zvolte, kolik pravděpodobně nových slov mají titulky zvýrazňovat. Odhad vychází z vaší úrovně. Kliknutím na slovo ho můžete opravit.</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>A few</source>
-        <translation>Několik</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Every new word</source>
-        <translation>Každé nové slovo</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>Dotted yellow marks a new word; dashed green marks one in your deck. A saved word uses its category&apos;s colour. Marks appear only on finished captions in a language you&apos;re learning.</source>
-        <translation>Žluté tečky označují nové slovo, zelené čárky slovo z vašeho balíčku. Uložená slova mají barvu své kategorie. Značky jsou jen v hotových titulcích v jazyce, který se učíte.</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
-        <source>After you hear a word a few times, it appears under Repeated words on the Words page. Add it to your deck there or from its lookup to include it in your next Anki export.</source>
-        <translation>Když slovo uslyšíte několikrát, objeví se na stránce Slova mezi Opakovaně slyšenými slovy. Přidejte ho odtud nebo z karty slova do balíčku a zahrne se do příštího exportu do Anki.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/learning_page.py"/>
@@ -6229,6 +6299,11 @@
         <location filename="../src/polyglotic_desktop/ui_next/pack_row.py"/>
         <source>On this Mac: version {version}, {size}.</source>
         <translation>V tomto Macu: verze {version}, {size}.</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/pack_row.py"/>
+        <source>AI voice</source>
+        <translation type="unfinished">AI voice</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/pack_row.py"/>
@@ -6553,6 +6628,42 @@
     <name>LookupCard</name>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Egyptian</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">Egyptská</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Levantine</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">Levantinská</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Gulf</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">Zálivová</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Hijazi</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">Hidžázská</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Moroccan</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">Marocká</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>Tunisian</source>
+        <extracomment>Short Arabic dialect label on a dictionary sense</extracomment>
+        <translation type="unfinished">Tuniská</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
         <source>{classes} · {gloss}</source>
         <translation>{classes} · {gloss}</translation>
     </message>
@@ -6691,6 +6802,11 @@
         <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
         <source>Translated by a machine, not yet checked by a person</source>
         <translation>Strojový překlad bez lidské kontroly</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
+        <source>AI voice</source>
+        <translation type="unfinished">AI voice</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
@@ -7240,6 +7356,11 @@
         <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
         <source>Send code</source>
         <translation>Poslat kód</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
+        <source>I confirm that I am at least {age} years old.</source>
+        <translation type="unfinished">I confirm that I am at least {age} years old.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
@@ -7930,8 +8051,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/panels.py"/>
-        <source>A small syllable over each Cantonese character, its tone as a raised number (hai⁶), from the Cantonese dictionary - once you learn Cantonese and its dictionary is here.</source>
-        <translation>Malá slabika nad každým kantonským znakem, s tónem jako horním číslem (hai⁶), z kantonského slovníku - jakmile se učíte kantonštinu a její slovník je tady.</translation>
+        <source>A small syllable over each Cantonese character, its tone as a raised number (hai⁶), from the Cantonese dictionary - once its dictionary is here.</source>
+        <translation type="unfinished">Malá slabika nad každým kantonským znakem, s tónem jako horním číslem (hai⁶), z kantonského slovníku - jakmile je tady.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/panels.py"/>
@@ -7960,8 +8081,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/panels.py"/>
-        <source>An accent over the stressed vowel of each Russian word (молоко́), from the Russian dictionary - none where the dictionary has a word stressed two ways (ру́ки, руки́): its card shows both. Once you learn Russian and its dictionary is here.</source>
-        <translation>Čárka nad přízvučnou samohláskou každého ruského slova (молоко́), z ruského slovníku - žádná tam, kde má slovník slovo s přízvukem dvojím (ру́ки, руки́): jeho karta ukáže oba. Jakmile se učíte ruštinu a její slovník je tady.</translation>
+        <source>An accent over the stressed vowel of each Russian word (молоко́), from the Russian dictionary - none where the dictionary has a word stressed two ways (ру́ки, руки́): its card shows both. Shows once the Russian dictionary is here.</source>
+        <translation type="unfinished">Čárka nad přízvučnou samohláskou každého ruského slova (молоко́), z ruského slovníku - žádná tam, kde má slovník slovo s přízvukem dvojím (ру́ки, руки́): jeho karta ukáže oba. Zobrazí se, jakmile je tady ruský slovník.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/panels.py"/>
@@ -8285,8 +8406,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/preset_popover.py"/>
-        <source>Calls and chats: your speech too</source>
-        <translation>Hovory a chaty: i vaše řeč</translation>
+        <source>Conversations: your speech too</source>
+        <translation type="unfinished">Konverzace a chaty: i vaše řeč</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/preset_popover.py"/>
@@ -9013,6 +9134,16 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Play</source>
+        <translation>Play</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Play saved sentence aloud</source>
+        <translation>Play saved sentence aloud</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
         <source>Move to…</source>
         <translation>Přesunout do…</translation>
     </message>
@@ -9048,6 +9179,16 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Newest first</source>
+        <translation type="unfinished">Nejnovější první</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Oldest first</source>
+        <translation type="unfinished">Nejstarší první</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
         <source>Filter by saved word</source>
         <translation>Filtrovat podle uloženého slova</translation>
     </message>
@@ -9070,6 +9211,16 @@
         <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
         <source>All saved words</source>
         <translation>Všechna uložená slova</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
+        <source>Stop saved sentence</source>
+        <translation>Stop saved sentence</translation>
     </message>
 </context>
 <context>
@@ -10153,6 +10304,16 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/transcript_window.py"/>
+        <source>Unsave caption</source>
+        <translation type="unfinished">Odebrat uložený titulek</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/transcript_window.py"/>
+        <source>Save caption</source>
+        <translation type="unfinished">Uložit titulek</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/transcript_window.py"/>
         <source>{app} - shows my speech</source>
         <translation>{app} – zobrazuje moji řeč</translation>
     </message>
@@ -10623,6 +10784,11 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
+        <source>Check connection</source>
+        <translation type="unfinished">Check connection</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Use a code</source>
         <translation>Použít kód</translation>
     </message>
@@ -10685,6 +10851,21 @@
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Restore purchase</source>
         <translation>Obnovit nákup</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
+        <source>Checking the caption connection…</source>
+        <translation type="unfinished">Checking the caption connection…</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
+        <source>Captions can reach our server from here.</source>
+        <translation type="unfinished">Captions can reach our server from here.</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
+        <source>Captions can’t reach our server from here.</source>
+        <translation type="unfinished">Captions can’t reach our server from here.</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
@@ -11197,6 +11378,16 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
+        <source>Stop</source>
+        <translation>Zastavit</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
+        <source>Play</source>
+        <translation>Play</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
         <source>Remove</source>
         <translation>Odebrat</translation>
     </message>
@@ -11219,6 +11410,11 @@
         <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
         <source>Move to another category</source>
         <translation>Přesunout do jiné kategorie</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
+        <source>Play aloud</source>
+        <translation>Play aloud</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/word_table.py"/>
@@ -11504,6 +11700,11 @@
         <location filename="../src/polyglotic_desktop/ui_next/words_page.py"/>
         <source>Anki import help</source>
         <translation>Nápověda k importu do Anki</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/words_page.py"/>
+        <source>Saved sentences</source>
+        <translation type="unfinished">Uložené věty</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/words_page.py"/>

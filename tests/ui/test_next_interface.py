@@ -435,6 +435,46 @@ def test_all_caption_settings_opens_the_main_window_on_settings_look(
     built.close()
 
 
+def test_a_caption_windows_bar_opens_saved_sentences_and_the_main_window(
+    qapp: QApplication,
+) -> None:
+    """The caption window bar's two buttons, clicked (polyglotic-hq 1010;
+    a tester: "open saved sentences, open the main window"): Saved
+    sentences brings the main window in front on Words, scrolled to the
+    Saved sentences card; the other brings it in front where it was."""
+    built = Built(MemorySettingsStore({"apps": ["Web Browser"]}), tools=True)
+    hub = built.hub
+    page = hub.words
+    assert page is not None
+    built.windows.set_captioned([("Web Browser", APP_1)])
+    window = built.windows.windows["Web Browser"]
+    hub.show(picker=False)
+    hub.window.resize(900, 420)  # short: the card is below the fold
+    hub.window.go_to("settings")
+    qapp.processEvents()
+
+    window.buttons["saved_sentences"].click()
+    qapp.processEvents()
+    qapp.processEvents()
+
+    assert hub.window.isVisible() and hub.window.current == "words"
+    card = page.first.sentences
+    assert card.isVisible()
+    inner = page.widget()
+    assert inner is not None
+    top = card.mapTo(inner, card.rect().topLeft()).y()
+    scrolled = page.verticalScrollBar().value()
+    assert scrolled > 0  # it was scrolled to
+    assert 0 <= top - scrolled < page.viewport().height()  # its top in view
+
+    hub.window.go_to("account")
+    hub.window.hide()
+    window.buttons["main_window"].click()
+    qapp.processEvents()
+    assert hub.window.isVisible() and hub.window.current == "account"
+    built.close()
+
+
 def test_the_trays_more_languages_opens_settings_on_dictation(
     qapp: QApplication,
 ) -> None:

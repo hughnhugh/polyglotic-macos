@@ -549,6 +549,7 @@ def locked_later(lab: Lab) -> QWidget:
 
 def scrolled_back(lab: Lab) -> QWidget:
     shown = window(lab)
+    shown.set_live_keys("Space")
     shown.canvas.scroll_by(300)
     shown._refresh()
     new_captions(lab, [shown])

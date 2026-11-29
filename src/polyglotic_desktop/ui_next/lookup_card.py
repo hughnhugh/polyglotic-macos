@@ -214,10 +214,35 @@ def _trn(text: str, n: int) -> str:
     return QApplication.translate("LookupCard", text, None, n)
 
 
+def dialect_name(code: str) -> str:
+    """Short translated label for a sense's dialect code, or ""."""
+    names = {
+        #: Short Arabic dialect label on a dictionary sense
+        "arz": _tr("Egyptian"),
+        #: Short Arabic dialect label on a dictionary sense
+        "ajp": _tr("Levantine"),
+        #: Short Arabic dialect label on a dictionary sense
+        "apc": _tr("Levantine"),
+        #: Short Arabic dialect label on a dictionary sense
+        "afb": _tr("Gulf"),
+        #: Short Arabic dialect label on a dictionary sense
+        "acw": _tr("Hijazi"),
+        #: Short Arabic dialect label on a dictionary sense
+        "ary": _tr("Moroccan"),
+        #: Short Arabic dialect label on a dictionary sense
+        "aeb": _tr("Tunisian"),
+    }
+    return names.get(code, "")
+
+
 def _sense_parts(sense: DictionarySense) -> tuple[str, str, str]:
-    if not sense.classes:
+    dialect = dialect_name(sense.dialect) if sense.dialect else ""
+    classes = (
+        " / ".join(class_name(cls) for cls in sense.classes) if sense.classes else ""
+    )
+    labels = " · ".join(part for part in (dialect, classes) if part)
+    if not labels:
         return sense.gloss, "", ""
-    labels = " / ".join(class_name(cls) for cls in sense.classes)
     before, _, after = _tr("{classes} · {gloss}").partition("{classes}")
     return before.format(gloss=sense.gloss), labels, after.format(gloss=sense.gloss)
 
@@ -975,6 +1000,12 @@ class LookupCard(QWidget):
         if card.pinned:
             self._top(painted, card, saying, room)
         self._headline(painted, card, room)
+        if (
+            saying is not None
+            and self.speech is not None
+            and self.speech.generated_voice(saying[0], card.word, card.simplified)
+        ):
+            painted.text(_tr("AI voice"), _ui(11), DIM)
         if saying is not None and saying[1] is Say.NO_VOICE and self._voice_help:
             system = self.speech is None or self.speech.system_voice()
             self._no_voice(painted, saying[0], system)

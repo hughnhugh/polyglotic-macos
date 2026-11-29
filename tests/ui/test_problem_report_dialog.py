@@ -6,6 +6,7 @@ main's parts, routing and diagnostics. Made-up text and bytes only."""
 import json
 import math
 import os
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -272,7 +273,7 @@ def test_a_tester_s_diagnostics_are_on_and_stay_on(qapp: QApplication) -> None:
     assert screen.usage.isChecked() and not screen.usage.isEnabled()
     assert screen.crashes.isChecked() and not screen.crashes.isEnabled()
     assert not screen.exposures.isChecked() and screen.exposures.isEnabled()
-    assert screen.choices() == (True, True, False)
+    assert screen.choices() == (True, True, False, False)
     assert any("You're testing the alpha" in t for t in texts(screen))
     screen.deleteLater()
 
@@ -290,16 +291,18 @@ def test_the_first_run_says_it_as_a_fact_for_testers(qapp: QApplication) -> None
 class Exchange:
     def __init__(self, current: ConsentChoice | None) -> None:
         self.consent = current
-        self.chosen: list[tuple[bool, bool, bool]] = []
+        self.chosen: list[tuple[bool, bool, bool, bool]] = []
 
-    def choose_consent(self, usage: bool, crashes: bool, exposures: bool) -> None:
-        self.chosen.append((usage, crashes, exposures))
+    def choose_consent(
+        self, usage: bool, crashes: bool, exposures: bool, word_gaps: bool
+    ) -> None:
+        self.chosen.append((usage, crashes, exposures, word_gaps))
 
 
 def test_an_alpha_testers_diagnostics_go_on_once_word_counts_as_chosen() -> None:
     exchange = Exchange(consent(exposures=True))
     assert diagnostics_on_for_testers(exchange)  # type: ignore[arg-type]
-    assert exchange.chosen == [(True, True, True)]
+    assert exchange.chosen == [(True, True, True, False)]
     already = Exchange(consent(usage=True, crashes=True))
     assert not diagnostics_on_for_testers(already)  # type: ignore[arg-type]
     first_run_not_done = Exchange(None)
@@ -370,14 +373,18 @@ def test_a_parts_words_wrap_beside_its_tick_and_clicking_them_ticks_it(
     qapp.processEvents()
     facts = form.ticks["facts"]
     words = facts.accessibleName()
-    assert words.startswith("About this PC")
+    heading = "About this Mac" if sys.platform == "darwin" else "About this PC"
+    assert words.startswith(heading)
     shown = [label for label in form.body.findChildren(QLabel) if label.text() == words]
     assert len(shown) == 1 and shown[0].wordWrap()
-    one_line = QFontMetrics(shown[0].font()).horizontalAdvance(words)
-    assert form.body.minimumSizeHint().width() < one_line  # never one line's
-    QTest.mouseClick(shown[0], Qt.MouseButton.LeftButton)
+    label = shown[0]
+    one_line = QFontMetrics(label.font()).horizontalAdvance(words)
+    narrow = label.minimumSizeHint().width()
+    assert narrow < one_line
+    assert label.heightForWidth(narrow) > label.heightForWidth(one_line + 1)
+    QTest.mouseClick(label, Qt.MouseButton.LeftButton)
     assert not facts.isChecked()
-    QTest.mouseClick(shown[0], Qt.MouseButton.LeftButton)
+    QTest.mouseClick(label, Qt.MouseButton.LeftButton)
     assert facts.isChecked()
     form.deleteLater()
 

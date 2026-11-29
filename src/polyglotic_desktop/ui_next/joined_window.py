@@ -141,6 +141,7 @@ class JoinedWindow(CaptionTopLevel):
         # app is never active while the learner is in another (polyglotic-hq 429)
         self.setAttribute(Qt.WidgetAttribute.WA_MacAlwaysShowToolWindow)
         self.setObjectName("joined_window")
+        self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
         self.setFont(style.ui_font())  # its own words, painted or not
         self.setWindowTitle(_tr("Captions"))
         self.setMouseTracking(True)

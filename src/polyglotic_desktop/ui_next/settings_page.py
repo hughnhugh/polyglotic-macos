@@ -484,6 +484,8 @@ class SettingsPage(Page):
     learning_wanted = Signal()
     """The Learning page (its section points there)."""
     lab_load_wanted = Signal()
+    introductions_chosen = Signal(object)
+    """Lab's experimental word-introduction choice, passed to settings."""
     """Lab's "Open it on Learning" (its card's `load_wanted`), passed on:
     the card is made when Lab is first shown (`CAPTION_CARDS`)."""
     check_for_updates = Signal()
@@ -1494,6 +1496,7 @@ class SettingsPage(Page):
         else:  # experimental: a section of its own, last (284)
             self._lab = LabPanel(look, languages=speech)
             self._lab.load_wanted.connect(self.lab_load_wanted)
+            self._lab.introductions_chosen.connect(self.introductions_chosen)
             placed = ((self._lab, Glyph.LAB),)
         column = self._section_layout(key)
         for card, glyph in placed:
