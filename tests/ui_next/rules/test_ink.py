@@ -188,6 +188,14 @@ def test_the_transcript_draws_no_word_links(qapp: QApplication) -> None:
     """Where the rule does not hold: the transcript draws no links at all."""
     frames = replay(LINKED, "transcript+links")
     assert _rows(frames, "finished")
+    for setup in ("transcript+links", "transcript"):
+        samples = {
+            (row.id, row.paper, row.bars)
+            for frame in replay(LINKED, setup)
+            for row in frame.rows
+            if row.bars
+        }
+        print(f"MAC PROBE: ink {setup}: {sorted(samples)[:10]}")
     assert not any(row.bars for frame in frames for row in frame.rows)
 
 

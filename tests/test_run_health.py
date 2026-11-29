@@ -5,14 +5,12 @@ crash details' privacy filter and Windows' session end.
 What `main` wires - each quit source, the freeze watch, the offer end to
 end - is driven through `main` itself in `tests/shell/test_shell_net.py`."""
 
-import faulthandler
 import io
 import json
 import subprocess
 import sys
 import threading
 import time
-from collections.abc import Iterator
 from pathlib import Path
 from typing import TextIO
 
@@ -43,15 +41,6 @@ HOME = Path("C:/Users/PrivatePerson")
 FAILED = "0123456789abcdef"
 BEFORE = "fedcba9876543210"
 AFTER = "00112233aabbccdd"
-
-
-@pytest.fixture(autouse=True)
-def pytests_own_trace_kept() -> Iterator[None]:
-    """pytest's faulthandler on again after a test's own `CrashTrace.stop`."""
-    was = faulthandler.is_enabled()
-    yield
-    if was and not faulthandler.is_enabled() and sys.__stderr__ is not None:
-        faulthandler.enable(sys.__stderr__, all_threads=True)
 
 
 def record(logger: str, message: str) -> str:

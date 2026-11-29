@@ -202,7 +202,7 @@ jobs:
 
       - name: Tests (pytest; Windows-only ones skipped)
         if: ${{ !cancelled() && inputs.tests }}
-        run: uv run --no-sync pytest -p no:cacheprovider
+        run: uv run --no-sync pytest -p no:cacheprovider --capture=tee-sys
 
       # As tools.mypy_platforms says: only Windows' own modules may fail here
       - name: Types as macOS sees them (mypy --platform darwin)
