@@ -838,3 +838,57 @@ Your data: "You choose what to share" (#1313, 1041: usage statistics on by defau
 - ui_next.w1_scrollbar: 2101 pixels differ (0.73 %) - approved
 - ui_next.w1_scrolled_back: 5528 pixels differ (1.92 %) - approved
 - ui_next.w2_scrolled_back: 5636 pixels differ (1.04 %) - approved
+
+## 2026-11-29: 49 golden(s)
+
+0.1.14 train: polyglotic-hq 1132 (#1381) removed the caption bar's Open Polyglotic button - bars lose one button, narrow bars are narrower, popovers anchored to the bar shift
+
+- ui_next.preset_broadcast_bar: 2867 pixels differ (1.00 %) - approved
+- ui_next.preset_classic_bar: 2851 pixels differ (0.99 %) - approved
+- ui_next.preset_clear_bar: 2867 pixels differ (1.00 %) - approved
+- ui_next.preset_ember_bar: 2835 pixels differ (0.98 %) - approved
+- ui_next.preset_forest_bar: 2829 pixels differ (0.98 %) - approved
+- ui_next.preset_high_contrast_bar: 2867 pixels differ (1.00 %) - approved
+- ui_next.preset_paper_bar: 2784 pixels differ (0.97 %) - approved
+- ui_next.preset_quiet_bar: 2828 pixels differ (0.98 %) - approved
+- ui_next.preset_teletext_bar: 2867 pixels differ (1.00 %) - approved
+- ui_next.preset_violet_bar: 2834 pixels differ (0.98 %) - approved
+- ui_next.w1_bar_overflow: a different size from its golden - approved
+- ui_next.w1_bar_short_labels: a different size from its golden - approved
+- ui_next.w1_bar_timing: 3901 pixels differ (1.44 %) - approved
+- ui_next.w1_caption_info_off: 2851 pixels differ (0.99 %) - approved
+- ui_next.w1_empty: 2851 pixels differ (0.99 %) - approved
+- ui_next.w1_everything_empty: 3656 pixels differ (1.27 %) - approved
+- ui_next.w1_hovered: 2851 pixels differ (0.99 %) - approved
+- ui_next.w1_languages_chip: 2835 pixels differ (0.98 %) - approved
+- ui_next.w1_lyrics: 2835 pixels differ (0.86 %) - approved
+- ui_next.w1_menu: 2851 pixels differ (0.42 %) - approved
+- ui_next.w1_my_speech: 4365 pixels differ (1.52 %) - approved
+- ui_next.w1_narrow: 917 pixels differ (1.22 %) - approved
+- ui_next.w1_narrow_bar: a different size from its golden - approved
+- ui_next.w1_narrow_menu: a different size from its golden - approved
+- ui_next.w1_notice: 2851 pixels differ (0.99 %) - approved
+- ui_next.w1_original_only: 2851 pixels differ (0.99 %) - approved
+- ui_next.w1_pace_30: 2828 pixels differ (1.47 %) - approved
+- ui_next.w1_pace_82: 2846 pixels differ (1.48 %) - approved
+- ui_next.w1_pace_hidden: 2851 pixels differ (1.48 %) - approved
+- ui_next.w1_pace_minimum: 917 pixels differ (1.10 %) - approved
+- ui_next.w1_pace_normal: 2851 pixels differ (1.48 %) - approved
+- ui_next.w1_pace_short: 915 pixels differ (1.83 %) - approved
+- ui_next.w1_pace_transparent: 2828 pixels differ (1.47 %) - approved
+- ui_next.w1_paused: 1062 pixels differ (0.37 %) - approved
+- ui_next.w1_presets: 68128 pixels differ (9.01 %) - approved
+- ui_next.w1_presets_conversation: 68947 pixels differ (9.11 %) - approved
+- ui_next.w1_presets_edited: 68042 pixels differ (8.99 %) - approved
+- ui_next.w1_sizes_apart: 3826 pixels differ (0.59 %) - approved
+- ui_next.w1_timing_learning: 56926 pixels differ (9.25 %) - approved
+- ui_next.w1_timing_video: 33625 pixels differ (12.45 %) - approved
+- ui_next.w1_type_theirs_held: 2387 pixels differ (0.83 %) - approved
+- ui_next.w1_type_theirs_no_speech: 2387 pixels differ (0.83 %) - approved
+- ui_next.w1_usage_ring: 4150 pixels differ (1.54 %) - approved
+- ui_next.w1_usage_ring_icons: a different size from its golden - approved
+- ui_next.w1_usage_ring_overflow: a different size from its golden - approved
+- ui_next.w1_usage_ring_short: a different size from its golden - approved
+- ui_next.w1j_column_popover: 2067 pixels differ (0.39 %) - approved
+- ui_next.w1j_hovered: 2067 pixels differ (0.36 %) - approved
+- ui_next.w1j_window_popover: 2067 pixels differ (0.36 %) - approved

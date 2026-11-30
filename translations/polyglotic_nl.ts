@@ -807,16 +807,6 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
-        <source>Open Polyglotic</source>
-        <translation type="unfinished">Polyglotic openen</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
-        <source>Open the main window</source>
-        <translation type="unfinished">Hoofdvenster openen</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
         <source>Join windows</source>
         <translation>Vensters samenvoegen</translation>
     </message>

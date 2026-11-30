@@ -337,7 +337,8 @@ def test_the_source_s_whole_name_shows_at_the_default_width(
     """polyglotic-hq 1097: at a new window's width on a 1920 px screen,
     "Everything the PC plays" was cut to "Everything the P…" while the
     language chip kept "Detect → English". The source's name says what's
-    captioned: the language chip steps down to its code first."""
+    captioned: when room does run out, the language chip steps down to its
+    code first."""
     from polyglotic_desktop.ui_next.views import placement
 
     window.set_labels(
@@ -348,8 +349,16 @@ def test_the_source_s_whole_name_shows_at_the_default_width(
     window.resize(width, 300)
     qapp.processEvents()
     assert window.tag.width() >= whole_name(window)
-    assert window.chip.text().startswith("→ EN")
     assert window.preset_chip.text() == "Everyday ▾"
+
+    for narrower in range(width - 1, window._minimum().width - 1, -1):
+        window.resize(narrower, 300)
+        if window.chip.text().startswith("→ EN"):
+            break
+    else:
+        pytest.fail("the language chip did not step down before the minimum")
+    assert window.chip.text() == "→ EN  ▾"
+    assert window.tag.width() >= whole_name(window)
 
 
 def test_the_source_s_name_gives_way_last(

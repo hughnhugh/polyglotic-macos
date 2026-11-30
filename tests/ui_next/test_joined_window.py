@@ -171,15 +171,14 @@ def test_join_takes_the_commanding_windows_place_and_height_and_the_widths_toget
     assert joined(windows).choices.preset is Preset.TOP_CENTRE
 
 
-def test_a_joined_window_has_its_saved_sentences_and_main_window_once(
+def test_a_joined_window_has_its_saved_sentences_once(
     windows: CaptionWindows, qapp: QApplication
 ) -> None:
-    """polyglotic-hq 1010: the bar's two ways out, once a joined window - on
+    """polyglotic-hq 1010: the bar's way out, once a joined window - on
     its first column, as its last holds the window's own controls - and on
     each window again once they separate."""
     wanted: list[str] = []
     windows.saved_sentences_wanted.connect(lambda: wanted.append("saved"))
-    windows.main_window_wanted.connect(lambda: wanted.append("main"))
     windows.join("b")
     window = joined(windows)
     for column in window.columns:
@@ -190,11 +189,10 @@ def test_a_joined_window_has_its_saved_sentences_and_main_window_once(
         [not column.buttons[name].isHidden() for column in window.columns]
         for name in DESTINATIONS
     ]
-    assert shown == [[True, False, False]] * 2
+    assert shown == [[True, False, False]]
     first = window.columns[0]
     first.buttons["saved_sentences"].click()
-    first.buttons["main_window"].click()
-    assert wanted == ["saved", "main"]
+    assert wanted == ["saved"]
     windows.separate()
     qapp.processEvents()
     for each in windows.windows.values():

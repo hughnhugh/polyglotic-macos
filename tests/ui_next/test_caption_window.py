@@ -1194,13 +1194,16 @@ def test_a_locked_window_never_holds_its_captions(window: CaptionWindow) -> None
     window.set_locked(False)
 
 
-def test_the_strip_is_the_label_and_four_buttons_at_every_width(
+def test_the_strip_keeps_open_saved_and_has_no_main_window_button(
     window: CaptionWindow, qapp: QApplication
 ) -> None:
     """The user, 2026-11-07: a minimal strip, no fold; when it's narrow the
-    label shortens first. Saved sentences and Open Polyglotic after Word
-    links (polyglotic-hq 1010), never folded either; close stays last."""
+    label shortens first. Saved sentences follows Word links (polyglotic-hq
+    1010), is never folded, and Open Polyglotic is gone; close stays last."""
     assert list(window.buttons) == ["links", *DESTINATIONS, *STRIP[1:]]
+    assert DESTINATIONS == ("saved_sentences",)
+    assert "main_window" not in window.buttons
+    assert "main_window" not in window.controls
     assert list(window.buttons)[-1] == "stop"
     assert [b.defaultAction() for b in window.buttons.values()] == [
         window.controls[name] for name in window.buttons
@@ -2381,7 +2384,6 @@ def test_the_strips_buttons_have_names_a_screen_reader_can_say(
         "settings": "Settings",
         "stop": "Stop captioning Discord",
         "saved_sentences": "Saved sentences",
-        "main_window": "Open Polyglotic",
     }
     chip = QAccessible.queryAccessibleInterface(window.preset_chip)
     assert chip.text(QAccessible.Text.Name) == "Preset: Everyday"  # in words (593)

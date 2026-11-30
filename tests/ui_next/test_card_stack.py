@@ -594,14 +594,16 @@ def test_scrolled_back_stays_scrolled_back_until_the_learner_goes_live(
     wheel(window, 3)
     rest(windows)
     assert not window.view.scroll.following
-    held = window.view.scroll.anchor
+    assert window.view.scroll.anchor is not None
+    held_key = window.canvas.placed[-1][0].key
     for n in (6, 5, 4):  # the newest captions are withdrawn
         windows.apply(CaptionUpdate(CaptionId(f"c{n}"), APP, CaptionKind.WITHDRAWN))
         rest(windows)
     assert not window.view.scroll.following
-    assert window.view.scroll.anchor == held
+    assert all(line.key <= held_key for line, _, _ in window.canvas.placed)
     say(windows, *(caption(n) for n in range(7, 10)))
     assert not window.view.scroll.following
+    assert all(line.key <= held_key for line, _, _ in window.canvas.placed)
     wheel(window, -40)  # down to the newest: live again
     rest(windows)
     assert window.view.scroll.following

@@ -807,16 +807,6 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
-        <source>Open Polyglotic</source>
-        <translation type="unfinished">Polyglotic 열기</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
-        <source>Open the main window</source>
-        <translation type="unfinished">기본 창 열기</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
         <source>Join windows</source>
         <translation>창 합치기</translation>
     </message>

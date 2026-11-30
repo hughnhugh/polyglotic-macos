@@ -3567,7 +3567,6 @@ class Hub:
         self.learning.load.lab_wanted.connect(self.open_lab_load)
         windows.all_settings_wanted.connect(self.open_caption_settings)
         windows.saved_sentences_wanted.connect(self.open_saved_sentences)
-        windows.main_window_wanted.connect(lambda: self.show(picker=False))
         windows.customise_wanted.connect(self.open_presets)
         windows.preset_step.connect(self.name_preset)  # its naming steps (587)
         self.settings.interface_language_chosen.connect(

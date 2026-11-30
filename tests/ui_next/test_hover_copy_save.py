@@ -434,19 +434,16 @@ def test_the_same_words_twice_in_a_transcript_are_two_bookmarks(
     hide_toast()
 
 
-def test_bar_has_saved_sentences_and_main_window_destinations(
+def test_bar_has_the_saved_sentences_destination(
     windows: CaptionWindows,
 ) -> None:
     shown = window(windows)
     saved: list[bool] = []
-    main: list[bool] = []
     shown.saved_sentences_wanted.connect(lambda: saved.append(True))
-    shown.main_window_wanted.connect(lambda: main.append(True))
 
     shown.buttons["saved_sentences"].click()
-    shown.buttons["main_window"].click()
 
-    assert saved == [True] and main == [True]
+    assert saved == [True]
     assert shown.minimumWidth() <= shown.width()
 
 

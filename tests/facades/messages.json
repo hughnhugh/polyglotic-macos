@@ -721,12 +721,6 @@
   ],
   [
     "CaptionWindow",
-    "Open Polyglotic",
-    "",
-    false
-  ],
-  [
-    "CaptionWindow",
     "Open Saved sentences on the Words page",
     "",
     false
@@ -740,12 +734,6 @@
   [
     "CaptionWindow",
     "Open on too many of your computers - see Home",
-    "",
-    false
-  ],
-  [
-    "CaptionWindow",
-    "Open the main window",
     "",
     false
   ],

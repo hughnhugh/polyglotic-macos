@@ -86,7 +86,6 @@
       "long_lines_wanted(QString)": 1,
       "look_changed()": 1,
       "lyrics_wanted(bool)": 1,
-      "main_window_wanted()": 1,
       "mic_wanted(bool)": 2,
       "path_wanted(QString)": 1,
       "preset_step(QString)": 2,
@@ -891,7 +890,7 @@
     }
   },
   "/caption_window.0": {
-    "children": 63,
+    "children": 62,
     "class": "CaptionWindow",
     "filters": [
       "CaptionWindows"
@@ -917,7 +916,6 @@
       "lock_wanted()": 1,
       "long_lines_wanted(QString)": 1,
       "lyrics_wanted(bool)": 1,
-      "main_window_wanted()": 1,
       "mic_changed()": 1,
       "objectNameChanged(QString)": 1,
       "opacity_wanted(double)": 1,
@@ -1372,7 +1370,7 @@
     }
   },
   "/caption_window.0/caption_window.band": {
-    "children": 16,
+    "children": 15,
     "class": "QWidget",
     "filters": [],
     "name": "caption_window.band",
@@ -1449,20 +1447,6 @@
       "StripTips"
     ],
     "name": "caption_window.band.lock",
-    "receivers": {
-      "destroyed()": 1,
-      "destroyed(QObject*)": 1,
-      "pressed()": 1,
-      "released()": 1
-    }
-  },
-  "/caption_window.0/caption_window.band/caption_window.band.main_window": {
-    "children": 0,
-    "class": "QToolButton",
-    "filters": [
-      "StripTips"
-    ],
-    "name": "caption_window.band.main_window",
     "receivers": {
       "destroyed()": 1,
       "destroyed(QObject*)": 1,
@@ -1761,19 +1745,6 @@
       "destroyed(QObject*)": 1,
       "triggered()": 1,
       "triggered(bool)": 1
-    }
-  },
-  "/caption_window.0/caption_window.main_window": {
-    "children": 0,
-    "class": "QAction",
-    "filters": [],
-    "name": "caption_window.main_window",
-    "receivers": {
-      "changed()": 1,
-      "destroyed()": 1,
-      "destroyed(QObject*)": 1,
-      "triggered()": 2,
-      "triggered(bool)": 2
     }
   },
   "/caption_window.0/caption_window.minimise": {

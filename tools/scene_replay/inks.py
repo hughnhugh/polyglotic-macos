@@ -45,8 +45,8 @@ further from a dark panel than any link's colour."""
 BAND_PX = 10.0
 """How far under a row's text, in px at the text's own size, a word link's
 underline is looked for: the widest gap and the thickest bar the look offers
-(`views.caption_window.LINK_GAP_PX`, `LINK_PX`) with room to spare, and
-less than the room to the next row's ink."""
+(`views.caption_window.LINK_GAP_PX`, `LINK_PX`) with room to spare. The
+glyph mask keeps tightly spaced text from contributing to the band."""
 BAR_LEAST = 3
 """Px: a run narrower than this under a row is a stray edge of something
 else (the next item's underline, a glyph's soft edge), not an underline;

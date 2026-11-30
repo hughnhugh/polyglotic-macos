@@ -435,13 +435,12 @@ def test_all_caption_settings_opens_the_main_window_on_settings_look(
     built.close()
 
 
-def test_a_caption_windows_bar_opens_saved_sentences_and_the_main_window(
+def test_a_caption_windows_bar_opens_saved_sentences(
     qapp: QApplication,
 ) -> None:
-    """The caption window bar's two buttons, clicked (polyglotic-hq 1010;
-    a tester: "open saved sentences, open the main window"): Saved
+    """The caption window bar's button, clicked (polyglotic-hq 1010): Saved
     sentences brings the main window in front on Words, scrolled to the
-    Saved sentences card; the other brings it in front where it was."""
+    Saved sentences card."""
     built = Built(MemorySettingsStore({"apps": ["Web Browser"]}), tools=True)
     hub = built.hub
     page = hub.words
@@ -467,11 +466,6 @@ def test_a_caption_windows_bar_opens_saved_sentences_and_the_main_window(
     assert scrolled > 0  # it was scrolled to
     assert 0 <= top - scrolled < page.viewport().height()  # its top in view
 
-    hub.window.go_to("account")
-    hub.window.hide()
-    window.buttons["main_window"].click()
-    qapp.processEvents()
-    assert hub.window.isVisible() and hub.window.current == "account"
     built.close()
 
 

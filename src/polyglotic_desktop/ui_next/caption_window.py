@@ -446,16 +446,15 @@ STRIP = ("links", "lock", "report", "settings") + (
 """The hover strip's buttons at its right, after the preset chip.
 Word links opens its class legend on hover (polyglotic-hq 731).
 Report a problem is shown for alpha testers (275)."""
-DESTINATIONS = ("saved_sentences", "main_window")
-"""The strip's two ways out, after Word links (polyglotic-hq 1010; a
-tester: "open saved sentences, open the main window"): never folded away,
-so the window's least width has room for them. A joined window shows them
-once, on its first column: its last holds the window's own lock and
-settings, about as wide, so the joined window is no wider for them - at
-200 % three columns in every column outgrew a 1920 px screen
+DESTINATIONS = ("saved_sentences",)
+"""The strip's way out, after Word links (polyglotic-hq 1010): never folded
+away, so the window's least width has room for it. A joined window shows it
+once, on its first column: its last holds the window's own lock and settings,
+about as wide, so the joined window is no wider for it - at 200 % three
+columns with one in every column outgrew a 1920 px screen
 (`test_no_column_is_narrower_than_its_strip_needs`)."""
 STRIP_BUTTONS = (STRIP[0], *DESTINATIONS, *STRIP[1:])
-"""The strip's buttons left to right: Word links, the two ways out, then
+"""The strip's buttons left to right: Word links, the way out, then
 lock, report, settings and close - close stays at the far right."""
 BAND_IN_MS = 80
 BAND_OUT_MS = 300
@@ -4480,7 +4479,6 @@ class CaptionWindow(CaptionTopLevel):
     """Close: stop captioning this app (= untick it)."""
     transcript_wanted = Signal()
     saved_sentences_wanted = Signal()
-    main_window_wanted = Signal()
     all_settings_wanted = Signal()
     """All caption settings...: Settings > Captions in the main window."""
     links_wanted = Signal(bool, tuple)
@@ -8180,13 +8178,6 @@ class CaptionWindow(CaptionTopLevel):
             _tr("Open Saved sentences on the Words page"),
             self.saved_sentences_wanted.emit,
             glyph=Glyph.WORDS,
-        )
-        self._action(
-            "main_window",
-            _tr("Open Polyglotic"),
-            _tr("Open the main window"),
-            self.main_window_wanted.emit,
-            glyph=Glyph.HOME,
         )
         self._action(
             "join",

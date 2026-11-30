@@ -142,7 +142,7 @@ def test_the_bars_new_buttons_fit_its_least_width(
     at_100: QApplication, scale: float
 ) -> None:
     """polyglotic-hq 1010, with #1282's check (999): with Saved sentences
-    and Open Polyglotic in the bar too, a window at its least width still
+    in the bar too, a window at its least width still
     lays every part of the bar out whole, side by side and inside it - at
     100 % and at 200 % text, where each button is twice the size."""
     style.use_text_scale(scale)
@@ -160,7 +160,7 @@ def test_the_bars_new_buttons_fit_its_least_width(
         )
         if not part.isHidden()
     ]
-    for name in ("saved_sentences", "main_window"):
+    for name in ("saved_sentences",):
         button = window.buttons[name]
         assert button in parts, name
         side = style.px(BAND_HEIGHT) - placement.EDGE_ZONE

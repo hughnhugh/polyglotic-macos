@@ -738,7 +738,7 @@ def test_back_to_live_keycap_fits_or_drops_at_the_least_width(
         assert window.pill.keycap.isVisible()
         assert window.pill.words.text() == "Back to live"
         assert window.pill.words.width() >= window.pill.words.sizeHint().width()
-        # 1010's Saved sentences and main-window buttons deliberately make the
+        # 1010's Saved sentences button deliberately makes the
         # caption window's least width wider. Use a binding which still cannot
         # fit there, so this proves that the optional keycap yields to the
         # useful action words rather than pinning the old least width.

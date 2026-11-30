@@ -59,7 +59,15 @@ change is being confirmed.
 
 ### New
 
-- The caption bar has two new buttons: one opens your Saved sentences, the other brings back the main window.
+### Better
+
+### Fixed
+
+## 0.1.14 - 2026-11-30
+
+### New
+
+- The caption bar has a new button that opens your Saved sentences.
 - Account shows cancel and withdraw links where they apply.
 - Generated word-pack voices are labelled as AI voices.
 - Sign-up asks for age confirmation where a country's age floor is higher.
@@ -76,7 +84,7 @@ change is being confirmed.
 - Words per minute start off, and a line's language is named only when it changes. Your own choices stay.
 - Japanese starts with both kana and romaji readings, unless you've chosen.
 - Settings can share rare words our dictionaries miss (Help improve the dictionaries).
-- New-word introductions are off by default; turn them on in the Lab.
+- New-word introductions are off by default; turn them on in Settings > Lab.
 - Saved sentences show their saved time, can be sorted, and have quick section links with counts.
 - Back to live shows its key, so you know Space (or your own key) takes you there.
 
