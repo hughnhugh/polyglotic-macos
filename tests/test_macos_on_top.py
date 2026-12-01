@@ -94,13 +94,18 @@ def test_a_popover_tip_sign_or_menu_goes_above_the_caption_windows() -> None:
 def test_put_on_top_orders_the_windows_then_lifts_the_rest_above(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """The caption windows set and ordered front first, bottom first; then
-    the popover - at `ABOVE` - ordered front over them. A window handed
-    once (a caption window, the card) is never lifted by a later call that
-    hands only the card (`_card_on_top`)."""
+    """Caption windows are at `LEVEL`, then the card and finally a popover
+    are ordered at `ABOVE`. Reasserting the card after a caption click keeps
+    its distinct, higher level, and the card is never rediscovered as a panel."""
     done: list[tuple[str, int, int]] = []
-    numbers = {101: 11, 102: 12, 103: 13}  # NSWindow -> its number
-    showing = [Panel(101, 11, LEVEL), Panel(102, 12, LEVEL), Panel(103, 13, LEVEL)]
+    numbers = {101: 11, 102: 12, 103: 13, 104: 14, 105: 15}
+    showing = [
+        Panel(101, 11, LEVEL),
+        Panel(102, 12, LEVEL),
+        Panel(103, 13, LEVEL),
+        Panel(104, 14, ABOVE),  # the card is handed, so not discovered again
+        Panel(105, 15, LEVEL),  # a popover
+    ]
     monkeypatch.setattr(on_top, "window_of", lambda view: view + 100)
     monkeypatch.setattr(on_top, "_number", lambda window, _s: numbers[window])
     monkeypatch.setattr(on_top, "panels_showing", lambda: showing)
@@ -117,20 +122,25 @@ def test_put_on_top_orders_the_windows_then_lifts_the_rest_above(
     )
     monkeypatch.setattr(on_top.objc, "pool", contextlib.nullcontext)
     mac = on_top.MacOnTop(accessory=lambda: True)
-    mac.put_on_top([1, 2])  # a caption window, then the card
+    mac.put_on_top([1, 2, 3], [4])
     assert done == [
         ("set", 101, LEVEL),
         ("orderFrontRegardless", 101, 0),
         ("set", 102, LEVEL),
         ("orderFrontRegardless", 102, 0),
-        ("set", 103, ABOVE),  # the popover
+        ("set", 103, LEVEL),
         ("orderFrontRegardless", 103, 0),
+        ("set", 104, ABOVE),  # the card, after every caption window
+        ("orderFrontRegardless", 104, 0),
+        ("set", 105, ABOVE),  # the popover, after the card
+        ("orderFrontRegardless", 105, 0),
     ]
     done.clear()
-    mac.put_on_top([2])  # the card alone: the caption window isn't lifted
+    done.append(("clicked", 103, 0))  # WindowServer brought a caption forward
+    mac.put_on_top([], [4])  # `_card_on_top`: no next caption needed
     assert [d for d in done if d[0] == "set"] == [
-        ("set", 102, LEVEL),
-        ("set", 103, ABOVE),
+        ("set", 104, ABOVE),
+        ("set", 105, ABOVE),
     ]
 
 

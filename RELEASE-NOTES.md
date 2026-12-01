@@ -63,6 +63,8 @@ change is being confirmed.
 
 ### Fixed
 
+On a Mac, a word's card stays in front of the caption window when you click it.
+
 ## 0.1.14 - 2026-11-30
 
 ### New

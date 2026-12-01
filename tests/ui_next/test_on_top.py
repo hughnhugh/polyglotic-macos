@@ -29,13 +29,13 @@ class Band:
 
     def __init__(self) -> None:
         self.game = True
-        self.put: list[list[int]] = []
+        self.put: list[tuple[list[int], list[int]]] = []
 
     def game_in_front(self) -> bool:
         return self.game
 
-    def put_on_top(self, windows: Sequence[int]) -> None:
-        self.put.append(list(windows))
+    def put_on_top(self, windows: Sequence[int], lifted: Sequence[int] = ()) -> None:
+        self.put.append((list(windows), list(lifted)))
 
 
 class Clock:
@@ -82,7 +82,7 @@ def test_a_caption_puts_them_back_above_a_game_in_front(
     windows: CaptionWindows, band: Band
 ) -> None:
     windows.apply(finished_updates(1)[0])
-    assert band.put == [_ids(windows, "app", "other")]
+    assert band.put == [(_ids(windows, "app", "other"), [])]
 
 
 def test_the_lookup_card_goes_last_above_them(
@@ -91,7 +91,7 @@ def test_the_lookup_card_goes_last_above_them(
     assert windows.card is not None
     windows.card.show()
     windows.keep_on_top()
-    assert band.put == [[*_ids(windows, "app", "other"), int(windows.card.winId())]]
+    assert band.put == [(_ids(windows, "app", "other"), [int(windows.card.winId())])]
 
 
 def test_without_a_game_in_front_nothing_is_touched(
@@ -123,7 +123,7 @@ def test_the_foreground_changing_puts_them_back_on_the_interfaces_thread(
     windows.front_changed.emit()  # from the watch's own thread, in `main`
     assert band.put == []  # queued
     qapp.processEvents()
-    assert band.put == [_ids(windows, "app", "other")]
+    assert band.put == [(_ids(windows, "app", "other"), [])]
 
 
 def test_hidden_or_joined_only_what_shows(windows: CaptionWindows, band: Band) -> None:
@@ -134,7 +134,7 @@ def test_hidden_or_joined_only_what_shows(windows: CaptionWindows, band: Band) -
     windows.join()
     windows.keep_on_top()
     assert windows.joined_window is not None
-    assert band.put == [[int(windows.joined_window.winId())]]
+    assert band.put == [([int(windows.joined_window.winId())], [])]
 
 
 def test_a_card_open_goes_back_above_a_window_shown_after_it(
@@ -147,16 +147,16 @@ def test_a_card_open_goes_back_above_a_window_shown_after_it(
     windows.card.show()
     windows.set_captioned([("app", APP), ("other", OTHER_APP), ("third", THIRD_APP)])
     card = int(windows.card.winId())
-    assert band.put == [[card]]
+    assert band.put == [([], [card])]
     windows.set_hidden(True)  # the card goes with them
     windows.set_hidden(False)
-    assert band.put == [[card]]
+    assert band.put == [([], [card])]
     windows.card.show()
     windows.show_window("app")
     windows.set_hidden(True)
     windows.card.show()  # (as if opened again from a transcript)
     windows.set_hidden(False)
-    assert band.put == [[card], [card], [card]]
+    assert band.put == [([], [card]), ([], [card]), ([], [card])]
 
 
 def test_without_a_card_open_nothing_is_put_on_top(

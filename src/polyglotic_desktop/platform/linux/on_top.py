@@ -65,12 +65,12 @@ class LinuxOnTop:
     def game_in_front(self) -> bool:
         return True
 
-    def put_on_top(self, windows: Sequence[int]) -> None:
+    def put_on_top(self, windows: Sequence[int], lifted: Sequence[int] = ()) -> None:
         shown = {
             int(window.winId()): window
             for window in QGuiApplication.topLevelWindows()
             if window.isVisible()
         }
         above = {number: _above(window) for number, window in shown.items()}
-        for number in raising_order([int(w) for w in windows], above):
+        for number in raising_order([int(w) for w in (*windows, *lifted)], above):
             shown[number].raise_()

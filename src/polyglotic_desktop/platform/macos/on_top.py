@@ -296,19 +296,23 @@ class MacOnTop:
         so the windows are set whenever the interface asks."""
         return True
 
-    def put_on_top(self, windows: Sequence[int]) -> None:
+    def put_on_top(
+        self, windows: Sequence[int], lifted_windows: Sequence[int] = ()
+    ) -> None:
         """`windows` (native handles: `NSView`s, bottom first) above
         everything, on every Space, in that order - none activated, nothing
         moved or resized; then the app's other always-on-top panels showing
-        above them (`lifted`)."""
+        above them (`lifted`). ``lifted_windows`` are handed windows, such as
+        the lookup card, that stay one level above the others."""
         with objc.pool():
-            for view in windows:
-                window = window_of(view)
-                if not window:
-                    continue
-                self._handed.add(_number(window, "windowNumber"))
-                above_everything(window)
-                objc.send(window, "orderFrontRegardless", restype=None)
+            for views, level in ((windows, LEVEL), (lifted_windows, ABOVE)):
+                for view in views:
+                    window = window_of(view)
+                    if not window:
+                        continue
+                    self._handed.add(_number(window, "windowNumber"))
+                    above_everything(window, level)
+                    objc.send(window, "orderFrontRegardless", restype=None)
             for window in lifted(panels_showing(), self._handed):
                 above_everything(window, ABOVE)
                 objc.send(window, "orderFrontRegardless", restype=None)

@@ -1610,10 +1610,14 @@ class CaptionWindows(QObject):
                 for window in (self.joined_window, *self.windows.values())
                 if window is not None and window.isWindow() and window.isVisible()
             ]
-            if self.card is not None and self.card.isVisible():
-                shown.append(self.card)  # last: above the windows it came from
-            if shown:
-                self.on_top.put_on_top([int(window.winId()) for window in shown])
+            card = self.card
+            lifted = (
+                [int(card.winId())] if card is not None and card.isVisible() else []
+            )
+            if shown or lifted:
+                self.on_top.put_on_top(
+                    [int(window.winId()) for window in shown], lifted
+                )
 
     def _card_on_top(self) -> None:
         """A lookup card open while a caption window shows after it - which
@@ -1621,7 +1625,7 @@ class CaptionWindows(QObject):
         the card is never raised, which would activate it."""
         card = self.card
         if self.on_top is not None and card is not None and card.isVisible():
-            self.on_top.put_on_top([int(card.winId())])
+            self.on_top.put_on_top([], [int(card.winId())])
 
     # -- the session's, for every window --------------------------------------------------
 

@@ -47,9 +47,9 @@ class OnTop(Protocol):
         top, covering its screen."""
         ...
 
-    def put_on_top(self, windows: Sequence[int]) -> None:
-        """These native windows, bottom first, at the top of the band -
-        none activated."""
+    def put_on_top(self, windows: Sequence[int], lifted: Sequence[int] = ()) -> None:
+        """These native windows, bottom first, at the top of the band, then
+        ``lifted`` above them - none activated."""
         ...
 
 

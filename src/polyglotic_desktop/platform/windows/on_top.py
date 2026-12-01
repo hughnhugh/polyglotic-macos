@@ -213,12 +213,12 @@ class WindowsOnTop:
             self._system_root,
         )
 
-    def put_on_top(self, windows: Sequence[int]) -> None:
+    def put_on_top(self, windows: Sequence[int], lifted: Sequence[int] = ()) -> None:
         """`windows` (native handles, bottom first) at the top of the
         always-on-top band, in that order - none activated, nothing moved
         or resized. A window's own windows (a caption window's settings
         popover) come with it."""
-        for hwnd in windows:
+        for hwnd in (*windows, *lifted):
             _user32.SetWindowPos(
                 hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE
             )

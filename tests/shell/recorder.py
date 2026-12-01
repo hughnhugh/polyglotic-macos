@@ -388,7 +388,7 @@ class _FakeOnTop:
     def game_in_front(self) -> bool:
         return False
 
-    def put_on_top(self, _windows: Sequence[int]) -> None:
+    def put_on_top(self, _windows: Sequence[int], _lifted: Sequence[int] = ()) -> None:
         pass
 
 
