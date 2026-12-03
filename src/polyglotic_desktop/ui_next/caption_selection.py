@@ -101,7 +101,7 @@ def place_at(placed: Placed, pos: QPointF, top: float) -> Place | None:
     text (above or below it, the nearest by height; beside it, by width),
     between the characters the mouse is between. Lines above `top` (under
     the band) aren't drawn, so aren't there. None with no text drawn."""
-    best: tuple[tuple[float, float], Place] | None = None
+    best: tuple[tuple[float, float, float], Place] | None = None
     for line, laid, rect in placed:
         for row in laid.rows:
             layout = row.layout
@@ -119,7 +119,13 @@ def place_at(placed: Placed, pos: QPointF, top: float) -> Place | None:
                     continue
                 down = max(box.top() - pos.y(), 0.0, pos.y() - box.bottom())
                 across = max(box.left() - pos.x(), 0.0, pos.x() - box.right())
-                if best is not None and (down, across) >= best[0]:
+                # Wrapped fragments can have vertically overlapping natural
+                # boxes (especially when a reading band tightens the rows).
+                # Their centres disambiguate the visual row before horizontal
+                # distance chooses the nearest caret.
+                centre = abs(box.center().y() - pos.y())
+                distance = (down, centre, across)
+                if best is not None and distance >= best[0]:
                     continue
                 char = text_line.xToCursor(pos.x() - origin.x())
                 place = Place(
@@ -128,7 +134,7 @@ def place_at(placed: Placed, pos: QPointF, top: float) -> Place | None:
                     min(row.source_index(char), row.start + length),
                     row.row.kind,
                 )
-                best = ((down, across), place)
+                best = (distance, place)
     return best[1] if best is not None else None
 
 

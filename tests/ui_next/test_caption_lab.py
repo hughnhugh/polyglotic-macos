@@ -6,8 +6,10 @@ older captions step back (the user's live testing, 270's FEEDBACK.md line
 19: "Lines stay recent for x seconds (configurable), right now multiple
 lines coming in you can't tell which ones are new")."""
 
+import json
 from collections.abc import Iterator
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 import shiboken6
@@ -21,13 +23,13 @@ from tests.ui_next.test_settings_captions_page import MADE as PAGES
 from tests.ui_next.test_settings_captions_page import page_with
 from tools.ui_lab.lab import SCENE
 
+from polyglotic_desktop.adapters.json_settings import JsonSettingsStore
 from polyglotic_desktop.core.listening.captions import Language
 from polyglotic_desktop.core.listening.display import LinkLine
 from polyglotic_desktop.main import caption_look, look_settings
-from polyglotic_desktop.ui.settings import AppSettings
+from polyglotic_desktop.ui.settings import AppSettings, Settings
 from polyglotic_desktop.ui_next.caption_layout import LINK_PX, CaptionLayout, Ink
 from polyglotic_desktop.ui_next.caption_window import (
-    MARK_LENGTH,
     CaptionWindow,
     caption_style,
     dot_inks,
@@ -45,7 +47,6 @@ from polyglotic_desktop.ui_next.views.lab import (
     FADE_BACK_SEC,
     OLDER_RANGE,
     CaptionLab,
-    Loading,
     NewFade,
     Unfinished,
     newness,
@@ -508,15 +509,11 @@ def test_the_lab_card_moves_the_thickness_and_spacing(qapp: QApplication) -> Non
 # -- the loading sign -----------------------------------------------------------------
 
 
-def _drawn(
-    loading: Loading, newest_live: bool = False, now: float | None = 0.3
-) -> QImage:
+def _drawn(now: float | None = 0.3) -> QImage:
     image = QImage(200, 60, QImage.Format.Format_ARGB32)
     image.fill(QColor("#000000"))
     painter = QPainter(image)
-    paint_loading(
-        painter, loading, QPointF(10, 30), 1.0, QColor("#ffffff"), now, newest_live
-    )
+    paint_loading(painter, QPointF(10, 30), 1.0, QColor("#ffffff"), now)
     painter.end()
     return image
 
@@ -530,19 +527,69 @@ def _lit(image: QImage) -> int:
     )
 
 
-@pytest.mark.parametrize("loading", list(Loading))
-def test_each_loading_sign_draws_something(loading: Loading) -> None:
-    """270's FEEDBACK.md line 27: the bar, three dots, or an ellipsis -
-    moving, and standing still with Windows' animations off."""
-    assert _lit(_drawn(loading)) > 10
-    assert _lit(_drawn(loading, now=None)) > 10
+def test_on_its_way_is_three_dots() -> None:
+    assert _lit(_drawn()) > 10
+    assert _lit(_drawn(now=None)) > 10
 
 
-def test_the_ellipsis_leaves_it_to_a_live_lines_own() -> None:
-    """A caption still being spoken already ends in " …" (the display's
-    LIVE_TRAIL): the ellipsis sign adds nothing then."""
-    assert _lit(_drawn(Loading.ELLIPSIS, newest_live=True)) == 0
-    assert _lit(_drawn(Loading.BAR, newest_live=True)) > 10
+def test_each_loading_sign_draws_something() -> None:
+    """The sole sign paints both animated and reduced-motion frames."""
+    assert _lit(_drawn(now=0.0)) > 10
+    assert _lit(_drawn(now=0.8)) > 10
+    assert _lit(_drawn(now=None)) > 10
+
+
+def test_the_ellipsis_leaves_it_to_a_live_lines_own(
+    qapp: QApplication, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The retired ellipsis rule cannot hide dots while a live line exists."""
+    window = window_of(qapp, captions=2)
+    MADE.append(window)
+    window.always_shown = True
+    window.set_listening(True)
+    monkeypatch.setattr(
+        "polyglotic_desktop.ui_next.caption_window.time.monotonic", lambda: 0.3
+    )
+
+    without_live = window.canvas.grab().toImage()
+    mark = window.canvas.mark_rect
+    assert mark is not None
+    window.view.apply(live_update("1525-live"))
+    window.apply_changed(new_caption=True)
+    with_live = window.canvas.grab().toImage()
+    assert window.canvas.mark_rect == mark
+    assert with_live.copy(mark) == without_live.copy(mark)
+    assert _lit(with_live.copy(mark)) > 10
+
+    monkeypatch.setattr(
+        "polyglotic_desktop.ui_next.caption_window.reduced_motion", lambda: True
+    )
+    still = window.canvas.grab().toImage()
+    assert _lit(still.copy(mark)) > 10
+
+
+def test_old_loading_values_are_ignored(tmp_path: Path) -> None:
+    for old in ("bar", "dots", "ellipsis"):
+        path = tmp_path / f"1525-{old}.json"
+        path.write_text(
+            json.dumps(
+                {
+                    "caption_lab": {
+                        "loading": old,
+                        "flow": False,
+                        "aligned": True,
+                        "new_for": 2.0,
+                    }
+                }
+            ),
+            encoding="utf-8",
+        )
+        store = JsonSettingsStore(path)
+        try:
+            loaded = caption_look(Settings(store).value).lab
+            assert loaded == CaptionLab(aligned=True, new_for=2.0)
+        finally:
+            store.close()
 
 
 def test_the_dots_light_up_in_turn() -> None:
@@ -551,16 +598,19 @@ def test_the_dots_light_up_in_turn() -> None:
     assert dot_inks(1 / 3)[1] == max(dot_inks(1 / 3))
 
 
+def test_the_lab_has_no_on_its_way_choice(qapp: QApplication) -> None:
+    panel = lab_of(LookView(CaptionLook()))
+    assert panel.findChild(QWidget, "lab.loading") is None
+
+
 def test_the_lab_picks_the_sign_and_the_window_draws_it(qapp: QApplication) -> None:
     view = LookView(CaptionLook())
     panel = lab_of(view)
-    panel.loading.choose(Loading.DOTS)
-    assert view.value.lab.loading is Loading.DOTS
+    assert panel.findChild(QWidget, "lab.loading") is None
     window = window_of(qapp, captions=2, look=view.value)
-    try:
-        window.set_listening(True)
-        window.canvas.repaint()
-        rect = window.canvas.mark_rect
-        assert rect is not None and rect.width() < MARK_LENGTH  # dots, not the bar
-    finally:
-        window.close()
+    MADE.append(window)
+    window.always_shown = True
+    window.set_listening(True)
+    window.canvas.repaint()
+    image = window.canvas.grab().toImage()
+    assert window.canvas.mark_rect is not None and _lit(image) > 10

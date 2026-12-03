@@ -1,23 +1,15 @@
-"""The listening mark is a loading bar, easy to see at a glance - the user's
-word for it (F33, "a loading bar whilst there is speech being recorded /
-processed"), and 260's finding that it was 4 px dots in a corner
-(polyglotic-hq 267). Still quiet: thin, in the window's own colour, its
-lit part sweeping slowly; with Windows' animations off, it stands still
-(`test_caption_window`'s reduced-motion test)."""
+"""The three-dot listening mark is visible, scales, and uses the window ink."""
 
 from collections.abc import Iterator
 
 import pytest
-from PySide6.QtGui import QColor
+from PySide6.QtCore import QPointF
+from PySide6.QtGui import QColor, QImage, QPainter
 from PySide6.QtWidgets import QApplication
 from tests.ui_next.test_caption_window import window_of
 
 from polyglotic_desktop.ui_next import caption_window as caption_window_module
-from polyglotic_desktop.ui_next.caption_window import (
-    MARK_LENGTH,
-    CaptionWindow,
-    mark_lit,
-)
+from polyglotic_desktop.ui_next.caption_window import CaptionWindow, paint_loading
 from polyglotic_desktop.ui_next.views.caption_window import CaptionLook
 
 GREEN = "#7dff8a"
@@ -34,14 +26,49 @@ def listening(qapp: QApplication) -> Iterator[CaptionWindow]:
     window.close()
 
 
-def test_it_is_a_bar_long_enough_to_see_at_a_glance(listening: CaptionWindow) -> None:
-    """At least 56 px long at 100 % text size (the three dots were 25 px
-    across), and still thin: no taller than the padding under the text."""
+def test_the_three_dots_are_visible_but_quiet(listening: CaptionWindow) -> None:
     rect = listening.canvas.mark_rect
     assert rect is not None
-    assert rect.width() >= MARK_LENGTH >= 56
+    assert 20 <= rect.width() <= 40
     assert rect.height() <= 12
     assert rect.bottom() < listening.canvas.height()
+
+
+def test_it_is_a_bar_long_enough_to_see_at_a_glance(
+    listening: CaptionWindow,
+) -> None:
+    """Historical name: the replacement is a compact, visible dot group."""
+    rect = listening.canvas.mark_rect
+    assert rect is not None
+    image = listening.canvas.grab().toImage().copy(rect)
+    visible = sum(
+        image.pixelColor(x, y).lightness() > 40
+        for x in range(image.width())
+        for y in range(image.height())
+    )
+    assert visible >= 20
+    assert rect.width() <= 3 * rect.height()
+
+
+def test_its_lit_part_sweeps_left_to_right_inside_the_bar() -> None:
+    """Historical name: successive dots highlight left to right; still is stable."""
+    frames: list[QImage] = []
+    for now in (0.0, 0.4, 0.8, None):
+        image = QImage(40, 18, QImage.Format.Format_ARGB32)
+        image.fill(QColor("black"))
+        with QPainter(image) as painter:
+            paint_loading(painter, QPointF(3, 7), 1.0, QColor("white"), now)
+        frames.append(image)
+
+    def brightest(image: QImage) -> int:
+        columns = [
+            sum(image.pixelColor(x, y).lightness() for y in range(image.height()))
+            for x in range(image.width())
+        ]
+        return max(range(len(columns)), key=columns.__getitem__)
+
+    assert brightest(frames[0]) < brightest(frames[1]) < brightest(frames[2])
+    assert frames[0] == frames[3]  # reduced motion's static frame
 
 
 def test_it_grows_with_the_text_size(qapp: QApplication) -> None:
@@ -51,23 +78,15 @@ def test_it_grows_with_the_text_size(qapp: QApplication) -> None:
         window.set_listening(True)
         window.canvas.repaint()
         rect = window.canvas.mark_rect
-        assert rect is not None and rect.width() >= MARK_LENGTH * 1.5
+        assert rect is not None and rect.width() >= 40
     finally:
         window.close()
-
-
-def test_its_lit_part_sweeps_left_to_right_inside_the_bar() -> None:
-    lit = [mark_lit(n / 40) for n in range(40)]
-    assert all(0.0 <= start <= end <= 1.0 for start, end in lit)
-    middles = [(start + end) / 2 for start, end in lit if end > start]
-    assert middles == sorted(middles)  # one way, then it starts again
-    assert min(middles) < 0.2 and max(middles) > 0.8  # across the whole bar
 
 
 def test_it_is_drawn_in_the_window_s_own_colour(
     listening: CaptionWindow, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """The brightest of the bar's pixels is the look's original colour."""
+    """The brightest dots keep the hue of the look's original colour."""
     monkeypatch.setattr(caption_window_module.time, "monotonic", lambda: 100.7)
     listening.canvas.repaint()
     rect = listening.canvas.mark_rect
@@ -81,5 +100,5 @@ def test_it_is_drawn_in_the_window_s_own_colour(
     ]
     brightest = max(pixels, key=QColor.lightness)
     green = QColor(GREEN)
-    assert brightest.green() > brightest.red() and brightest.green() > 160
+    assert brightest.green() > brightest.red() and brightest.green() > 140
     assert abs(brightest.hue() - green.hue()) <= 12

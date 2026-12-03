@@ -44,7 +44,6 @@ from polyglotic_desktop.ui_next.views.lab import (
     CaptionLab,
     Fill,
     Join,
-    Loading,
     NewFade,
     OwnLabel,
     Palette,
@@ -279,26 +278,6 @@ class LabPanel(Panel):
                     "other timings. Colour: the theme's blue."
                 ),
                 _left(self.unfinished),
-            )
-        )
-        self.loading = Segmented(
-            [
-                (Loading.BAR, _tr("Bar")),
-                (Loading.DOTS, _tr("Three dots")),
-                (Loading.ELLIPSIS, _tr("Ellipsis")),
-            ]
-        )
-        self.loading.setObjectName("lab.loading")
-        self.loading.changed.connect(lambda v: self._set(loading=Loading(v)))
-        self.add(
-            Row(
-                _tr("While a caption is on its way"),
-                _tr(
-                    "The sign under the captions that speech was heard. Ellipsis: "
-                    "the line still being spoken ends in one; with none yet, one "
-                    "stands where the bar would."
-                ),
-                _left(self.loading),
             )
         )
         self.link_px = Slider(
@@ -632,7 +611,6 @@ class LabPanel(Panel):
             if lab.older_steps <= 1
             else _trn("Over %n caption(s)", lab.older_steps),
         )
-        self.loading.set_value(lab.loading)
         thickness = (
             LINK_PX[self.view.value.link_line] if lab.link_px is None else lab.link_px
         )

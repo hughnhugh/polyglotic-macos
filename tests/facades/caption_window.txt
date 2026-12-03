@@ -21,7 +21,6 @@ HINTED_LINES	polyglotic_desktop.ui_next.caption_window	HINTED_LINES
 HOME_CARDS_MOST	polyglotic_desktop.ui_next.caption_window	HOME_CARDS_MOST
 LOCKED_SEC	polyglotic_desktop.ui_next.caption_window	LOCKED_SEC
 LivePill	polyglotic_desktop.ui_next.caption_window	LivePill
-MARK_LENGTH	polyglotic_desktop.ui_next.caption_window	MARK_LENGTH
 MARK_RADIUS	polyglotic_desktop.ui_next.caption_window	MARK_RADIUS
 MARK_THICK	polyglotic_desktop.ui_next.caption_window	MARK_THICK
 MIN_PANEL	polyglotic_desktop.ui_next.caption_window	MIN_PANEL
@@ -35,6 +34,7 @@ POINT_REST	polyglotic_desktop.ui_next.caption_window	POINT_REST
 QUIET_HOVERED	polyglotic_desktop.ui_next.caption_window	QUIET_HOVERED
 READING_HINT_SEC	polyglotic_desktop.ui_next.caption_window	READING_HINT_SEC
 RUN_ON_MOST	polyglotic_desktop.ui_next.caption_window	RUN_ON_MOST
+SIDE_PANEL_OFFERED	polyglotic_desktop.ui_next.caption_window	SIDE_PANEL_OFFERED
 STILL_OVER_MS	polyglotic_desktop.ui_next.caption_window	STILL_OVER_MS
 STRIP	polyglotic_desktop.ui_next.caption_window	STRIP
 StripLabels	polyglotic_desktop.ui_next.caption_window	StripLabels
@@ -62,7 +62,6 @@ live_tip	polyglotic_desktop.ui_next.caption_window	live_tip
 lock_tip	polyglotic_desktop.ui_next.caption_window	lock_tip
 locked_text	polyglotic_desktop.ui_next.caption_window	locked_text
 look_ink	polyglotic_desktop.ui_next.caption_window	look_ink
-mark_lit	polyglotic_desktop.ui_next.caption_window	mark_lit
 marks_panel	polyglotic_desktop.ui_next.caption_window	marks_panel
 notice_style	polyglotic_desktop.ui_next.caption_window	notice_style
 notice_text	polyglotic_desktop.ui_next.caption_window	notice_text

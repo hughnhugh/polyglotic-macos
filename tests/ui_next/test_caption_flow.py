@@ -27,6 +27,7 @@ from polyglotic_desktop.core.listening.display import (
     RowKind,
     WordLinks,
 )
+from polyglotic_desktop.core.listening.timing import CaptionMode
 from polyglotic_desktop.perf import budgets
 from polyglotic_desktop.ui.recorded_captions import (
     APP,
@@ -39,6 +40,7 @@ from polyglotic_desktop.ui.recorded_captions import (
     finished,
     live,
 )
+from polyglotic_desktop.ui_next import caption_layout
 from polyglotic_desktop.ui_next.caption_layout import (
     CJK_FAMILIES,
     DOT_DROP_PX,
@@ -205,6 +207,42 @@ def painted(engine: CaptionLayout, line: Line, width: int) -> tuple[QImage, Laid
     return image, laid
 
 
+@pytest.mark.parametrize("flow", [ROWS, PAIRED])
+@pytest.mark.parametrize("links", [WordLinks.ARROWS, WordLinks.COLOURS])
+def test_arrows_paint_curves_without_underlines_in_every_layout(
+    qapp: QApplication,
+    monkeypatch: pytest.MonkeyPatch,
+    flow: FlowOptions,
+    links: WordLinks,
+) -> None:
+    (line,) = lines_of(finished("a", GAME, CONTROLS), links=links).lines
+    engine = engine_of(flow, arrows=links is WordLinks.ARROWS)
+    marks = CaptionMarks(None)
+    marks.set_look(links, WordIntroductions.OFF)
+    work = {"underlines": 0, "curves": 0}
+
+    def underlines(*args: object, **kwargs: object) -> None:
+        work["underlines"] += 1
+
+    def curves(*args: object, **kwargs: object) -> None:
+        work["curves"] += 1
+
+    monkeypatch.setattr(caption_layout, "_underlines", underlines)
+    monkeypatch.setattr(caption_layout, "_arrows", curves)
+    monkeypatch.setattr(caption_layout, "_flow_arrows", curves)
+    laid = engine.laid(line, 900, 1.0)
+    image = QImage(920, int(laid.height) + 20, QImage.Format.Format_ARGB32)
+    with QPainter(image) as painter:
+        engine.paint(painter, line, laid, QPointF(10, 10), Ink(), marks)
+
+    if links is WordLinks.ARROWS:
+        assert work["underlines"] == 0
+        assert work["curves"] > 0
+    else:
+        assert work["underlines"] == sum(bool(row.links) for row in line.rows)
+        assert work["curves"] == 0
+
+
 @pytest.mark.parametrize("flow", [ROWS, PAIRED, ALIGNED])
 def test_arrows_join_a_word_to_its_counterpart_in_every_line_pair(
     qapp: QApplication, flow: FlowOptions
@@ -302,6 +340,78 @@ def flow_window(
     MADE.append(window)
     window.canvas.repaint()
     return window
+
+
+def test_new_layout_off_stops_lining_up_parts(qapp: QApplication) -> None:
+    window = flow_window(qapp, CaptionLab(), captions=6)
+    view = LookView(window.look, on_change=window.set_look)
+    panel = LabPanel(view)
+    MADE.append(panel)
+
+    panel.aligned.switch.click()  # the real control also enables New layout
+    window.canvas.repaint()
+    lined = drawn(window)
+    flow = window.canvas.engine.style.flow
+    assert flow is not None and view.value.lab.lined_up and flow.aligned
+
+    panel.flow.switch.click()
+    window.canvas.repaint()
+    unlined = drawn(window)
+    assert view.value.lab.aligned  # retained for when New layout returns
+    assert not panel.aligned.switch.isChecked()
+    flow = window.canvas.engine.style.flow
+    assert flow is not None and not flow.aligned
+    assert unlined != lined
+
+    panel.flow.switch.click()
+    window.canvas.repaint()
+    assert panel.aligned.switch.isChecked()
+    flow = window.canvas.engine.style.flow
+    assert flow is not None and flow.aligned
+    assert drawn(window) == lined
+
+
+def test_settled_transcript_does_not_line_up_without_new_layout(
+    qapp: QApplication,
+) -> None:
+    stored = CaptionLook(lab=CaptionLab(aligned=True))
+    aligned_window = flow_window(qapp, CaptionLab(flow=True, aligned=True), captions=6)
+    aligned_window.canvas.repaint()
+    aligned = drawn(aligned_window)
+    window = flow_window(qapp, stored.lab, captions=6)
+    window.set_cards(False)
+    window.set_timing(CaptionMode.STEADY)
+    window.set_two_zones(True)
+    window.canvas.repaint()
+    settled = drawn(window)
+    assert stored.lab.aligned and not stored.lab.flow
+    flow = window._style().flow
+    assert flow is not None and not flow.aligned
+    assert settled and settled != aligned
+
+
+def test_video_and_preview_use_the_effective_line_up_choice(
+    qapp: QApplication,
+) -> None:
+    stored = CaptionLook(lab=CaptionLab(aligned=True))
+    window = flow_window(qapp, stored.lab, captions=6)
+    window.set_video(True)
+    video_flow = window._style().flow
+    assert video_flow is not None and not video_flow.aligned
+
+    view = LookView(stored)
+    panel = LabPanel(view)
+    MADE.append(panel)
+    preview_flow = panel.preview.surface.engine.style.flow
+    assert preview_flow is not None and not preview_flow.aligned
+
+    restored = replace(stored, lab=replace(stored.lab, flow=True))
+    window.set_look(restored)
+    view.set_lab(restored.lab)
+    video_flow = window._style().flow
+    preview_flow = panel.preview.surface.engine.style.flow
+    assert video_flow is not None and video_flow.aligned
+    assert preview_flow is not None and preview_flow.aligned
 
 
 def test_the_labs_new_layout_puts_a_caption_window_on_the_one_layout(
@@ -642,6 +752,7 @@ def test_word_links_are_drawn_in_every_option(qapp: QApplication, lab: str) -> N
 
 
 @pytest.mark.parametrize("lab", list(LABS))
+@pytest.mark.timing
 def test_a_resize_step_is_within_a_frame(qapp: QApplication, lab: str) -> None:
     window = flow_window(qapp, LABS[lab], captions=150)
     width, height = window.width(), window.height()
@@ -654,6 +765,7 @@ def test_a_resize_step_is_within_a_frame(qapp: QApplication, lab: str) -> None:
 
 
 @pytest.mark.parametrize("lab", list(LABS))
+@pytest.mark.timing
 def test_a_live_update_is_within_a_new_captions_budget(
     qapp: QApplication, lab: str
 ) -> None:

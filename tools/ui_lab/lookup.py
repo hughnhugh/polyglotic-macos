@@ -45,7 +45,6 @@ from polyglotic_desktop.core.listening.display import (
     WordLinks,
 )
 from polyglotic_desktop.core.listening.playout import PlayoutRules, ReadingPath
-from polyglotic_desktop.core.listening.selection import Place, Selection
 from polyglotic_desktop.core.listening.timing import CaptionMode
 from polyglotic_desktop.core.shared import EntryFacts, EntryId, WordStatus
 from polyglotic_desktop.main import LearningOffer
@@ -57,10 +56,8 @@ from polyglotic_desktop.ui import recorded_captions as recorded
 from polyglotic_desktop.ui.learning import LearningTools
 from polyglotic_desktop.ui.recorded_captions import APP, EN, MIC, ZH, clause
 from polyglotic_desktop.ui.settings import Settings
-from polyglotic_desktop.ui_next.caption_selection import held_rects
 from polyglotic_desktop.ui_next.caption_window import CaptionWindow, Marked
 from polyglotic_desktop.ui_next.caption_windows import CaptionWindows
-from polyglotic_desktop.ui_next.selection_reading import SelectionReading
 from polyglotic_desktop.ui_next.views.caption_window import (
     CaptionLook,
     TextEdge,
@@ -302,8 +299,7 @@ def linked_and_in_deck(lab: Lab) -> QWidget:
 
 
 def linked_arrows(lab: Lab) -> QWidget:
-    """Word links as Arrows: each linked word's underline, and a curve down
-    to its counterpart (F7, 249)."""
+    """Word links as Arrows: a curve from each word to its counterpart."""
     found = windows(lab, CaptionLook(word_links=WordLinks.ARROWS))
     lab.pump()
     shown = window_of(found)
@@ -1179,152 +1175,6 @@ def _tools(
     return LearningTools(vocabulary, dictionary)
 
 
-def _let_go(shown: CaptionWindow) -> QPoint:
-    """Where a drag across the held selection lets go, on the screen: the
-    end of its last line (the sentence card opens there, 522)."""
-    chosen = shown.held.selection
-    assert chosen is not None
-    last = max(held_rects(shown.canvas.placed, chosen), key=lambda r: r.bottom())
-    return shown.mapToGlobal(QPoint(round(last.right()), round(last.center().y())))
-
-
-def _sentence_offered(lab: Lab) -> CaptionWindow:
-    """Words selected across the newest captions in view (up to three),
-    from part way through the first: the card that saves them as a
-    sentence, at the mouse (polyglotic-hq 459, 522)."""
-    shown = window_of(windows(lab))
-    lines = [line for line, _, _ in shown.canvas.placed]
-    first, last = lines[-min(3, len(lines))], lines[-1]
-    shown.held.hold(
-        Selection(
-            Place(first.key, 0, 2, RowKind.ORIGINAL),
-            Place(last.key, 0, 4, RowKind.ORIGINAL),
-        )
-    )
-    at = _let_go(shown)
-    lab.time(
-        "sentence_offered", lambda: shown._offer_sentence(at), budget=budgets.CLICK
-    )
-    lab.pump()
-    return shown
-
-
-def sentence_offered(lab: Lab) -> QWidget:
-    card = _sentence_offered(lab).sentence_card
-    assert card is not None and card.isVisible()
-    return card
-
-
-def _say_it_offered(
-    lab: Lab, voices: tuple[Voice, ...], better: BetterVoice | None = None
-) -> CaptionWindow:
-    """The sentence card with Say it (polyglotic-hq 495): a stand-in reader
-    with `voices`."""
-    found = windows(lab)
-    found.use_say_it(
-        SelectionReading(
-            _Speaker(voices), open_url=lambda url: None, parent=found, better=better
-        )
-    )
-    shown = window_of(found)
-    lines = [line for line, _, _ in shown.canvas.placed]
-    first, last = lines[-min(3, len(lines))], lines[-1]
-    shown.held.hold(
-        Selection(
-            Place(first.key, 0, 2, RowKind.ORIGINAL),
-            Place(last.key, 0, 4, RowKind.ORIGINAL),
-        )
-    )
-    shown._offer_sentence(_let_go(shown))
-    lab.pump()
-    return shown
-
-
-HUIHUI = Voice("zh", "Microsoft Huihui", "zh-CN")
-DAVID = Voice("en", "Microsoft David", "en-US")
-
-
-def sentence_say_it(lab: Lab) -> QWidget:
-    """The card's second row: Say it, a button a language (495)."""
-    card = _say_it_offered(lab, (HUIHUI, DAVID)).sentence_card
-    assert card is not None and card.isVisible()
-    return card
-
-
-def sentence_reading(lab: Lab) -> QWidget:
-    """Say it reading what was said: its button turned to Stop, the word
-    being said lit in the window under the selection (495)."""
-    shown = _say_it_offered(lab, (HUIHUI, DAVID))
-    card = shown.sentence_card
-    assert card is not None
-    card.sides[0][0].click()
-    lab.pump()
-    shown.canvas.repaint()
-    return _Together([shown, card])
-
-
-def sentence_no_voice(lab: Lab) -> QWidget:
-    """No Chinese voice on this PC: what was said's button says to add one
-    (495)."""
-    card = _say_it_offered(lab, (DAVID,)).sentence_card
-    assert card is not None and card.isVisible()
-    return card
-
-
-def sentence_better_voice(lab: Lab) -> QWidget:
-    """What was said read in a Mac's basic Chinese voice: the card says how
-    to add a better one, "Don't show again" and Dismiss (518)."""
-    shown = _say_it_offered(lab, (TINGTING, DAVID), _better())
-    card = shown.sentence_card
-    assert card is not None
-    card.sides[0][0].click()
-    lab.pump()
-    assert card.better.isVisible()
-    return card
-
-
-def sentence_look_it_up(lab: Lab) -> QWidget:
-    """Four characters dragged across within one clause - too many for a
-    lookup of their own (522): the sentence card with Say it and a third
-    row, Look it up (polyglotic-hq 533)."""
-    found = windows(lab)
-    found.use_say_it(
-        SelectionReading(
-            _Speaker((HUIHUI, DAVID)), open_url=lambda url: None, parent=found
-        )
-    )
-    shown = window_of(found)
-    line, laid, _ = next(
-        (line, laid, rect)
-        for line, laid, rect in reversed(shown.canvas.placed)
-        if laid.rows
-        and laid.rows[0].row.kind is RowKind.ORIGINAL
-        and all("一" <= c <= "鿿" for c in laid.rows[0].row.text[:4])
-    )
-    row = laid.rows[0]
-    clause = row.row.clause
-    shown.held.hold(
-        Selection(
-            Place(line.key, clause, 0, RowKind.ORIGINAL),
-            Place(line.key, clause, 4, RowKind.ORIGINAL),
-        )
-    )
-    shown._offer_sentence(_let_go(shown), Marked(line.key, row.index, 0, 4))
-    lab.pump()
-    card = shown.sentence_card
-    assert card is not None and card.look_up.isVisible()
-    return card
-
-
-def sentence_saved(lab: Lab) -> QWidget:
-    """The same, a category clicked: "Saved to Tricky" for a moment."""
-    card = _sentence_offered(lab).sentence_card
-    assert card is not None
-    card.buttons[-1].click()
-    lab.pump()
-    return card
-
-
 class _LabClock:
     """The playout's clock in the lab: it moves when the lab says."""
 
@@ -1408,13 +1258,6 @@ STATES = [
         ("w3_not_found", not_found, False),
         ("w3_learning_action", learning_action, False),
         ("w3_save_to", save_to, False),
-        ("w3_sentence_offered", sentence_offered, False),
-        ("w3_sentence_saved", sentence_saved, False),
-        ("w3_sentence_look_it_up", sentence_look_it_up, False),
-        ("w3_sentence_say_it", sentence_say_it, False),
-        ("w3_sentence_reading", sentence_reading, False),
-        ("w3_sentence_no_voice", sentence_no_voice, False),
-        ("w3_sentence_better_voice", sentence_better_voice, False),
         ("w3_dictionary_out", dictionary_out, False),
         ("w3_say_it", say_it, False),
         ("w3_say_it_long", say_it_long, False),

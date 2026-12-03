@@ -7,9 +7,7 @@ to freely copy all texts across all caption interface").
   character of one clause's text on one side, in the caption with the
   history's key. Never a line or a pixel on the screen.
 - **A selection** (`Selection`): from the place the drag began to the
-  place it is. Both on one side: that side's words between them, across
-  clauses and captions. One on each side: both sides of every clause
-  between, whole.
+  place it is, through every rendered row in visual reading order.
 - **What it holds** (`selected`) is asked of the captions as they are now,
   so it is the same words after a resize, in another layout, and when its
   captions grow; a caption withdrawn or gone from the window has none.
@@ -48,7 +46,7 @@ class CaptionText(Protocol):
     def clauses(self) -> Sequence[ClauseText]: ...
 
 
-@dataclass(frozen=True, slots=True, order=True)
+@dataclass(frozen=True, slots=True)
 class Place:
     """Before character `char` of clause `clause`'s text on `side`, in the
     caption with the history's key `caption`. Ordered as they are read:
@@ -58,6 +56,12 @@ class Place:
     clause: int
     char: int
     side: RowKind = RowKind.ORIGINAL
+
+    @property
+    def reading_order(self) -> tuple[int, int, int, int]:
+        """Its visual order: original then translation within a clause."""
+        side = 0 if self.side is RowKind.ORIGINAL else 1
+        return self.caption, self.clause, side, self.char
 
 
 @dataclass(frozen=True, slots=True)
@@ -86,26 +90,26 @@ def selected(
     its caption and a place in it. Clipped to what the captions hold - a
     caption withdrawn or gone has none, a clause rewritten shorter ends
     where its text does. `captions` oldest first."""
-    first, last = sorted((selection.anchor, selection.focus))
-    both = selection.both_sides
-    sides = (
-        (RowKind.ORIGINAL, RowKind.TRANSLATION) if both else (selection.anchor.side,)
+    first, last = sorted(
+        (selection.anchor, selection.focus), key=lambda place: place.reading_order
     )
-    begin, end_at = (first.caption, first.clause), (last.caption, last.clause)
+    first_row = first.reading_order[:-1]
+    last_row = last.reading_order[:-1]
     found: list[tuple[int, Words]] = []
     for caption in captions:
         if not first.caption <= caption.key <= last.caption:
             continue
         for n, clause in enumerate(caption.clauses):
-            at = (caption.key, n)
-            if not begin <= at <= end_at:
-                continue
-            for side in sides:
+            for side in (RowKind.ORIGINAL, RowKind.TRANSLATION):
                 text = clause.text(side)
+                row = Place(caption.key, n, 0, side)
+                row_order = row.reading_order[:-1]
+                if not first_row <= row_order <= last_row:
+                    continue
                 start, end = 0, len(text)
-                if not both and at == begin:
+                if row_order == first_row:
                     start = min(first.char, end)
-                if not both and at == end_at:
+                if row_order == last_row:
                     end = min(last.char, end)
                 if start < end:
                     found.append((caption.key, Words(side, n, start, end)))

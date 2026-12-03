@@ -284,3 +284,31 @@ def test_a_forms_own_reading_reads_back_and_an_older_file_has_none(
     assert older.form_reading("руку") == "" and older.lemma("руку") == "рука"
     older.close()
     assert GuardedDictionary(tmp_path / "missing.sqlite").form_reading("руку") == ""
+
+
+def test_close_releases_mapped_view_for_replace_and_truncate(tmp_path: Path) -> None:
+    """Closing a pack unmaps its read-only view immediately so Windows allows
+    truncating, replacing, and deleting the file."""
+    pack = tmp_path / "wiktes-en-1.sqlite"
+    incoming = tmp_path / "wiktes-en-1.sqlite.part"
+    write_dictionary(
+        pack,
+        {"dictionary": "wiktes", "language": "es", "tier": "basic"},
+        [EntryRecord("wiktes:1", "casa", "", "", ("house",), 1, ())],
+        {"casa": ["wiktes:1"]},
+    )
+    write_dictionary(
+        incoming,
+        {"dictionary": "wiktes", "language": "es", "tier": "basic"},
+        [EntryRecord("wiktes:1", "casa", "", "", ("home",), 1, ())],
+        {"casa": ["wiktes:1"]},
+    )
+    file = SqliteDictionary(pack)
+    assert file.records("casa")[0].meanings == ("house",)
+    file.close()
+    pack.write_bytes(pack.read_bytes()[:4096])
+    incoming.replace(pack)
+    reopened = SqliteDictionary(pack)
+    assert reopened.records("casa")[0].meanings == ("home",)
+    reopened.close()
+    pack.unlink()

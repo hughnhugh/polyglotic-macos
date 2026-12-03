@@ -40,6 +40,7 @@ from PySide6.QtGui import (
     QFont,
     QFontMetrics,
     QKeyEvent,
+    QMouseEvent,
     QPainter,
     QResizeEvent,
     QShowEvent,
@@ -60,7 +61,7 @@ from PySide6.QtWidgets import (
 
 from polyglotic_desktop.core.learning.saved_words import Category
 from polyglotic_desktop.core.shared import EntryId, WordStatus
-from polyglotic_desktop.ui_next import fonts, style
+from polyglotic_desktop.ui_next import fonts, list_keys, style
 from polyglotic_desktop.ui_next.controls import wrapped
 from polyglotic_desktop.ui_next.views.words import WordRows, WordText
 
@@ -157,6 +158,7 @@ class Item:
     own: bool = True
     category: Category | None = None
     sentence: str = ""
+    note: str = ""
 
 
 class WordModel(QAbstractTableModel):
@@ -281,7 +283,7 @@ class WordDelegate(QStyledItemDelegate):
         focused = self.table.hasFocus() and self.table.currentIndex() == index
         base = QFont(self.table.font())
         painter.save()
-        if self.table.picked(index.row()):  # one of several picked (342)
+        if self.table.row_shaded(index.row()):
             shade = QColor(style.current()["ACCENT"])
             shade.setAlphaF(0.18)
             painter.fillRect(rect, shade)
@@ -292,7 +294,9 @@ class WordDelegate(QStyledItemDelegate):
         else:
             text = model.text(index)
             meaning = text.meaning if text else ""
-            self._two_lines(painter, rect, meaning, item.details, base)
+            self._lines(
+                painter, rect, [item.note, meaning, item.details], base, focused
+            )
         painter.restore()
 
     def _word(
@@ -343,22 +347,30 @@ class WordDelegate(QStyledItemDelegate):
             small.elidedText(text.reading, Qt.TextElideMode.ElideRight, width),
         )
 
-    def _two_lines(
+    def _lines(
         self,
         painter: QPainter,
         rect: QRect,
-        first: str,
-        second: str,
+        texts: Sequence[str],
         base: QFont,
+        focused: bool = False,
     ) -> None:
-        """`first` in the text's colour over `second`, smaller and fainter,
-        centred in the row."""
+        """A learner note above the meaning, then faint row details."""
         theme = style.current()
+        if focused:
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            painter.setPen(QColor(theme["FOCUS"]))
+            painter.setBrush(Qt.BrushStyle.NoBrush)
+            painter.drawRoundedRect(rect.adjusted(2, 3, -2, -3), 6, 6)
         inner = rect.adjusted(PAD, 4, -PAD, -4)
         width = inner.width()
-        lines = [(first, _font(base, 13), theme["TEXT"])]
-        if second:
-            lines.append((second, _font(base, 12), theme["TEXT_FAINT"]))
+        note, meaning, details = texts
+        lines = []
+        if note:
+            lines.append((note, _font(base, 12), theme["TEXT"]))
+        lines.append((meaning, _font(base, 13), theme["TEXT"]))
+        if details:
+            lines.append((details, _font(base, 12), theme["TEXT_FAINT"]))
         height = sum(QFontMetrics(f).height() for _, f, _c in lines)
         y = inner.top() + max(0, (inner.height() - height) // 2)
         for text, font, ink in lines:
@@ -464,6 +476,8 @@ class WordTable(QTableView):
     """(the column, the entry ID, the cell on the screen)."""
     picked_changed = Signal(int)
     """How many rows are picked now (342): a bar shows from two."""
+    remove_wanted = Signal(object)
+    """Selected entry IDs to remove with Delete / Mac Backspace (1424)."""
 
     def __init__(
         self, name: str, columns: Sequence[Column], rows: WordRows, chinese: bool
@@ -471,6 +485,9 @@ class WordTable(QTableView):
         super().__init__()
         self.setObjectName(name)
         self.chinese = chinese
+        self.show_single_selection = False
+        self.removable = False
+        self._jump_anchor: int | None = None
         self.words = WordModel(columns, rows)
         self.setModel(self.words)
         self.setItemDelegate(WordDelegate(self))
@@ -580,15 +597,15 @@ class WordTable(QTableView):
         """The rows. Words picked stay picked where they're still listed:
         the list is shown again as captions come in, and a learner picking
         words shouldn't lose them to it (342)."""
-        picked = set(self.picked_entries())
-        self.words.set_items(items)
+        count = list_keys.reset_table_selection(
+            self,
+            set(self.picked_entries()),
+            [i.entry_id for i in self.words.items],
+            lambda: self.words.set_items(items),
+            [i.entry_id for i in items],
+        )
         self.fit()
-        if picked:
-            model, flags = self.selectionModel(), self.selectionModel().SelectionFlag
-            for row, item in enumerate(items):
-                if item.entry_id in picked:
-                    model.select(self.words.index(row, 0), flags.Select | flags.Rows)
-        self.picked_changed.emit(len(self.selectionModel().selectedRows()))
+        self.picked_changed.emit(count)
 
     def fit(self) -> None:
         """As tall as its rows: the page scrolls, never the table."""
@@ -620,12 +637,22 @@ class WordTable(QTableView):
         return QSize(max(style.px(240), width), self.height())
 
     def _clicked(self, index: QModelIndex) -> None:
-        held = QApplication.keyboardModifiers()
-        if held & (
-            Qt.KeyboardModifier.ShiftModifier | Qt.KeyboardModifier.ControlModifier
+        if list_keys.table_click_acts(
+            show_single_selection=self.show_single_selection,
+            is_action=self.words.column(index) in ACTIONS,
         ):
-            return  # picking rows, not doing the cell's action (342)
-        self.act(index)
+            self.act(index)
+
+    def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
+        if list_keys.handle_word_table_double_click(
+            self,
+            event,
+            show_single_selection=self.show_single_selection,
+            is_action=lambda idx: self.words.column(idx) in ACTIONS,
+            on_activate=self.act,
+        ):
+            return
+        super().mouseDoubleClickEvent(event)
 
     # -- rows picked together (342) ---------------------------------------------------
 
@@ -634,6 +661,22 @@ class WordTable(QTableView):
         only the row last clicked, and isn't shaded."""
         model = self.selectionModel()
         return model.isRowSelected(row) and len(model.selectedRows()) > 1
+
+    def row_shaded(self, row: int) -> bool:
+        """Whether `row` is painted with the theme's selection tint."""
+        model = self.selectionModel()
+        return model.isRowSelected(row) and (
+            self.show_single_selection or len(model.selectedRows()) > 1
+        )
+
+    def copy_selected(self) -> bool:
+        """Copy selected words (or the current row) to the clipboard."""
+        return list_keys.copy_table_entries(
+            self,
+            self.picked_entries(),
+            [item.entry_id for item in self.words.items],
+            self.words.words.text,
+        )
 
     def picked_entries(self) -> list[EntryId]:
         """The entries of the rows picked, top to bottom."""
@@ -654,32 +697,46 @@ class WordTable(QTableView):
             return
         column = self.words.column(index)
         if column is Column.MEANING:
-            column = Column.WORD  # the whole word is the lookup's
+            # Keep the meaning action distinct: saved words edit their note,
+            # while WordsPage still opens the lookup for every other table.
             index = index.siblingAtColumn(self.words.columns.index(Column.WORD))
         cell = self.visualRect(index)
         on_screen = QRect(self.viewport().mapToGlobal(cell.topLeft()), cell.size())
         entry = self.words.items[index.row()].entry_id
         self.acted.emit(column.value, str(entry), on_screen)
 
+    def _emit_remove(self) -> None:
+        if entries := self.picked_entries():
+            self.remove_wanted.emit(entries)
+
+    def _emit_edit(self) -> None:
+        cur = self.currentIndex()
+        if cur.isValid() and Column.MEANING in self.words.columns:
+            self.act(cur.siblingAtColumn(self.words.columns.index(Column.MEANING)))
+
     def keyPressEvent(self, event: QKeyEvent) -> None:
-        held = event.modifiers()
-        ctrl = bool(held & Qt.KeyboardModifier.ControlModifier)
-        if event.key() == Qt.Key.Key_Space and ctrl:  # pick or let go of a row
-            current = self.currentIndex()
-            if current.isValid():
-                flags = (
-                    self.selectionModel().SelectionFlag.Toggle
-                    | self.selectionModel().SelectionFlag.Rows
-                )
-                self.selectionModel().select(current, flags)
+        handled, self._jump_anchor = list_keys.handle_word_table_key(
+            self,
+            event,
+            self._jump_anchor,
+            removable=self.removable,
+            on_copy=self.copy_selected,
+            on_remove=self._emit_remove,
+            on_edit=self._emit_edit if self.show_single_selection else None,
+            on_activate=lambda: self.act(self.currentIndex()),
+            on_clear=self.let_go,
+        )
+        if handled:
+            event.accept()
             return
-        if event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter, Qt.Key.Key_Space):
-            self.act(self.currentIndex())
-            return
-        if event.key() == Qt.Key.Key_Escape and self.selectionModel().hasSelection():
-            self.let_go()
-            return
+        if not (event.modifiers() & Qt.KeyboardModifier.ShiftModifier):
+            self._jump_anchor = None
         super().keyPressEvent(event)
+        if (
+            event.key() in (Qt.Key.Key_Up, Qt.Key.Key_Down)
+            and self.currentIndex().isValid()
+        ):
+            list_keys.ensure_row_visible(self, self.visualRect(self.currentIndex()))
 
     def focusInEvent(self, event: QFocusEvent) -> None:
         if not self.currentIndex().isValid() and self.words.items:

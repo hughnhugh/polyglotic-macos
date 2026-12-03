@@ -18,10 +18,10 @@ the `light` runner (768 MiB, one CPU), so it only sends and waits:
    tree that goes public).
 2. One commit of it on the copy's newest base snapshot of main
    (remote_test.py's `remote-test/base-*`, so the push carries only what
-   differs), pushed to two scratch branches.
-3. The copy's `remote-test.yml` started on each: the tests, cut into
-   contiguous slices across machines as remote_test.py cuts them, and the
-   static checks (`STATIC`), one command each.
+   differs), pushed to three scratch branches.
+3. The copy's `remote-test.yml` started on each: ordinary tests cut into
+   contiguous slices, timing tests alone on one worker, and the static checks
+   (`STATIC`), one command each.
 4. Waits, brings the JUnit reports back, prints the failures and the
    totals, deletes the branches and the reports, and exits 0 when
    everything passed, 1 when a check failed or a report is missing, 2 when
@@ -85,16 +85,22 @@ decision 0038) and import rule, which every pull request gets (decision
 on the old runner (2026-11-25, run 45606862098)."""
 
 SHARDS = 3
-"""Machines for the tests, 1-5. remote_test.py's Linux default: the free
+"""Machines for the ordinary tests, 1-5. remote_test.py's Linux default: the free
 plan runs 20 jobs at once across the account, shared with every agent's
 remote suite (565)."""
 PROCESSES = 3
-"""pytest processes side by side on each machine, 1-4 (GitHub's 4 CPUs)."""
+"""Ordinary pytest processes side by side on each machine, 1-4 (GitHub's 4 CPUs)."""
+TIMING_PROCESSES = 1
+"""Timing pytest processes on its machine. Always one: budgets must not compete."""
 POLL_S = 20
-"""Seconds between looks at the runs, 10-60: two runs, about 3 calls each."""
+"""Seconds between looks at the runs, 10-60: three runs, about 3 calls each."""
 WAIT_S = 50 * 60
-"""Seconds to wait for both runs before giving up, under the job's 60 min:
+"""Seconds to wait for all runs before giving up, under the job's 60 min:
 a shard's own limit is 30 min, plus a queue behind other runs."""
+MISSING_S = 3 * 60
+"""Seconds a dispatched run may be missing, 60-300: GitHub briefly returns
+404 while making a new Actions run visible; three minutes distinguishes that
+race from a run that never appeared while leaving most of `WAIT_S` to run it."""
 RETRY_S = (5, 15, 45)
 """Seconds before each new try of a call that only reads (remote_test.py,
 569: one GitHub 500 while polling once ended a run)."""
@@ -235,6 +241,27 @@ def as_arguments(share: list[str], parts: dict[str, list[list[str]]]) -> list[st
 def static_plan() -> Plan:
     """The static checks as one machine's items, one after another."""
     return Plan([], [list(STATIC)], each="{}", processes=1)
+
+
+def test_plans(
+    root: Path, times: dict[str, float], nodes: dict[str, list[list[Any]]]
+) -> dict[str, Plan]:
+    """Ordinary and wall-clock cases, partitioned by pytest's markers.
+
+    Both plans name the same files and let pytest retain complete node IDs (including
+    parameters). Marker selection therefore covers timing cases embedded in a
+    functional file. A shard containing only the other group's tests is a valid,
+    reported empty selection; the plugin changes only pytest's no-tests exit.
+    """
+    empty_ok = ["-p", "tools.pytest_empty_ok", "--empty-selection-ok"]
+    ordinary = make_plan(root, SHARDS * PROCESSES, times, PROCESSES, nodes)
+    ordinary.common = [*empty_ok, "-m", "not timing"]
+    timing = Plan(
+        [*empty_ok, "-m", "timing"],
+        [[[name for name in test_files(root)]]],
+        processes=TIMING_PROCESSES,
+    )
+    return {"tests": ordinary, "timing": timing}
 
 
 # --- the tree ---------------------------------------------------------------------
@@ -509,24 +536,45 @@ def wait(
     seen: set[tuple[str, str]] = set()
     began = time.monotonic()
     pending = dict(runs)
+    missing_since: dict[str, float] = {}
     while pending:
+        now = time.monotonic()
         for name, run_id in list(pending.items()):
-            jobs = github.read(
-                f"/repos/{PUBLIC}/actions/runs/{run_id}/jobs?per_page=50"
-            ).get("jobs", [])
+            try:
+                jobs_answer = github.read(
+                    f"/repos/{PUBLIC}/actions/runs/{run_id}/jobs?per_page=50"
+                )
+                run_answer = github.read(f"/repos/{PUBLIC}/actions/runs/{run_id}")
+            except urllib.error.HTTPError as error:
+                if error.code != 404:
+                    raise
+                missing_since.setdefault(name, now)
+                print(f"  {name} run {run_id} isn't visible yet (HTTP 404)", flush=True)
+                if now - missing_since[name] > MISSING_S:
+                    raise CheckError(
+                        f"{name} run {run_id} was missing for more than "
+                        f"{MISSING_S // 60} min"
+                    ) from error
+                continue
+            jobs = jobs_answer.get("jobs") if isinstance(jobs_answer, dict) else None
+            status = run_answer.get("status") if isinstance(run_answer, dict) else None
+            if not isinstance(jobs, list) or not isinstance(status, str):
+                print(f"  {name} run {run_id} isn't ready yet", flush=True)
+                continue
+            missing_since.pop(name, None)
             for job in jobs:
-                if job.get("status") == "completed" and (name, job["name"]) not in seen:
-                    seen.add((name, job["name"]))
-                    print(
-                        f"  {name} / {job['name']}: {job.get('conclusion')}", flush=True
-                    )
-            if (
-                github.read(f"/repos/{PUBLIC}/actions/runs/{run_id}").get("status")
-                == "completed"
-            ):
+                if not isinstance(job, dict):
+                    continue
+                job_name, job_status = job.get("name"), job.get("status")
+                if not isinstance(job_name, str) or not isinstance(job_status, str):
+                    continue
+                if job_status == "completed" and (name, job_name) not in seen:
+                    seen.add((name, job_name))
+                    print(f"  {name} / {job_name}: {job.get('conclusion')}", flush=True)
+            if status == "completed":
                 del pending[name]
         if pending:
-            if time.monotonic() - began > WAIT_S:
+            if now - began > WAIT_S:
                 raise CheckError(
                     f"waited {WAIT_S // 60} min for the public copy: {', '.join(pending)} not done"
                 )
@@ -784,14 +832,12 @@ def check(
     stamp = f"{os.environ.get('GITHUB_RUN_ID', int(time.time()))}-{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}"
     branches = {
         kind: f"remote-test/ci-{label}-{head[:8]}-{stamp}-{kind}"
-        for kind in ("tests", "static")
+        for kind in ("tests", "timing", "static")
     }
     state: dict[str, Any] = {"branches": [], "runs": {}}
     times_path, nodes_path = STATE / "times-linux.json", STATE / "nodes-linux.json"
     plans = {
-        "tests": make_plan(
-            root, SHARDS * PROCESSES, load(times_path), PROCESSES, load(nodes_path)
-        ),
+        **test_plans(root, load(times_path), load(nodes_path)),
         "static": static_plan(),
     }
     try:
@@ -823,7 +869,7 @@ def check(
             save_state(state)
             print(f"  {kind}: {link(state['runs'][kind])}", flush=True)
         print(f"::notice title=Checks (Linux) on the public copy::tests {link(state['runs']['tests'])} "
-              f"static {link(state['runs']['static'])}")  # fmt: skip
+              f"timing {link(state['runs']['timing'])} static {link(state['runs']['static'])}")  # fmt: skip
         wait(github, state["runs"])
         results, missing = Results(), []
         for kind, run_id in state["runs"].items():
@@ -836,6 +882,7 @@ def check(
             f"**Checks (Linux) on the public copy:** {'passed' if code == 0 else 'failed'} - {summary(results, missing)}",
             "",
             f"- The tests: {link(state['runs']['tests'])}",
+            f"- The timing budgets (one worker): {link(state['runs']['timing'])}",
             f"- The static checks: {link(state['runs']['static'])}",
             *[f"- FAILED `{nid}` - {message}" for nid, message, _ in results.failed[:30]],
         ])  # fmt: skip

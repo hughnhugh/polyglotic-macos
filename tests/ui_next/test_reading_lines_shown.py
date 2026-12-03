@@ -362,13 +362,14 @@ def test_pinyin_comes_once_the_dictionary_is_read(qapp: QApplication) -> None:
     assert drawn(window) == 0
     learner = window.learner
     assert learner is not None
-    learner.dictionary.prepare()  # type: ignore[union-attr]
+    learner.dictionary.prepare()
     window.dictionary_ready()
     window.canvas.repaint()
     assert drawn(window) > 4
 
 
 @pytest.mark.parametrize("lab", list(LABS))
+@pytest.mark.timing
 def test_a_resize_step_with_pinyin_is_within_a_frame(
     qapp: QApplication, lab: str
 ) -> None:
@@ -408,6 +409,7 @@ def test_a_resize_step_lays_no_made_up_card_out_with_every_translation_in(
 
 @pytest.mark.parametrize("on", [True, False], ids=["pinyin", "no-pinyin"])
 @pytest.mark.parametrize("lab", list(LABS))
+@pytest.mark.timing
 def test_a_live_update_with_pinyin_is_within_a_new_captions_budget(
     qapp: QApplication, lab: str, on: bool
 ) -> None:

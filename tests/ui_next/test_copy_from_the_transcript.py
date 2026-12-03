@@ -11,6 +11,7 @@ import pytest
 from PySide6.QtCore import QEvent, QPointF, Qt
 from PySide6.QtGui import QGuiApplication, QKeyEvent, QMouseEvent
 from PySide6.QtWidgets import QApplication
+from tests.ui_next.test_lookup_card import tools
 from tests.ui_next.test_transcript_lookup import both, card, find, listed, mouse
 
 from polyglotic_desktop.ui_next.caption_layout import cursor_x
@@ -112,6 +113,58 @@ def test_a_drag_within_a_line_selects_part_of_it(shown: TranscriptList) -> None:
     assert shown.selectedText() == "电脑"
 
 
+def test_synthetic_selection_ctrl_c_and_right_click_copy_without_actions(
+    both: tuple[CaptionWindows, Transcripts], shown: TranscriptList
+) -> None:
+    """Both copy entry points copy only the real drag selection.
+
+    Selecting transcript text must not fall through to the retired sentence
+    actions: it neither opens a lookup nor writes to Saved.
+    """
+    windows, _ = both
+    first, _ = find(shown, "电脑")
+    last, _ = find(shown, "游戏")
+
+    def edge(word, offset: int) -> QPointF:
+        line, laid, at = next(item for item in shown.drawn if item[0].key == word.key)
+        del line
+        row = next(row for row in laid.rows if row.index == word.row)
+        text_line = row.layout.lineForTextPosition(offset)
+        return QPointF(
+            at.x() + cursor_x(text_line, offset),
+            at.y() + row.top + text_line.y() + text_line.height() / 2,
+        )
+
+    start, end = edge(first, first.start), edge(last, last.end)
+    expected = (
+        "电脑又卡了，\n"
+        "My computer froze again,\n"
+        "我得重新启动。\n"
+        "I have to restart it.\n"
+        "这个游戏"
+    )
+
+    vocabulary = tools(windows).vocabulary
+    shared = card(windows)
+    assert vocabulary.sentences == [] and not shared.pinned
+
+    drag(shown, start, end)
+    assert shown.selectedText() == expected
+    press_copy(shown)
+    assert QGuiApplication.clipboard().text() == expected
+    assert vocabulary.sentences == [] and not shared.pinned
+
+    QGuiApplication.clipboard().setText(UNTOUCHED)
+    drag(shown, start, end)
+    menu = shown.menu_at(start.y())
+    assert menu is not None
+    assert [action.text() for action in menu.actions()] == ["Copy", "Select all"]
+    menu.actions()[0].trigger()
+    assert QGuiApplication.clipboard().text() == expected
+    assert vocabulary.sentences == [] and not shared.pinned
+    menu.deleteLater()
+
+
 def test_a_drag_doesn_t_look_the_word_up_and_a_click_does(
     both: tuple[CaptionWindows, Transcripts], shown: TranscriptList
 ) -> None:
@@ -152,7 +205,6 @@ def test_the_right_click_menu_copies_the_selection_or_offers_the_line_s(
     assert [a.text() for a in menu.actions()] == [
         "Copy",
         "Select all",
-        "Save sentence to",  # more than a word (459)
     ]
     menu.actions()[0].trigger()
     assert QGuiApplication.clipboard().text() == shown.selectedText()

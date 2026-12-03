@@ -231,6 +231,8 @@ class PriceList:
 
     offers: tuple[Offer, ...]
     code_offer: CodeOffer | None = None
+    tax_note: str | None = None
+    """The server's market-specific tax disclosure, shown without interpretation."""
 
 
 @dataclass(frozen=True, slots=True)

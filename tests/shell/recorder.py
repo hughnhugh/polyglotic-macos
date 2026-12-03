@@ -498,6 +498,7 @@ def _make_os_adapters(
         os_name=lambda: os_name,
         os_version=lambda: "1.0",
         data_folder=lambda: data,
+        settings_folder=lambda: data,
         show_error=lambda title, _text: log.record(f"show_error({title})"),
         seconds_since_launch=lambda: 0.1,
         read_fonts=lambda: False,
@@ -1353,6 +1354,7 @@ def run_scenario(
     server: FakeServer | None = None
     server_url = "http://127.0.0.1:9"
     needs_server = scenario in (
+        "upgrade_market_refusal",
         "normal_tray_quit",
         "normal_with_beside",
         "language_relaunch",
@@ -1439,6 +1441,85 @@ def _dispatch_scenario(
     if scenario == "normal_tray_quit":
         seed_data_folder(data, settings=base_settings)
         on_exec = lambda _app: state["desktop"].quit.trigger()
+
+    elif scenario == "upgrade_market_refusal":
+        seed_data_folder(data, settings=base_settings)
+        refusing = False
+
+        def account_urlopen(
+            request: Any, *_args: object, **_kwargs: object
+        ) -> _HttpAnswer:
+            url = request.full_url
+            if "/v1/account" in url:
+                return _HttpAnswer(
+                    200,
+                    json.dumps(
+                        {
+                            "account_id": "test-account",
+                            "cohort": "open_beta",
+                            "registered": True,
+                            "plan": "beta_free",
+                            "allowance_percent": 42,
+                            "resets_at": "2027-01-01T00:00:00Z",
+                        }
+                    ).encode(),
+                )
+            if "/v1/checkout/prices" in url:
+                if refusing:
+                    raise urllib.error.HTTPError(
+                        url,
+                        403,
+                        "Forbidden",
+                        {},  # type: ignore[arg-type]
+                        io.BytesIO(b'{"error":"market_not_available"}'),
+                    )
+                return _HttpAnswer(
+                    200,
+                    b'{"prices":[{"plan":"plus","period":"year",'
+                    b'"currency":"USD","amount":"99.00",'
+                    b'"renewal_amount":"119.00",'
+                    b'"renewal_at":"2027-12-01T00:00:00Z"}],'
+                    b'"offer":null,"tax_note":"Taxes may be added at checkout."}',
+                )
+            raise AssertionError(f"unexpected account URL: {url}")
+
+        tls.urlopen = account_urlopen  # type: ignore[assignment]
+
+        def drive_upgrade(_app: QApplication) -> None:
+            def open_when_account_ready() -> None:
+                if not state["interface"].hub.account.beta_plan.text():
+                    QTimer.singleShot(10, open_when_account_ready)
+                    return
+                state["interface"].hub.home.upgrade_wanted.emit()
+                QTimer.singleShot(10, refuse_when_quote_visible)
+
+            def refuse_when_quote_visible() -> None:
+                nonlocal refusing
+                hub = state["interface"].hub
+                page = hub.window.pages.get("upgrade")
+                if page is None or page.choices.count() == 0:
+                    QTimer.singleShot(10, refuse_when_quote_visible)
+                    return
+                refusing = True
+                hub.home.upgrade_wanted.emit()
+                QTimer.singleShot(10, finish_when_refused)
+
+            def finish_when_refused() -> None:
+                page = state["interface"].hub.window.pages.get("upgrade")
+                if page is None or not page.message.text():
+                    QTimer.singleShot(10, finish_when_refused)
+                    return
+                log.notes["upgrade_refusal"] = {
+                    "message": page.message.text(),
+                    "choices": page.choices.count(),
+                    "renewal_visible": page.renewal.isVisibleTo(page),
+                    "tax_visible": page.tax_note.isVisibleTo(page),
+                }
+                state["desktop"].quit.trigger()
+
+            open_when_account_ready()
+
+        on_exec = drive_upgrade
 
     elif scenario == "linux_start_to_quit":
         seed_data_folder(data, settings=base_settings)
@@ -1853,8 +1934,14 @@ def block_interface_thread(seconds: float) -> None:
 
 
 def crash_with_fatal_error() -> None:
-    """A fault no Python `except` catches, as one inside Qt would be."""
-    faulthandler._sigsegv()  # type: ignore[attr-defined]
+    """A fault no Python `except` catches, as one inside Qt would be: a real
+    access violation (a NULL read), which Windows ends at once. `_sigsegv`
+    only raises the signal, and on Windows the C runtime then leaves through
+    `_exit`, running every library's detach code in a process whose other
+    threads were cut off mid-way: the app's trace was written, then it hung
+    for the test's 120 s (gpubox, twice at the 0.1.15 train's 4350eaca2, and
+    earlier on 2026-12-01)."""
+    faulthandler._read_null()  # type: ignore[attr-defined]
 
 
 def _run_health_action(
@@ -1947,7 +2034,13 @@ ALL_SCENARIOS: tuple[str, ...] = (
 def main() -> None:
     parser = argparse.ArgumentParser(description="Record one shell lifecycle scenario.")
     parser.add_argument(
-        "scenario", choices=(*ALL_SCENARIOS, *RUN_HEALTH_SCENARIOS, "all")
+        "scenario",
+        choices=(
+            *ALL_SCENARIOS,
+            *RUN_HEALTH_SCENARIOS,
+            "upgrade_market_refusal",
+            "all",
+        ),
     )
     parser.add_argument("--work-dir", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)

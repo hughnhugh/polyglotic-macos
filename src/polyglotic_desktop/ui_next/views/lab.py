@@ -31,7 +31,7 @@ Each slider's ends were found by trying them (284's report says how):
   slider, in place of Word links' three steps while it's set.
 - **Spacing** (`row_gap`, `caption_gap`): between a clause and its
   translation, and between captions.
-- **The loading sign** (`loading`): the bar, three dots, or an ellipsis
+- **The loading sign**: three dots.
   after the text still being spoken.
 - **Older captions** (`older`): the percentage of the newest line's WCAG
   contrast that a caption which isn't new keeps. It applies equally to
@@ -207,21 +207,6 @@ class Unfinished(StrEnum):
     """Both in the theme's accent, readable on the panel."""
 
 
-class Loading(StrEnum):
-    """The sign that speech was heard and its caption is on its way (the
-    listening mark; the user's live testing, 270's FEEDBACK.md line 27:
-    "The loading bar doesn't look that clean, either the three dots,
-    and/or ellipsis on current previewed text")."""
-
-    BAR = "bar"
-    """Today's: a bar whose lit part sweeps across it (267)."""
-    DOTS = "dots"
-    """Three dots, lighting up in turn."""
-    ELLIPSIS = "ellipsis"
-    """An ellipsis growing after the text still being spoken - or, with
-    none yet, where the bar would be."""
-
-
 class OwnLabel(StrEnum):
     """How the label over the user's own speech ("You") looks."""
 
@@ -301,7 +286,6 @@ class CaptionLab:
     """None: Word links' Thin / Medium / Thick decides."""
     row_gap: float = 2.0
     caption_gap: float = 10.0
-    loading: Loading = Loading.BAR
     older_steps: int = 5
     """Older captions dim step by step over five captions by default; 1
     dims all at once (305)."""
@@ -451,8 +435,6 @@ class CaptionLab:
             found["older_steps"] = steps
         if stored.get("unfinished") in {u.value for u in Unfinished}:
             found["unfinished"] = Unfinished(str(stored["unfinished"]))
-        if stored.get("loading") in {k.value for k in Loading}:
-            found["loading"] = Loading(str(stored["loading"]))
         if stored.get("load_colours") in {k.value for k in Palette}:
             found["load_colours"] = Palette(str(stored["load_colours"]))
         for name in (

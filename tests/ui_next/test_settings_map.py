@@ -61,7 +61,8 @@ def test_settings_audit(capsys: pytest.CaptureFixture[str]) -> None:
             ("D", 1, 9),
             ("H", 1, 13),
             ("A", 0, 9),
-            ("X", 1, 24),
+            ("X", 1, 5),
+            ("X", 7, 18),
         )
         for number in range(first, first + count)
     ]
@@ -81,7 +82,7 @@ def test_settings_audit(capsys: pytest.CaptureFixture[str]) -> None:
     with capsys.disabled():
         print(summary())
     assert summary().splitlines()[0] == (
-        "122 Settings rows today; 9 Everyday choices, 76 More, 28 Lab, 8 leaving."
+        "121 Settings rows today; 9 Everyday choices, 76 More, 27 Lab, 8 leaving."
     )
 
 
@@ -126,6 +127,11 @@ def audit_ui(qapp: QApplication, tmp_path: Path) -> Iterator[dict[str, QWidget]]
         for section in SECTIONS:
             built.settings.show_section(section)
             lab.pump()
+        # Audit the live Hotkeys section as a learner sees it.  Its scope
+        # controls are deliberately absent until this first visible show.
+        built.settings.show_section("hotkeys")
+        built.settings.show()
+        lab.pump()
         sound = built.home.sound
         assert sound is not None
         yield {

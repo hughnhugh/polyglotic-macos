@@ -29,6 +29,7 @@ pytest_plugins = (
     "tests.known_flaky_plugin",
     "tests.facades.patch_guard",
     "tests.faulthandler_kept",
+    "tests.windows_left",
     "tests.windows_exit",
 )
 
@@ -78,7 +79,6 @@ NOT_OFF_WINDOWS = {
     "tests/ui_next/test_lookup_card.py::test_hover_shows_after_the_mouse_rests_and_lets_the_mouse_through": "",
     "tests/ui_next/test_lookup_card.py::test_the_hover_delay_starts_again_on_another_word": "",
     "tests/ui_next/test_lookup_card.py::test_a_click_on_a_word_pins_it_with_the_actions_above_its_row": "",
-    "tests/ui_next/test_lookup_card.py::test_a_drag_across_a_phrase_within_its_row_pins_the_phrase": "",
     "tests/ui_next/test_lookup_card.py::test_esc_backspace_and_a_click_elsewhere_reach_it_without_the_focus": "",
     "tests/ui_next/test_lookup_card.py::test_its_buttons_keep_todays_tooltips": "",
     "tests/ui_next/test_lookup_card.py::test_it_closes_ten_seconds_after_the_mouse_leaves_it": "",
@@ -293,10 +293,24 @@ def pytest_configure(config: pytest.Config) -> None:
 def pytest_collection_modifyitems(
     config: pytest.Config, items: list[pytest.Item]
 ) -> None:
-    """`windows_only` tests are skipped off Windows (decision 0038): the Linux
+    """Environment-specific tests run only on a machine that can judge them.
+
+    `internet` and wall-clock `timing` tests are skipped in offline, shared
+    Codex Cloud; Claude's Internet-enabled and performance trains still run
+    them. `windows_only` tests are skipped off Windows (decision 0038): the Linux
     checks run everything else; `macos_only` tests off macOS (409); and
     `linux_desktop` tests (a sound server, a session bus: 550) everywhere
     but a Linux desktop session that says it is one (`LINUX_DESKTOP`)."""
+    if os.environ.get("CODEX_CI"):
+        offline = pytest.mark.skip(reason="needs the Internet; Codex Cloud is offline")
+        shared = pytest.mark.skip(
+            reason="wall-clock timing runs on the performance lanes"
+        )
+        for item in items:
+            if item.get_closest_marker("internet"):
+                item.add_marker(offline)
+            if item.get_closest_marker("timing"):
+                item.add_marker(shared)
     if not (sys.platform.startswith("linux") and os.environ.get(LINUX_DESKTOP)):
         for item in items:
             if item.get_closest_marker("linux_desktop"):
@@ -343,3 +357,17 @@ def pytest_terminal_summary(terminalreporter: pytest.TerminalReporter) -> None:
                 out.write(budget_judge.summary_markdown())
             for note in budget_judge.NOTES:
                 out.write(f"\n```\n{note}\n```\n")
+
+
+@pytest.fixture
+def side_panel_offered(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Exercise the retained side-panel implementation behind its release switch."""
+    from polyglotic_desktop.ui_next import (
+        caption_window,
+        caption_windows,
+        joined_window,
+    )
+
+    monkeypatch.setattr(caption_window, "SIDE_PANEL_OFFERED", True)
+    monkeypatch.setattr(caption_windows, "SIDE_PANEL_OFFERED", True)
+    monkeypatch.setattr(joined_window, "SIDE_PANEL_OFFERED", True)

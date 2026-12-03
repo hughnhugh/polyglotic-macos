@@ -39,7 +39,7 @@ from polyglotic_desktop.core.shared.papers import (
     minimum_age,
 )
 from polyglotic_desktop.ports.open_beta import AccountError, Region
-from polyglotic_desktop.ui.first_run import add_back
+from polyglotic_desktop.ui.first_run import add_back, add_step
 from polyglotic_desktop.ui.sign_in import Redeem, SignInDialog
 from polyglotic_desktop.ui.widgets import TextDialog, page_button
 
@@ -109,7 +109,7 @@ def account_error(error: AccountError) -> str:
             CHANGE_CONFIRMATION_HOLD.value,
         )
     if error.code == "market_not_available":
-        return _tr("The open beta is not available in your region yet.")
+        return _tr("Polyglotic isn’t available for purchase in your region.")
     return _tr("Polyglotic couldn’t complete that request. Please try again.")
 
 
@@ -281,6 +281,7 @@ class EmailSignIn(TextDialog):
         *,
         restoring: bool = False,
         again: bool = False,
+        first_run: bool = False,
     ) -> None:
         super().__init__(parent)
         self.setObjectName("EmailSignIn")
@@ -298,6 +299,8 @@ class EmailSignIn(TextDialog):
         self._work = AccountWork(self)
 
         layout = QVBoxLayout(self)
+        self.step = add_step(layout, 3)
+        self.step.setVisible(first_run)
         title = QLabel(self.windowTitle())
         title.setObjectName("PageTitle")
         layout.addWidget(title)

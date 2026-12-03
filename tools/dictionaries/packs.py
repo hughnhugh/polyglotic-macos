@@ -142,6 +142,8 @@ class DraftEntry:
     reading: str
     meanings: tuple[str, ...]
     ranked_by: tuple[str, ...]
+    traditional: str = ""
+    """A source-provided display spelling beside the lookup headword."""
     zh_meanings: tuple[str, ...] = ()
     levels: tuple[tuple[str, int], ...] = ()
     common: bool = False
@@ -333,6 +335,7 @@ def draft_of(
                 reading=e.reading,
                 meanings=tuple(f"({e.pos}) {m}" if e.pos else m for m in e.meanings),
                 ranked_by=(e.word,),
+                traditional=e.display_form,
                 source_pos=e.pos,
                 zh_classes=chinese_classes(e.word, e.pos, zh_by_word.get(e.word, {}))
                 if zh_by_word
@@ -370,6 +373,8 @@ class Spelling:
     already written so."""
     reading: Callable[[Mapping[str, object]], str] = kaikki.first_ipa
     """An entry's reading (IPA unless said)."""
+    display_form: Callable[[Mapping[str, object]], str] | None = None
+    """A source object's canonical spelling shown beside its bare headword."""
     nouns_capitalised: bool = False
     also: Callable[[str], set[str]] | None = None
     """Other ways text writes a word, found as its forms where the pack
@@ -454,8 +459,28 @@ def arabic_spellings(word: str) -> set[str]:
 
 _HAMZA_ON_ALIF = str.maketrans("أإآ", "ااا")
 _FINAL_YA = {"ي": "ى", "ى": "ي"}
+
+
+def _canonical_arabic(obj: Mapping[str, object]) -> str:
+    """Return Kaikki's canonical form only when it spells this entry's word."""
+    word = obj.get("word")
+    forms = obj.get("forms")
+    if not isinstance(word, str) or not isinstance(forms, list):
+        return ""
+    for form in forms:
+        if not isinstance(form, dict) or "canonical" not in form.get("tags", ()):
+            continue
+        text = form.get("form")
+        if isinstance(text, str) and arabic.plain(text) == arabic.plain(word):
+            return text
+    return ""
+
+
 ARABIC = Spelling(
-    written=arabic.plain, reading=kaikki.romanization, also=arabic_spellings
+    written=arabic.plain,
+    reading=kaikki.romanization,
+    also=arabic_spellings,
+    display_form=_canonical_arabic,
 )
 """Arabic: forms without their vowel marks, as captions write them
 (`core.lexicon.arabic`); read by romanization ("kitāb")."""
@@ -622,8 +647,8 @@ def read_arabic(paths: Mapping[str, Path]) -> Draft:
         for meaning in entry.meanings:
             msa_senses[(entry.headword, entry.source_pos)] |= _gloss_pieces(meaning)
     own_words = set(msa_headwords)
-    # (word, pos) -> (reading, common, [(code, gloss), ...])
-    merged: dict[tuple[str, str], tuple[str, bool, list[tuple[str, str]]]] = {}
+    # (word, pos) -> (display form, reading, common, [(code, gloss), ...])
+    merged: dict[tuple[str, str], tuple[str, str, bool, list[tuple[str, str]]]] = {}
     seen_dialect: dict[tuple[str, str, str], set[str]] = defaultdict(set)
     dialect_verb_forms: set[tuple[str, str]] = set()
     dialect_lemma_first: dict[str, frozenset[str]] = {}
@@ -634,7 +659,9 @@ def read_arabic(paths: Mapping[str, Path]) -> Draft:
         objects = _arabic_dialect_objects(
             kaikki.lines(paths[source_name], code), msa_headwords
         )
-        words = kaikki.read_language(objects, ARABIC.reading, chain=True)
+        words = kaikki.read_language(
+            objects, ARABIC.reading, display_form=ARABIC.display_form, chain=True
+        )
         words = rewritten(words, arabic.plain)
         words = also_written(words, arabic_spellings)
         group = _ARABIC_DIALECT_GROUP.get(code, code)
@@ -655,13 +682,18 @@ def read_arabic(paths: Mapping[str, Path]) -> Draft:
                 continue
             slot = merged.get((e.word, e.pos))
             if slot is None:
-                slot = (e.reading, e.standing < 2, [])
+                slot = (e.display_form, e.reading, e.standing < 2, [])
                 merged[(e.word, e.pos)] = slot
             else:
-                reading, is_common, items = slot
-                slot = (reading or e.reading, is_common or e.standing < 2, items)
+                display_form, reading, is_common, items = slot
+                slot = (
+                    display_form or e.display_form,
+                    reading or e.reading,
+                    is_common or e.standing < 2,
+                    items,
+                )
                 merged[(e.word, e.pos)] = slot
-            items = slot[2]
+            items = slot[3]
             for m in kept:
                 if len(items) >= kaikki.MAX_MEANINGS:
                     break
@@ -683,7 +715,7 @@ def read_arabic(paths: Mapping[str, Path]) -> Draft:
         for form, first_lemmas in words.lemma_first.items():
             if form not in dialect_lemma_first:
                 dialect_lemma_first[form] = first_lemmas
-    for (word, pos), (reading, is_common, items) in merged.items():
+    for (word, pos), (display_form, reading, is_common, items) in merged.items():
         if not items:
             continue
         key = f"{word}|{pos}||dialects"
@@ -694,6 +726,7 @@ def read_arabic(paths: Mapping[str, Path]) -> Draft:
                 reading=reading,
                 meanings=tuple(f"({pos}) {m}" if pos else m for _, m in items),
                 ranked_by=(word,),
+                traditional=display_form,
                 common=is_common,
                 source_pos=pos,
                 sense_dialects=tuple(c for c, _ in items),
@@ -813,7 +846,12 @@ def read_wiktionary(
         objects = [*read, *phrase_words(read, spelling.phrase_heads)]
     uses = treebanks.uses_for(language, paths, spelling.written)
     words = kaikki.read_language(
-        objects, spelling.reading, uses=uses, derived=spelling.derived, chain=True
+        objects,
+        spelling.reading,
+        display_form=spelling.display_form,
+        uses=uses,
+        derived=spelling.derived,
+        chain=True,
     )
     if spelling.written:
         words = rewritten(words, spelling.written)
@@ -2884,7 +2922,7 @@ def entry_record(entry: DraftEntry, entry_id: str, rank: int | None) -> EntryRec
     return EntryRecord(
         entry_id=entry_id,
         headword=entry.headword,
-        traditional="",
+        traditional=entry.traditional,
         reading=entry.reading,
         meanings=entry.meanings,
         frequency_rank=rank,

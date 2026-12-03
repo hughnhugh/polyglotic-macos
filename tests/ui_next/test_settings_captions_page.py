@@ -6,19 +6,33 @@ are there, each with its line under its name; "Look..." is gone, and a
 caption window's "All caption settings..." opens Settings > Look
 (polyglotic-hq 248's sections 2.1-2.4, the user's F11 and F18; 261)."""
 
+import time
 from collections.abc import Iterator
+from pathlib import Path
+from threading import Event
+from unittest.mock import Mock
 
 import pytest
 import shiboken6
-from PySide6.QtCore import QRect
+from PySide6.QtCore import QRect, QTimer
 from PySide6.QtGui import QAction
-from PySide6.QtWidgets import QApplication, QLabel, QPushButton, QWidget
+from PySide6.QtWidgets import (
+    QApplication,
+    QLabel,
+    QMenu,
+    QMessageBox,
+    QPushButton,
+    QWidget,
+)
 from tests.ui_next.test_caption_window import window_of
 from tools.ui_lab import checks, lab
 
 from polyglotic_desktop.core.learning.highlights import WordIntroductions
 from polyglotic_desktop.core.listening.timing import CaptionMode
-from polyglotic_desktop.ui_next import panels, settings_page, style
+from polyglotic_desktop.platform.clip_recorder import ClipRecorder
+from polyglotic_desktop.platform.clip_store import ClipStore
+from polyglotic_desktop.ports.clips import ClipMode, Recording
+from polyglotic_desktop.ui_next import audio_clips, glyphs, panels, settings_page, style
 from polyglotic_desktop.ui_next.controls import Card
 from polyglotic_desktop.ui_next.face_rows import FacesPanel
 from polyglotic_desktop.ui_next.lab_panel import LabPanel
@@ -81,6 +95,126 @@ def page_with(
     page.resize(1300, 700)
     MADE.append(page)
     return page
+
+
+def test_saved_audio_stays_deletable_while_recording_is_hidden(
+    qapp: QApplication, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(audio_clips, "RECORDING_SHOWN", False)
+    monkeypatch.setattr(
+        QMessageBox,
+        "question",
+        lambda *_: QMessageBox.StandardButton.Yes,
+    )
+    store = ClipStore(tmp_path / "clips.sqlite")
+    store.append(
+        Recording("one", "first", 1, ClipMode.SESSION, "Public fixture", 0),
+        [(0, b"synthetic audio one")],
+    )
+    store.append(
+        Recording("two", "second", 2, ClipMode.SENTENCE, "Public fixture", 0),
+        [(0, b"synthetic audio two")],
+    )
+    recorder = ClipRecorder(store)
+    page = page_with()
+    page.audio_clips.install_recordings(store.recordings, recorder.delete)
+    page.show()
+    page.show_section("app")
+    qapp.processEvents()
+
+    assert page.audio_clips.isVisible()
+    assert page.audio_clips.manage.isVisible()
+    assert page.audio_clips.mode.isHidden()
+    page.audio_clips._fill()
+    first_session = page.audio_clips.menu.actions()[1].menu()
+    assert isinstance(first_session, QMenu)
+    first_session.actions()[0].trigger()
+    recorder.drain()
+    qapp.processEvents()
+    assert [clip.key for clip in store.recordings()] == ["two"]
+    assert page.audio_clips.isVisible() and page.audio_clips.manage.isVisible()
+    page.audio_clips._fill()
+    assert isinstance(page.audio_clips.menu.actions()[0].menu(), QMenu)
+
+    page.audio_clips.menu.actions()[-1].trigger()
+    recorder.drain()
+    qapp.processEvents()
+    assert store.recordings() == []
+    assert page.audio_clips.isHidden()
+    recorder.close()
+
+
+def test_no_audio_card_without_saved_audio_while_recording_is_hidden(
+    qapp: QApplication, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(audio_clips, "RECORDING_SHOWN", False)
+    store = ClipStore(tmp_path / "clips.sqlite")
+    page = page_with()
+    page.audio_clips.recordings = store.recordings
+    page.audio_clips.refresh_visibility()
+    page.show()
+    page.show_section("app")
+    qapp.processEvents()
+
+    assert page.audio_clips.isHidden()
+    assert page.audio_clips.mode.isHidden()
+
+
+def test_slow_audio_deletion_keeps_settings_responsive(
+    qapp: QApplication, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(audio_clips, "RECORDING_SHOWN", False)
+    monkeypatch.setattr(
+        QMessageBox, "question", lambda *_: QMessageBox.StandardButton.Yes
+    )
+    store = ClipStore(tmp_path / "slow-clips.sqlite")
+    for key, session in (("one", "first"), ("two", "second")):
+        store.append(
+            Recording(key, session, 1, ClipMode.SESSION, "Public fixture", 0),
+            [(0, b"synthetic audio")],
+        )
+    deleting = Event()
+    release = Event()
+    real_delete = store.delete
+
+    def slow_delete(*, session: str | None = None, sentence: str | None = None) -> None:
+        deleting.set()
+        assert release.wait(2)
+        real_delete(session=session, sentence=sentence)
+
+    monkeypatch.setattr(store, "delete", slow_delete)
+    recorder = ClipRecorder(store)
+    page = page_with()
+    page.audio_clips.install_recordings(store.recordings, recorder.delete)
+    page.show()
+    page.show_section("app")
+    qapp.processEvents()
+    page.audio_clips._fill()
+    session_menu = page.audio_clips.menu.actions()[0].menu()
+    assert isinstance(session_menu, QMenu)
+    ticked: list[bool] = []
+    try:
+        session_menu.actions()[0].trigger()
+        assert deleting.wait(1)
+        QTimer.singleShot(0, lambda: ticked.append(True))
+        deadline = time.monotonic() + 1
+        while not ticked and time.monotonic() < deadline:
+            qapp.processEvents()
+        assert ticked == [True]
+    finally:
+        release.set()
+        recorder.drain()
+    qapp.processEvents()
+    assert [clip.key for clip in store.recordings()] == ["two"]
+    assert page.audio_clips.isVisible() and page.audio_clips.manage.isVisible()
+
+    page.audio_clips._fill()
+    page.audio_clips.menu.actions()[-1].trigger()
+    recorder.drain()
+    qapp.processEvents()
+    assert store.recordings() == []
+    assert page.audio_clips.isHidden()
+    recorder.close()
 
 
 def test_ten_sections_at_the_top_look_shown_first(qapp: QApplication) -> None:
@@ -155,6 +289,80 @@ def test_a_caption_section_is_made_when_its_first_shown(qapp: QApplication) -> N
     assert isinstance(page.lab, LabPanel)  # asked for: made, though not shown
     assert not page.lab.isVisible()
     page.close()
+
+
+def test_first_sheet_reuses_the_section_icons(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The first show must not repaint the icons made with the same ink."""
+    page = page_with()
+    painted = Mock(wraps=glyphs.icon)
+    monkeypatch.setattr(glyphs, "icon", painted)
+    page.use_sheet("QWidget { color: black; }")
+
+    painted.assert_not_called()
+
+
+def test_first_section_build_suppresses_intermediate_updates(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A cold section is revealed only after its complete layout exists."""
+    page = page_with()
+    look_box = page.section["look"]
+    original = QWidget.setUpdatesEnabled
+    changes: list[bool] = []
+
+    def record(widget: QWidget, enabled: bool) -> None:
+        if widget is look_box:
+            changes.append(enabled)
+        original(widget, enabled)
+
+    monkeypatch.setattr(QWidget, "setUpdatesEnabled", record)
+    page.show_section("look")
+
+    assert changes == [False, True]
+
+
+def test_opening_section_can_be_prepared_hidden_and_first_show_builds_nothing(
+    qapp: QApplication, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    page = page_with()
+    calls: list[str] = []
+    original = page._make
+
+    def counted(key: str) -> None:
+        calls.append(key)
+        original(key)
+
+    monkeypatch.setattr(page, "_make", counted)
+    page.use_sheet("QWidget { color: rgb(12, 34, 56); }")
+
+    page.prepare_ahead()
+
+    assert calls == ["look"]
+    assert made(page) == {"LookPanel", "FacesPanel", "ResetCard"}
+    assert page.isHidden() and page.section["look"].isHidden()
+    assert page.section["look"].styleSheet() == page._sheet
+    page.show()
+    qapp.processEvents()
+    assert calls == ["look"]
+    # shown on the page's first show, not left hidden by its preparation (the
+    # train's Linux checks, run 46430990441: Settings opened on a blank section)
+    assert page.section["look"].isVisible()
+    assert all(card.isVisible() for card in page.cards("look"))
+
+
+def test_prepared_section_takes_a_new_theme_before_its_first_show(
+    qapp: QApplication,
+) -> None:
+    page = page_with()
+    page.use_sheet("QWidget { color: black; }")
+    page.prepare_ahead()
+
+    changed = "QWidget { color: white; background: rgb(20, 30, 40); }"
+    page.use_sheet(changed)
+    page.show()
+    qapp.processEvents()
+
+    assert page.section["look"].styleSheet() == changed
 
 
 def test_lab_changes_word_introductions(qapp: QApplication) -> None:
@@ -261,7 +469,7 @@ SETTINGS = {
         "settings.restart_update", "settings.notices",
     ),
     "lab": (
-        "lab.new_for", "lab.new_fade", "lab.older", "lab.unfinished", "lab.loading",
+        "lab.new_for", "lab.new_fade", "lab.older", "lab.unfinished",
         "lab.link_px", "lab.row_gap", "lab.caption_gap", "lab.arrival_gap",
         "lab.reset", "lab.load_colours",
     ),

@@ -10,8 +10,9 @@ import logging
 from dataclasses import replace
 
 import pytest
-from PySide6.QtCore import QEvent, QPointF, Qt
+from PySide6.QtCore import QEvent, QPointF, QRectF, Qt
 from PySide6.QtGui import QGuiApplication, QKeyEvent, QMouseEvent
+from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QLineEdit, QWidget
 from tests.ui_next import test_lookup_card as cards
 from tests.ui_next.made_up import finished_updates
@@ -19,6 +20,7 @@ from tests.ui_next.test_caption_flow import a_chinese_face
 from tests.ui_next.test_lookup_card import Keys, card, click, find, mouse, window
 from tests.ui_next.test_transcript_lookup import double_click, pinned_lookups
 
+from polyglotic_desktop.core.listening.captions import Clause, Language
 from polyglotic_desktop.core.listening.display import RowKind
 from polyglotic_desktop.core.listening.selection import Place, Selection
 from polyglotic_desktop.ui_next.caption_layout import cursor_x
@@ -46,6 +48,70 @@ LAYOUTS = {
     "new, lined up": CaptionLab(flow=True, fill=Fill.PAIRED, aligned=True),
 }
 
+FOUNDER_ORIGINAL = "It's like the perfect game to release the inner femininity."
+FOUNDER_TRANSLATION = "这就像是释放内在女性气质的完美游戏。"
+NEXT_ORIGINAL = "Oh, I thought he's here."
+NEXT_TRANSLATION = "哦，我以为他在这里。"
+
+
+def founder_captions(windows: CaptionWindows) -> tuple[CaptionWindow, int, int]:
+    """Put the founder's two made-up captions through the normal arrival port."""
+    # Revise the two newest synthetic arrivals so they retain the fixture's
+    # settled, fully visible places instead of animating two extra cards in.
+    updates = finished_updates(2, start=38)
+    replacements = (
+        (FOUNDER_ORIGINAL, FOUNDER_TRANSLATION),
+        (NEXT_ORIGINAL, NEXT_TRANSLATION),
+    )
+    for update, (original, translation) in zip(updates, replacements, strict=True):
+        windows.apply(
+            replace(
+                update,
+                language=Language("en"),
+                clauses=(Clause(original, {Language("en"): translation}),),
+            )
+        )
+    shown_ = window(windows)
+    shown_.leaveEvent(None)
+    QApplication.processEvents()
+    shown_.canvas.repaint()
+    added = [line for line, _, _ in shown_.canvas.placed]
+    first = next(line for line in added if text_of(line, SAID) == FOUNDER_ORIGINAL)
+    second = next(line for line in added if text_of(line, SAID) == NEXT_ORIGINAL)
+    return shown_, first.key, second.key
+
+
+def wrap_after(
+    shown_: CaptionWindow,
+    key: int,
+    side: RowKind,
+    prefix: str,
+    *,
+    scroll: bool = True,
+) -> None:
+    """Resize until the specified literal is precisely the first visual row."""
+    # Searching integer canvas widths also covers window-frame and layout insets;
+    # unlike selection geometry, QTextLayout's line boundary is the oracle here.
+    # Leave both newly wrapped captions fully inside the offscreen window; a
+    # press below the widget is (correctly) ignored by QTest.
+    height = shown_.height()
+    for width in range(shown_.width(), 239, -1):
+        shown_.resize(width, height)
+        QApplication.processEvents()
+        shown_.canvas.repaint()
+        row = shown_.canvas.row_of(key, 0, side)
+        assert row is not None
+        line = row.layout.lineAt(0)
+        end = line.textStart() + line.textLength()
+        if row.row.text[:end] == prefix:
+            assert row.row.text[:end] == prefix
+            if scroll:
+                shown_.canvas.scroll_by(96)
+                QApplication.processEvents()
+                shown_.canvas.repaint()
+            return
+    raise AssertionError(f"no integer width wrapped the first row after {prefix!r}")
+
 
 def in_layout(windows: CaptionWindows, lab: CaptionLab) -> CaptionWindow:
     if lab.flow:
@@ -65,14 +131,65 @@ def last_two(shown_: CaptionWindow) -> tuple[Line, Line]:
 
 def point(shown_: CaptionWindow, key: int, side: RowKind, char: int) -> QPointF:
     """On character `char` of `key`'s first clause on `side`, as drawn."""
-    row = shown_.canvas.row_of(key, 0, side)
-    assert row is not None
-    rect = next(rect for line, _, rect in shown_.canvas.placed if line.key == key)
-    text_line = row.layout.lineForTextPosition(char)
-    x = cursor_x(text_line, char)
-    return QPointF(
-        rect.x() + x + 3, rect.y() + row.top + text_line.y() + text_line.height() / 2
+    row = None
+    rect = None
+    for line, laid, block in shown_.canvas.placed:
+        if line.key == key:
+            for candidate in laid.rows:
+                if (candidate.row.clause, candidate.row.kind) == (
+                    0,
+                    side,
+                ) and candidate.start <= char < candidate.start + len(
+                    candidate.row.text
+                ):
+                    row, rect = candidate, block
+                    break
+    assert row is not None and rect is not None
+    local = char - row.start
+    text_line = row.layout.lineForTextPosition(local)
+    x = cursor_x(text_line, local)
+    y = rect.y() + row.top + text_line.y() + text_line.height() / 2
+    return QPointF(rect.x() + x + 3, min(y, shown_.height() - 2))
+
+
+def glyph_edge(shown_: CaptionWindow, place: Place) -> float:
+    """The drawn x coordinate of ``place``, independently of selection paint.
+
+    Use the row's shaped Qt glyph cursor and its placement offset directly.
+    In particular, do not use ``held_rects``/``word_rects`` here: these values
+    are the oracle which catches selection paint snapping an endpoint to a word.
+    """
+    row = None
+    block = None
+    for line, laid, rect in shown_.canvas.placed:
+        if line.key == place.caption:
+            for candidate in laid.rows:
+                if (candidate.row.clause, candidate.row.kind) == (
+                    place.clause,
+                    place.side,
+                ) and candidate.start <= place.char <= candidate.start + len(
+                    candidate.row.text
+                ):
+                    row, block = candidate, rect
+    assert row is not None and block is not None
+    # QTextLayout cursor positions are UTF-16 units, while Place uses Python
+    # code-point offsets.
+    local = place.char - row.start
+    units = len(row.row.text[:local].encode("utf-16-le")) // 2
+    text_line = row.layout.lineForTextPosition(units)
+    return block.x() + cursor_x(text_line, units)
+
+
+def assert_partial_endpoint_edges(
+    shown_: CaptionWindow, selection: Selection, painted: list[QRectF]
+) -> None:
+    """Compare the outer paint edges with independently shaped carets."""
+    first, last = sorted(
+        (selection.anchor, selection.focus), key=lambda place: place.reading_order
     )
+    assert painted
+    assert painted[0].left() == pytest.approx(glyph_edge(shown_, first) - 3.0)
+    assert painted[-1].right() == pytest.approx(glyph_edge(shown_, last) + 3.0)
 
 
 def text_of(line: Line, side: RowKind) -> str:
@@ -98,6 +215,14 @@ def drag(shown_: CaptionWindow, start: QPointF, end: QPointF) -> None:
     mouse(shown_, "release", end)
 
 
+def qtest_drag(shown_: CaptionWindow, points: list[QPointF]) -> None:
+    """A drag delivered through Qt's real mouse-test path."""
+    QTest.mousePress(shown_, Qt.MouseButton.LeftButton, pos=points[0].toPoint())
+    for position in points[1:]:
+        QTest.mouseMove(shown_, position.toPoint())
+    QTest.mouseRelease(shown_, Qt.MouseButton.LeftButton, pos=points[-1].toPoint())
+
+
 def copied() -> str:
     return QGuiApplication.clipboard().text()
 
@@ -108,12 +233,10 @@ def after_the_drag(windows: CaptionWindows, shown_: CaptionWindow) -> str:
     place. These drags failed now and then in GitHub's whole-suite runs and
     never alone (polyglotic-hq 557, 566); this says which way one went."""
     held, found = shown_.held.selection, windows.card
-    sentence = shown_.sentence_card
     return (
         f"held {held} (one clause: {held.one_clause if held else None}),"
         f" card shown {found.isVisible() if found else None}"
         f" pinned {found.model.pinned if found else None},"
-        f" sentence card shown {sentence.isVisible() if sentence else None},"
         f" window {shown_.geometry().getRect()}"
     )
 
@@ -124,9 +247,7 @@ def clipboard() -> None:
 
 
 @pytest.mark.parametrize("layout", LAYOUTS)
-def test_a_drag_across_captions_selects_and_a_right_click_copies_it(
-    windows: CaptionWindows, layout: str
-) -> None:
+def test_cross_caption_drag_only_copies(windows: CaptionWindows, layout: str) -> None:
     shown_ = in_layout(windows, LAYOUTS[layout])
     first, second = last_two(shown_)
     drag(shown_, point(shown_, first.key, SAID, 0), point(shown_, second.key, SAID, 1))
@@ -134,9 +255,13 @@ def test_a_drag_across_captions_selects_and_a_right_click_copies_it(
     assert held is not None and shown_.held.watching
     assert not card(windows).pinned  # a selection: no lookup
     assert shown_.canvas.selection is None
-    said, then = shown_.held.text().split("\n")
-    assert said == text_of(first, SAID)
-    assert then and text_of(second, SAID).startswith(then)
+    lines = shown_.held.text().split("\n")
+    meant = " ".join(c.text(MEANT) for c in shown([first])[0].clauses)
+    assert lines == [
+        text_of(first, SAID),
+        meant,
+        text_of(second, SAID)[:2],
+    ]
     rects = held_rects(shown_.canvas.placed, held)
     assert rects  # drawn
     right_click(shown_, rects[-1].center())
@@ -144,7 +269,7 @@ def test_a_drag_across_captions_selects_and_a_right_click_copies_it(
     assert shown_.held.selection is not None  # kept: copy again, or Esc
 
 
-def test_dragged_into_a_translation_it_takes_both_sides_whole(
+def test_dragged_into_a_translation_keeps_its_partial_endpoint(
     windows: CaptionWindows,
 ) -> None:
     shown_ = window(windows)
@@ -154,24 +279,377 @@ def test_dragged_into_a_translation_it_takes_both_sides_whole(
     meant = " ".join(c.text(MEANT) for c in shown([first])[0].clauses)
     ends_in = shown([second])[0].clauses[0]  # the clause the drag ended in
     assert lines == [
-        text_of(first, SAID), meant, ends_in.text(SAID), ends_in.text(MEANT)
+        text_of(first, SAID), meant, ends_in.text(SAID), ends_in.text(MEANT)[:2]
     ]  # fmt: skip
 
 
-def test_a_drag_within_the_clause_still_pins_the_phrase_and_holds_it(
+def test_precise_drag_copy_in_both_windows(
+    windows: CaptionWindows,
+) -> None:
+    """Forward and reverse caption-window drags survive both copy routes."""
+    shown_ = window(windows)
+    first, second = last_two(shown_)
+    start = point(shown_, first.key, SAID, 0)
+    end = point(shown_, second.key, MEANT, 1)
+    gap = QPointF(end.x(), (start.y() + end.y()) / 2)
+    qtest_drag(shown_, [start, gap, end])
+    assert held_text(shown_) == (
+        "我的电脑又卡了，我得重新启动。\n"
+        "My computer froze again, I have to restart it.\n"
+        "这个游戏的画面很漂亮，\nTh"
+    )
+    chosen = shown_.held.selection
+    assert chosen is not None
+    painted = held_rects(shown_.canvas.placed, chosen)
+    assert_partial_endpoint_edges(shown_, chosen, painted)
+    ctrl_c(shown_)
+    assert copied() == held_text(shown_)
+
+    qtest_drag(shown_, [end, gap, start])
+    assert held_text(shown_) == (
+        "我的电脑又卡了，我得重新启动。\n"
+        "My computer froze again, I have to restart it.\n"
+        "这个游戏的画面很漂亮，\nTh"
+    )
+    chosen = shown_.held.selection
+    assert chosen is not None
+    assert_partial_endpoint_edges(
+        shown_, chosen, held_rects(shown_.canvas.placed, chosen)
+    )
+    QGuiApplication.clipboard().setText(UNTOUCHED)
+    right_click(shown_, held_rects(shown_.canvas.placed, chosen)[-1].center())
+    assert copied() == held_text(shown_)
+
+
+@pytest.mark.parametrize("backwards", [False, True], ids=["forwards", "backwards"])
+def test_gap_drag_preserves_precise_range_at_every_move(
+    windows: CaptionWindows,
+    backwards: bool,
+) -> None:
+    """1484's failing vertical slice: annotation and block gaps are carets.
+
+    This deliberately samples while the button is down.  A regression in the
+    missing-hit branch used to replace the cross-caption range with a phrase in
+    the pressed row before release, so a release-only assertion missed it.
+    """
+    windows.set_look(replace(windows.look, reading_lines=("zh",)))
+    shown_ = window(windows)
+    QApplication.processEvents()
+    shown_.canvas.repaint()
+    first, second = last_two(shown_)
+    assert text_of(first, SAID) == "我的电脑又卡了，我得重新启动。"
+    assert text_of(second, SAID) == "这个游戏的画面很漂亮，但是操作有点难。"
+
+    # The fixture's two newest captions must be wholly painted.  Font metrics
+    # vary between CI images, so move the actual blocks below the clear band
+    # instead of finding a convenient string which happens to remain visible.
+    blocks = {
+        line.key: rect
+        for line, _, rect in shown_.canvas.placed
+        if line.key in (first.key, second.key)
+    }
+    extra_height = max(
+        0,
+        int(shown_.canvas.clear_top - min(r.top() for r in blocks.values())) + 2,
+    )
+    if extra_height:
+        shown_.resize(shown_.width(), shown_.height() + extra_height)
+        QApplication.processEvents()
+        shown_.canvas.repaint()
+        blocks = {
+            line.key: rect
+            for line, _, rect in shown_.canvas.placed
+            if line.key in (first.key, second.key)
+        }
+    assert all(
+        rect.top() >= shown_.canvas.clear_top
+        and rect.bottom() <= shown_.canvas.height()
+        for rect in blocks.values()
+    )
+    first_row = shown_.canvas.row_of(first.key, 0, SAID)
+    second_row = shown_.canvas.row_of(second.key, 0, SAID)
+    assert first_row is not None and second_row is not None
+    assert first_row.band > 0  # this move is through the real pinyin band
+    # Use known glyph offsets in these real layout rows, in both directions;
+    # neither endpoint depends on a global search through clipped captions.
+    start = point(shown_, second.key, SAID, 2)
+    end = point(shown_, first.key, SAID, 0)
+    over_pinyin = QPointF(point(shown_, first.key, SAID, 4))
+    over_pinyin.setY(blocks[first.key].y() + first_row.top - first_row.band / 2)
+    second_pinyin = QPointF(start)
+    second_pinyin.setY(blocks[second.key].y() + second_row.top - second_row.band / 2)
+    between = QPointF(
+        point(shown_, second.key, SAID, 0).x(),
+        (blocks[first.key].bottom() + blocks[second.key].top()) / 2,
+    )
+    assert blocks[first.key].bottom() < blocks[second.key].top()
+    for key, position in ((second.key, start), (first.key, end)):
+        hit = shown_.canvas.hit(position)
+        assert hit is not None and hit[0].key == key
+        assert blocks[key].contains(position)
+
+    # Freeze the intended carets and their glyph geometry before the press.
+    # These are deliberately not inferred from the selection produced by the
+    # gesture: a wrong hit therefore cannot manufacture its own expectation.
+    whole_range = (
+        "我的电脑又卡了，我得重新启动。\n"
+        "My computer froze again, I have to restart it.\n这个游"
+    )
+    if backwards:
+        anchor = Place(second.key, 0, 3, SAID)
+        press, release = start, end
+        samples = (
+            (
+                over_pinyin,
+                Selection(anchor, Place(first.key, 0, 4, SAID)),
+                (
+                    "又卡了，我得重新启动。\n"
+                    "My computer froze again, I have to restart it.\n这个游"
+                ),
+            ),
+            (
+                between,
+                Selection(anchor, Place(first.key, 1, 0, MEANT)),
+                "I have to restart it.\n这个游",
+            ),
+            (end, Selection(anchor, Place(first.key, 0, 0, SAID)), whole_range),
+        )
+    else:
+        anchor = Place(first.key, 0, 0, SAID)
+        press, release = end, start
+        samples = (
+            (
+                between,
+                Selection(anchor, Place(first.key, 1, 1, MEANT)),
+                "我的电脑又卡了，我得重新启动。\nMy computer froze again, I",
+            ),
+            (
+                second_pinyin,
+                Selection(anchor, Place(second.key, 0, 3, SAID)),
+                whole_range,
+            ),
+            (start, Selection(anchor, Place(second.key, 0, 3, SAID)), whole_range),
+        )
+    QTest.mousePress(shown_, Qt.MouseButton.LeftButton, pos=press.toPoint())
+    for position, expected, expected_text in samples:
+        QTest.mouseMove(shown_, position.toPoint())
+        QApplication.processEvents()
+        chosen = shown_.held.selection
+        assert chosen == expected
+        assert held_text(shown_) == expected_text
+        painted = held_rects(shown_.canvas.placed, chosen)
+        assert_partial_endpoint_edges(shown_, expected, painted)
+    QTest.mouseRelease(shown_, Qt.MouseButton.LeftButton, pos=release.toPoint())
+
+    # Both real copy routes must use the exact range, not a snapped word.
+    ctrl_c(shown_)
+    assert copied() == samples[-1][2]
+    QGuiApplication.clipboard().setText(UNTOUCHED)
+    final_rects = held_rects(shown_.canvas.placed, samples[-1][1])
+    right_click(shown_, final_rects[-1].center())
+    assert copied() == samples[-1][2]
+
+
+@pytest.mark.parametrize("backwards", [False, True], ids=["forwards", "backwards"])
+def test_wrapped_row_one_third_word_to_row_two_second_word(
+    windows: CaptionWindows, backwards: bool
+) -> None:
+    shown_, first, _ = founder_captions(windows)
+    wrap_after(shown_, first, SAID, "It's like the perfect game to release ")
+    start_char = FOUNDER_ORIGINAL.index("the perfect")
+    end_char = FOUNDER_ORIGINAL.index("inner") + len("inner")
+    start_place = Place(first, 0, start_char, SAID)
+    end_place = Place(first, 0, end_char, SAID)
+    expected_left = glyph_edge(shown_, start_place) - 3.0
+    expected_right = glyph_edge(shown_, end_place) + 3.0
+    positions = [
+        point(shown_, first, SAID, start_char),
+        point(shown_, first, SAID, end_char - 1),
+    ]
+    if backwards:
+        positions.reverse()
+
+    qtest_drag(shown_, positions)
+
+    literal = "the perfect game to release the inner"
+    assert held_text(shown_) == literal, (positions, shown_.held.selection)
+    chosen = shown_.held.selection
+    assert chosen is not None
+    painted = held_rects(shown_.canvas.placed, chosen)
+    assert len(painted) == 2
+    assert painted[0].left() == pytest.approx(expected_left)
+    assert painted[-1].right() == pytest.approx(expected_right)
+    ctrl_c(shown_)
+    assert copied() == literal
+
+
+@pytest.mark.parametrize("backwards", [False, True], ids=["forwards", "backwards"])
+def test_whole_caption_plus_the_next_captions_first_three_words(
+    windows: CaptionWindows, backwards: bool
+) -> None:
+    shown_, first, second = founder_captions(windows)
+    wrap_after(
+        shown_,
+        first,
+        SAID,
+        "It's like the perfect game to release the inner ",
+        scroll=False,
+    )
+    end_char = len("Oh, I thought")
+    expected_left = glyph_edge(shown_, Place(first, 0, 0, SAID)) - 3.0
+    expected_right = glyph_edge(shown_, Place(second, 0, end_char, SAID)) + 3.0
+    positions = [
+        point(shown_, first, SAID, 0),
+        point(shown_, second, SAID, end_char - 1),
+    ]
+    if backwards:
+        positions.reverse()
+
+    qtest_drag(shown_, positions)
+
+    literal = (
+        "It's like the perfect game to release the inner femininity.\n"
+        "这就像是释放内在女性气质的完美游戏。\n"
+        "Oh, I thought"
+    )
+    assert held_text(shown_) == literal
+    chosen = shown_.held.selection
+    assert chosen is not None
+    painted = held_rects(shown_.canvas.placed, chosen)
+    assert painted[0].left() == pytest.approx(expected_left)
+    assert painted[-1].right() == pytest.approx(expected_right)
+    ctrl_c(shown_)
+    assert copied() == literal
+    QGuiApplication.clipboard().setText(UNTOUCHED)
+    right_click(shown_, painted[-1].center())
+    assert copied() == literal
+
+
+@pytest.mark.parametrize("backwards", [False, True], ids=["forwards", "backwards"])
+def test_exactly_two_lines_from_the_first_character(
+    windows: CaptionWindows, backwards: bool
+) -> None:
+    shown_, first, _ = founder_captions(windows)
+    prefix = "It's like the perfect game to release the inner "
+    wrap_after(shown_, first, SAID, prefix)
+    shown_.resize(shown_.width(), shown_.height() + 160)
+    QApplication.processEvents()
+    shown_.canvas.repaint()
+    original_row = shown_.canvas.row_of(first, 0, SAID)
+    translation_row = shown_.canvas.row_of(first, 0, MEANT)
+    assert original_row is not None and translation_row is not None
+    original_end = original_row.layout.lineAt(0).textLength()
+    translation_end = translation_row.layout.lineAt(0).textLength()
+    translation_prefix = FOUNDER_TRANSLATION[:translation_end]
+    assert FOUNDER_ORIGINAL[:original_end] == prefix
+    assert translation_prefix == "这就像是释放内在女性气质的完美游戏。"
+    expected_left = glyph_edge(shown_, Place(first, 0, 0, SAID)) - 3.0
+    expected_right = glyph_edge(shown_, Place(first, 0, translation_end, MEANT)) + 3.0
+    positions = [
+        point(shown_, first, SAID, 0),
+        point(shown_, first, SAID, original_end - 1),
+        point(shown_, first, MEANT, translation_end - 1),
+    ]
+    if backwards:  # the same two lines, pressed on the translation's last character
+        positions.reverse()
+    qtest_drag(shown_, positions)
+
+    literal = (
+        "It's like the perfect game to release the inner femininity.\n"
+        "这就像是释放内在女性气质的完美游戏。"
+    )
+    assert held_text(shown_) == literal
+    chosen = shown_.held.selection
+    assert chosen is not None
+    expected = Selection(
+        Place(first, 0, 0, SAID),
+        Place(first, 0, translation_end, MEANT),
+    )
+    assert {chosen.anchor, chosen.focus} == {expected.anchor, expected.focus}
+    painted = held_rects(shown_.canvas.placed, chosen)
+    assert painted[0].left() == pytest.approx(expected_left)
+    assert painted[-1].right() == pytest.approx(expected_right)
+    ctrl_c(shown_)
+    assert copied() == literal
+    QGuiApplication.clipboard().setText(UNTOUCHED)
+    right_click(shown_, painted[-1].center())
+    assert copied() == literal
+
+
+def test_punctuation_click_does_not_pin_a_lookup_or_start_a_window_move(
+    windows: CaptionWindows,
+) -> None:
+    """Punctuation is a precise drag anchor, but is neither word nor chrome."""
+    shown_, first, _ = founder_captions(windows)
+    punctuation = point(shown_, first, SAID, len(FOUNDER_ORIGINAL) - 1)
+
+    QTest.mouseClick(shown_, Qt.MouseButton.LeftButton, pos=punctuation.toPoint())
+    assert not card(windows).pinned
+    assert shown_._drag is None
+    assert shown_.held.selection is None
+
+    qtest_drag(shown_, [punctuation, point(shown_, first, SAID, 0)])
+    assert held_text(shown_) == FOUNDER_ORIGINAL
+
+    _, word = find(shown_, "perfect")
+    QTest.mouseClick(shown_, Qt.MouseButton.LeftButton, pos=word.toPoint())
+    assert card(windows).pinned
+
+    blank = QPointF(shown_.width() - 40, shown_.height() / 2)
+    QTest.mousePress(shown_, Qt.MouseButton.LeftButton, pos=blank.toPoint())
+    assert shown_._drag is not None and not shown_._drag.edges
+    QTest.mouseRelease(shown_, Qt.MouseButton.LeftButton, pos=blank.toPoint())
+    edge = QPointF(shown_.width() - 1, shown_.height() - 1)
+    QTest.mousePress(shown_, Qt.MouseButton.LeftButton, pos=edge.toPoint())
+    assert shown_._drag is not None and shown_._drag.edges
+    QTest.mouseRelease(shown_, Qt.MouseButton.LeftButton, pos=edge.toPoint())
+
+
+def test_real_mouse_drag_across_sides_keeps_exact_partial_endpoints(
+    windows: CaptionWindows,
+) -> None:
+    """1454's original real-mouse cross-side regression remains intact."""
+    shown_ = window(windows)
+    first, second = last_two(shown_)
+    start = point(shown_, first.key, SAID, 0)
+    end = point(shown_, second.key, MEANT, 1)
+    gap = QPointF(end.x(), (start.y() + end.y()) / 2)
+    literal = (
+        "我的电脑又卡了，我得重新启动。\n"
+        "My computer froze again, I have to restart it.\n"
+        "这个游戏的画面很漂亮，\nTh"
+    )
+    qtest_drag(shown_, [start, gap, end])
+    assert held_text(shown_) == literal
+    chosen = shown_.held.selection
+    assert chosen is not None
+    assert_partial_endpoint_edges(
+        shown_, chosen, held_rects(shown_.canvas.placed, chosen)
+    )
+
+    qtest_drag(shown_, [end, gap, start])
+    assert held_text(shown_) == literal
+    chosen = shown_.held.selection
+    assert chosen is not None
+    assert_partial_endpoint_edges(
+        shown_, chosen, held_rects(shown_.canvas.placed, chosen)
+    )
+
+
+def test_single_clause_drag_only_copies(
     windows: CaptionWindows,
 ) -> None:
     shown_, shared = window(windows), card(windows)
     _, start = find(shown_, "画")
     _, end = find(shown_, "很漂亮")  # under 4: no sentence (522)
     drag(shown_, start, QPointF(end.x() + 4, end.y()))
-    assert shared.pinned, after_the_drag(windows, shown_)
-    assert shared.model.word.startswith("画面")
+    assert not shared.pinned, after_the_drag(windows, shown_)
     held = shown_.held.selection
     assert held is not None and held.one_clause
-    assert shown_.held.text() == shared.model.word
+    selected = shown_.held.text()
+    assert selected.startswith("画面")
     right_click(shown_, held_rects(shown_.canvas.placed, held)[0].center())
-    assert copied() == shared.model.word
+    assert copied() == selected
 
 
 def test_a_click_still_looks_up_and_a_press_on_no_word_still_moves_it(
@@ -307,7 +785,7 @@ def test_ctrl_c_copies_it_while_this_app_has_the_keyboard(
     somewhere.deleteLater()
 
 
-def test_with_a_phrase_pinned_ctrl_c_copies_selected_phrase_unless_card_selected(
+def test_with_a_selected_phrase_ctrl_c_copies_only_the_phrase(
     windows: CaptionWindows,
 ) -> None:
     """950: Ctrl+C copies the selected caption phrase even when a lookup card
@@ -317,7 +795,7 @@ def test_with_a_phrase_pinned_ctrl_c_copies_selected_phrase_unless_card_selected
     _, start = find(shown_, "画")
     _, end = find(shown_, "很漂亮")  # under 4: no sentence (522)
     drag(shown_, start, QPointF(end.x() + 4, end.y()))
-    assert shared.pinned, after_the_drag(windows, shown_)
+    assert not shared.pinned, after_the_drag(windows, shown_)
     assert not shown_.held.copy_is_cards(), after_the_drag(windows, shown_)
     somewhere = QWidget()
     ctrl_c(somewhere)
@@ -401,7 +879,7 @@ def test_a_drag_selects_each_character_on_its_own(
     assert held_text(shown_) == "游", (
         f"pressed on {pressed_on}; {after_the_drag(windows, shown_)}"
     )
-    assert shared.pinned and shared.model.word == "游"  # a phrase: looked up
+    assert not shared.pinned  # a drag only selects for copying
     for to, wanted in (("戏的", "游戏"), ("的画", "游戏的")):
         drag(shown_, start, on(shown_, to) + QPointF(2, 0))
         assert held_text(shown_) == wanted
@@ -435,7 +913,7 @@ def test_copy_is_what_was_highlighted_punctuation_and_all(
     shown_, shared = window(windows), card(windows)
     drag(shown_, on(shown_, "漂亮，"), on(shown_, "，") + QPointF(2, 0))
     assert held_text(shown_) == "漂亮，"
-    assert shared.model.word == "漂亮"
+    assert not shared.pinned
 
 
 def test_across_captions_it_starts_at_the_character_pressed_on(

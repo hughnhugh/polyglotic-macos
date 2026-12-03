@@ -107,9 +107,9 @@ def test_hover_tints_only_that_caption_and_shows_save_and_copy_without_layout_sh
     assert shown.line_save_button.isVisible()
     assert shown.line_copy_button.isVisible()
     assert shown.line_save_button.toolTip() == "Save caption"
-    assert shown.line_copy_button.toolTip() == "Copy caption"
+    assert shown.line_copy_button.toolTip() == "Copy"
     assert shown.line_save_button.accessibleName() == "Save caption"
-    assert shown.line_copy_button.accessibleName() == "Copy caption"
+    assert shown.line_copy_button.accessibleName() == "Copy"
     # Zero layout shift: canvas width and placed caption geometry stay identical.
     assert shown.canvas._width() == before_width
     assert [(ln.key, rect) for ln, _, rect in shown.canvas.placed] == before_placed
@@ -229,7 +229,7 @@ def test_line_copy_omits_heading_and_the_second_menu_item_keeps_it(
     assert headed != plain
 
 
-def test_save_button_saves_caption_to_study_and_shows_saved_toast(
+def test_hover_save_stores_the_whole_caption_in_saved(
     windows: CaptionWindows, qapp: QApplication
 ) -> None:
     shown = window(windows)
@@ -324,6 +324,7 @@ SAVED_BEFORE = 1000
 heavy learner's saving (a tester kept 69 in their first days)."""
 
 
+@pytest.mark.timing
 def test_a_save_click_is_within_a_clicks_budget_beside_many_saved_sentences(
     windows: CaptionWindows, qapp: QApplication
 ) -> None:
@@ -434,7 +435,7 @@ def test_the_same_words_twice_in_a_transcript_are_two_bookmarks(
     hide_toast()
 
 
-def test_bar_has_the_saved_sentences_destination(
+def test_saved_bar_button_requests_saved_sentences_on_the_words_page(
     windows: CaptionWindows,
 ) -> None:
     shown = window(windows)
@@ -444,7 +445,7 @@ def test_bar_has_the_saved_sentences_destination(
     shown.buttons["saved_sentences"].click()
 
     assert saved == [True]
-    assert shown.minimumWidth() <= shown.width()
+    assert shown.side_panel is None
 
 
 # -- Ctrl+C (selection and hovered caption, including over another app) ---------------

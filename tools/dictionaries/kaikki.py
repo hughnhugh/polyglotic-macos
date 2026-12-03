@@ -239,6 +239,8 @@ class WiktEntry:
     word: str
     pos: str
     meanings: tuple[str, ...]
+    display_form: str = ""
+    """Canonical spelling from this source object, when supplied by a caller."""
     reading: str = ""
     """How it's said, as the pack shows it: IPA ("/saˈbeɾ/"), or the
     language's own reading (`read_language`'s `reading`)."""
@@ -481,6 +483,7 @@ def read_language(
     objects: Iterable[dict[str, object]],
     reading: Callable[[Mapping[str, object]], str] = first_ipa,
     *,
+    display_form: Callable[[Mapping[str, object]], str] | None = None,
     spaced_words: bool = False,
     uses: Uses | None = None,
     derived: frozenset[str] = frozenset(),
@@ -488,7 +491,8 @@ def read_language(
     chain: bool = False,
 ) -> Language:
     """Entries and form relations from one language's objects (`lines`),
-    each entry's reading by `reading` (its first IPA unless said).
+    each entry's reading by `reading` (its first IPA unless said). A
+    `display_form` is copied from that same accepted source object.
     `spaced_words`: a headword or form with spaces in it is a word, not a
     phrase - Vietnamese writes every syllable apart ("học sinh").
     `derived`: tags of form-of senses that are a word of their own when
@@ -695,6 +699,7 @@ def read_language(
                 word,
                 pos,
                 tuple(own[:MAX_MEANINGS]),
+                display_form(obj) if display_form else "",
                 reading(obj),
                 frozenset(table),
                 standing=(

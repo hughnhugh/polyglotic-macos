@@ -11,19 +11,14 @@ from datetime import UTC, datetime
 from types import SimpleNamespace
 from typing import cast
 
-from PySide6.QtCore import QPoint, QPointF, QRect
-from PySide6.QtWidgets import QApplication, QMenu
+from PySide6.QtCore import QPoint, QRect
 from tests.ui_next import test_lookup_card as cards
-from tests.ui_next.test_copy_from_the_transcript import drag as transcript_drag
 from tests.ui_next.test_lookup_card import window
 from tests.ui_next.test_select_captions import (
     MEANT,
     SAID,
-    drag,
-    last_two,
-    point,
 )
-from tests.ui_next.test_transcript_lookup import both, find, listed
+from tests.ui_next.test_transcript_lookup import both
 
 from polyglotic_desktop.core.learning.sentences import SentenceLink, SentencePart
 from polyglotic_desktop.core.listening.captions import Clause, Language, WordLink
@@ -31,8 +26,7 @@ from polyglotic_desktop.core.listening.display import CaptionRow, LinkedWords
 from polyglotic_desktop.core.listening.history import Caption
 from polyglotic_desktop.core.listening.sources import SourceId
 from polyglotic_desktop.ui_next.caption_windows import CaptionWindows
-from polyglotic_desktop.ui_next.sentence_card import GAP, placed
-from polyglotic_desktop.ui_next.transcripts import Transcripts
+from polyglotic_desktop.ui_next.sentence_card import placed
 from polyglotic_desktop.ui_next.views.captions import Line
 from polyglotic_desktop.ui_next.views.sentences import (
     Selected,
@@ -145,126 +139,9 @@ def test_the_card_goes_at_the_mouse_or_above_it_and_stays_on_the_screen() -> Non
 # -- in a caption window ---------------------------------------------------------
 
 
-def test_a_drag_across_captions_offers_it_and_a_category_saves_it(
-    windows: CaptionWindows,
-) -> None:
-    shown_ = window(windows)
-    first, second = last_two(shown_)
-    end = point(shown_, second.key, SAID, 2)
-    drag(shown_, point(shown_, first.key, SAID, 0), end)
-    offered = shown_.sentence_card
-    assert offered is not None and offered.isVisible()
-    assert not offered.isActiveWindow()  # never takes the keyboard
-    # at the mouse, where the drag let go - not under the caption (522)
-    let_go = shown_.mapToGlobal(end.toPoint())
-    assert offered.geometry().adjusted(-GAP, -GAP, GAP, GAP).contains(let_go)
-    vocabulary = cards.tools(windows).vocabulary
-    assert vocabulary.sentences == []
-    tricky = next(b for b in offered.buttons if b.objectName().endswith("tricky"))
-    tricky.click()  # its click doesn't let go of the selection
-    (kept,) = vocabulary.sentences
-    assert kept.category_id == "tricky"
-    assert len(kept.parts) >= 2  # across two captions
-    assert kept.original.startswith(first.rows[0].text[:2])
-    assert offered.said.text() == "Saved to Tricky"
-    assert shown_.held.selection is not None
-    offered.hide()
-
-
-def test_a_single_word_or_a_double_click_offers_nothing(
-    windows: CaptionWindows,
-) -> None:
-    shown_ = window(windows)
-    _, second = last_two(shown_)
-    drag(shown_, point(shown_, second.key, SAID, 0), point(shown_, second.key, SAID, 1))
-    assert shown_.sentence_card is None or not shown_.sentence_card.isVisible()
-
-
-def test_more_than_a_word_in_one_clause_gets_the_card_alone(
-    windows: CaptionWindows,
-) -> None:
-    """A drag within a clause across more than a word: the sentence card,
-    and no lookup card over it (522: the user, 2026-11-18, "both modals
-    overlapping each other, can't see play sentence"). Three characters
-    or fewer still pin their lookup (test_lookup_card)."""
-    shown_, shared = window(windows), cards.card(windows)
-    _, start = cards.find(shown_, "画")
-    _, end = cards.find(shown_, "漂亮")
-    drag(shown_, start, QPointF(end.x() + 4, end.y()))  # 画面很漂: four
-    offered = shown_.sentence_card
-    assert offered is not None and offered.isVisible()
-    assert not shared.isVisible()
-    assert shown_.held.selection is not None  # held: a right-click copies it
-    offered.hide()
-
-
-def test_a_phrase_in_one_clause_is_looked_up_from_the_card(
-    windows: CaptionWindows,
-) -> None:
-    """The sentence card's "Look it up" (533): a set phrase of four
-    characters or more (一石二鳥) gets the sentence card, not a lookup
-    (522), so the card looks it up - and goes, the lookup card in its
-    place, never both at once."""
-    shown_, shared = window(windows), cards.card(windows)
-    _, start = cards.find(shown_, "画")
-    _, end = cards.find(shown_, "漂亮")
-    drag(shown_, start, QPointF(end.x() + 4, end.y()))  # 画面很漂: four
-    offered = shown_.sentence_card
-    assert offered is not None and offered.isVisible()
-    assert offered.look_up.isVisible() and offered.look_up.text() == "Look it up"
-    assert not shared.isVisible()
-    offered.look_up.click()
-    assert not offered.isVisible()
-    assert shared.isVisible() and shared.pinned
-    assert shared.model.word == "画面很漂"
-    assert shown_.held.selection is not None  # still held: a right-click copies it
-    shared.close_card()
-
-
-def test_a_selection_across_captions_has_no_look_it_up(
-    windows: CaptionWindows,
-) -> None:
-    """Across clauses or captions there's no one phrase to look up."""
-    shown_ = window(windows)
-    first, second = last_two(shown_)
-    drag(shown_, point(shown_, first.key, SAID, 0), point(shown_, second.key, SAID, 2))
-    offered = shown_.sentence_card
-    assert offered is not None and offered.isVisible()
-    assert not offered.look_up.isVisible()
-    offered.hide()
-
-
-def test_esc_lets_go_of_the_selection_and_the_card(windows: CaptionWindows) -> None:
-    shown_ = window(windows)
-    first, second = last_two(shown_)
-    drag(shown_, point(shown_, first.key, SAID, 0), point(shown_, second.key, SAID, 2))
-    assert shown_.sentence_card is not None and shown_.sentence_card.isVisible()
-    shown_.held.clear()  # what Esc and a click elsewhere do
-    QApplication.processEvents()
-    assert not shown_.sentence_card.isVisible()
-
-
-# -- in a transcript --------------------------------------------------------------
-
-
-def test_the_transcripts_menu_saves_what_is_selected(
-    both: tuple[CaptionWindows, Transcripts],
-) -> None:
-    shown_ = listed(both[1])
-    _, start = find(shown_, "电脑")
-    _, end = find(shown_, "游戏")
-    transcript_drag(shown_, start, end)
-    menu = shown_.menu_at(start.y())
-    assert menu is not None
-    into = cast(QMenu, menu.actions()[-1].menu())
-    assert into is not None and menu.actions()[-1].text() == "Save sentence to"
-    saved = next(a for a in into.actions() if a.text() == "Saved")
-    saved.trigger()
-    vocabulary = both[0].learner.vocabulary  # type: ignore[union-attr]
-    (kept,) = vocabulary.sentences
-    assert kept.category_id == "saved" and "电脑" in kept.original
-    assert kept.translation  # each line's translation came with it
-    menu.deleteLater()
+# Selection-card and transcript-selection saving were retired by project 1454.
+# Whole-caption saving is covered through the real hover action in
+# test_hover_copy_save.py.
 
 
 def test_a_saved_sentence_keeps_the_windows_marks(windows: CaptionWindows) -> None:

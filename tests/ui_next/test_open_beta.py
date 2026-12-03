@@ -1,6 +1,7 @@
 """Open-beta controls with in-memory account, price, code and checkout
 responses. The code typed here is made up: real ones live only on the server."""
 
+import json
 import os
 import subprocess
 import sys
@@ -17,7 +18,10 @@ from PySide6.QtGui import QDesktopServices
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QLabel
 from tests.fake_server import wait_until
+from tests.fakes import MemoryCredentialStore
+from tests.shell.test_shell_net import record_in_subprocess
 
+from polyglotic_desktop.connection import open_beta, tls
 from polyglotic_desktop.core.shared.open_beta import (
     Account,
     Allowance,
@@ -30,6 +34,7 @@ from polyglotic_desktop.core.shared.open_beta import (
     Subscription,
 )
 from polyglotic_desktop.core.shared.papers import CONTACT_EMAIL
+from polyglotic_desktop.ports.credentials import DeviceCredentials
 from polyglotic_desktop.ports.open_beta import AccountError, Region
 from polyglotic_desktop.ui.open_beta import (
     PIPL_CONSENT,
@@ -280,6 +285,20 @@ def test_email_sign_in_presents_invite_codes_as_the_alternative(
     assert dialog.invite.text() == "Use an invite code instead"
 
 
+def test_email_sign_in_step_is_only_part_of_first_run(qapp: QApplication) -> None:
+    args = (
+        lambda: Region("AU"),
+        lambda *_: "challenge",
+        lambda *_: ACCOUNT,
+        lambda _: None,
+    )
+    standalone = EmailSignIn(*args)
+    first_run = EmailSignIn(*args, first_run=True)
+
+    assert standalone.step.isHidden()
+    assert not first_run.step.isHidden()
+
+
 @pytest.mark.parametrize(
     ("country", "age", "shown"),
     [
@@ -371,6 +390,82 @@ def test_desktop_and_phone_share_the_selected_checkout(
     assert requests == [(PLUS[1], None)]
     assert opened == [url]
     assert "% of today" in page.current_plan.text()
+
+
+@pytest.mark.parametrize(
+    ("country", "currency", "tax_note", "price"),
+    [
+        ("NO", "USD", "Taxes may be added at checkout.", "US$99.00"),
+        ("DE", "USD", "Taxes may be added at checkout.", "US$99.00"),
+        ("AU", "AUD", "Includes GST.", "A$149.00"),
+    ],
+)
+def test_launch_catalogue_shows_the_servers_currency_and_tax_note(
+    qapp: QApplication,
+    monkeypatch: pytest.MonkeyPatch,
+    country: str,
+    currency: str,
+    tax_note: str,
+    price: str,
+) -> None:
+    """1364: exercise v0.1.16's decoded quote through the real Upgrade widget."""
+    device = DeviceCredentials(f"install-{country}", f"device-{country}")
+    wire = {
+        "prices": [
+            {
+                "plan": "plus",
+                "period": "year",
+                "currency": currency,
+                "amount": "99.00" if currency == "USD" else "149.00",
+                "renewal_amount": "119.00" if currency == "USD" else "179.00",
+                "renewal_at": "2027-12-01T00:00:00Z",
+            }
+        ],
+        "offer": None,
+        "tax_note": tax_note,
+    }
+
+    def send(*_: object, **__: object) -> object:
+        from tests.test_open_beta import Reply
+
+        return Reply(json.dumps(wire).encode())
+
+    monkeypatch.setattr(tls, "urlopen", send)
+    decoded = open_beta.Accounts(
+        "https://example.test", MemoryCredentialStore(device)
+    ).prices(device)
+    page = UpgradePage(billing())
+    page.set_account(ACCOUNT)
+    page.set_prices(decoded)
+
+    assert country not in page.tax_note.text()
+    assert page.tax_note.text() == tax_note
+    assert page.tax_note.isVisibleTo(page)
+    assert price in " ".join(label.text() for label in page.findChildren(QLabel))
+    renewal = "179.00" if currency == "AUD" else "119.00"
+    assert renewal in page.renewal.text()
+
+
+@pytest.mark.parametrize(
+    ("country", "country_name"), [("TR", "Türkiye"), ("CN", "China")]
+)
+def test_refresh_beta_shows_market_refusal_and_clears_quote(
+    tmp_path: Path,
+    country: str,
+    country_name: str,
+) -> None:
+    """1364: the production refresh delivers the refusal to the real widget."""
+    result = record_in_subprocess("upgrade_market_refusal", tmp_path / country)
+    refusal = result["notes"]["upgrade_refusal"]
+    words = refusal["message"]
+    assert words == "Polyglotic isn’t available for purchase in your region."
+    assert country not in words and country_name not in words
+    assert refusal == {
+        "message": words,
+        "choices": 0,
+        "renewal_visible": False,
+        "tax_visible": False,
+    }
 
 
 def test_money_keeps_the_servers_decimals_and_an_unmistakable_sign(

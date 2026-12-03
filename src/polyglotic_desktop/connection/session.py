@@ -1108,107 +1108,105 @@ class ListeningSession:
                 return
             self._last_heard = time.monotonic()
             message = self._decode(data)
-            if isinstance(message, protocol.CaptionUpdate):
-                if message.kind != "live":
-                    self.unanswered.answered(message.caption_id, message.replaces or ())
-                update = self._timed(listening.caption_update(message), message.trace)
-                is_respoken = getattr(self._listener, "respoken", None)
-                if is_respoken is not None and is_respoken(update.caption_id):
-                    update = replace(update, respoken=True)
-                if self._live_translation:
-                    translations.original(
-                        update, message.trace.seq if message.trace else None
-                    )
-                wpm = self._summary.caption_updated(update, time.perf_counter())
-                if wpm is not None:
-                    update = replace(update, pace_wpm=wpm)
-                self._notify(self._listener.caption_updated, update)
-                if update.kind is CaptionKind.FINISHED:
-                    pace_listener = getattr(self._listener, "speaking_pace", None)
-                    if pace_listener is not None:
-                        self._notify(
-                            pace_listener,
-                            self._summary.pace_by_source(time.perf_counter()),
-                        )
-            elif isinstance(message, protocol.LiveTranslation):
-                if self._live_translation and self._settings.live_translation:
-                    translated = translations.translated(message)
-                    if translated is not None:
-                        self._notify(self._listener.caption_updated, translated)
-            elif isinstance(message, protocol.Pace):
-                self._notify(self._listener.pace_changed, message.live_interval_min)
-            elif isinstance(message, protocol.Minutes):
-                self._notify(self._listener.minutes_changed, message.used, message.left)
-            elif isinstance(message, protocol.AllowanceUpdate):
-                self._notify(self._listener.allowance_changed, message)
-            elif isinstance(
-                message,
-                (
-                    protocol.AllowanceExhausted,
-                    protocol.RegistrationRequired,
-                    protocol.CrossBorderConsentRequired,
-                ),
-            ):
-                self._terminal = message
-                if isinstance(message, protocol.AllowanceExhausted):
-                    self._notify(self._listener.allowance_changed, message)
+            if self._dispatch(message, translations):
                 return
-            elif isinstance(message, protocol.Notice):
-                if message.code in ANNOUNCED_GOING_AWAY:
-                    self._going_away_told = True  # its close 1001 is the restart
-                self._notify(self._listener.notice, message.code)
-            elif isinstance(message, protocol.Plan):
-                self._notify(self._listener.plan_changed, message)
-            elif isinstance(message, protocol.Maintenance):
-                self._hold(self._told(message.window))
-            elif isinstance(message, protocol.LimitReached):  # then 4009
-                log.info("listening stops: %s", message.kind)
-                if message.plan is not None:
-                    self._notify(self._listener.plan_changed, message.plan)
-            elif isinstance(message, protocol.RecheckResult):
-                result = listening.recheck_result(message)
-                self._notify(self._listener.rechecked, result)
-            elif self._exchange is not None and isinstance(
-                message,
-                protocol.Received | protocol.LearningState | protocol.LearningDeleted,
-            ):
-                self._exchange.heard(message)
-                self._wake.set()  # answers, or what was held back, can go now
-            if isinstance(message, protocol.Error):
-                if message.caption_id is not None and self._answers_finished_speech(
-                    message.code, message.caption_id, message.kind
-                ):
-                    ended = self._ends_the_caption(message)
-                    self.unanswered.answered(message.caption_id)
-                    self._summary.failed(CaptionId(message.caption_id))
-                    self._speech_sent.pop((message.caption_id, "finished"), None)
-                    if ended:
-                        self._notify(
-                            self._listener.caption_dropped,
-                            CaptionId(message.caption_id),
-                        )
-                if message.caption_id is not None:
-                    caption_log.info(
-                        delays.line(
-                            "error",
-                            message.caption_id,
-                            code=message.code,
-                            kind=message.kind,
-                        )
-                    )
-                if message.code == "processing_failed":
-                    self._notify(self._listener.caption_failed)
-                if self._refuses_a_live_update(message):
-                    # one line a minute, not one per live update (decision 0097)
-                    self._live_update_held(self._held_back.refused(time.monotonic()))
-                else:
-                    log.warning(
-                        "the server: error %s (fatal: %s)",
-                        message.code,
-                        message.fatal,
-                    )
-                if self._exchange is not None:
-                    self._exchange.heard(message)
+
+    def _dispatch(
+        self,
+        message: protocol.Message | None,
+        translations: listening.LiveTranslations,
+    ) -> bool:
+        if isinstance(message, protocol.CaptionUpdate):
+            self._caption(message, translations)
+        elif isinstance(message, protocol.LiveTranslation):
+            if self._live_translation and self._settings.live_translation:
+                translated = translations.translated(message)
+                if translated is not None:
+                    self._notify(self._listener.caption_updated, translated)
+        elif isinstance(message, protocol.Pace):
+            self._notify(self._listener.pace_changed, message.live_interval_min)
+        elif isinstance(message, protocol.Minutes):
+            self._notify(self._listener.minutes_changed, message.used, message.left)
+        elif isinstance(message, protocol.AllowanceUpdate):
+            self._notify(self._listener.allowance_changed, message)
+        elif isinstance(message, protocol.Notice):
+            self._going_away_told |= message.code in ANNOUNCED_GOING_AWAY
+            self._notify(self._listener.notice, message.code)
+        elif isinstance(message, protocol.Plan):
+            self._notify(self._listener.plan_changed, message)
+        elif isinstance(message, protocol.Maintenance):
+            self._hold(self._told(message.window))
+        elif isinstance(message, protocol.LimitReached):
+            log.info("listening stops: %s", message.kind)
+            if message.plan is not None:
+                self._notify(self._listener.plan_changed, message.plan)
+        elif isinstance(message, protocol.RecheckResult):
+            self._notify(self._listener.rechecked, listening.recheck_result(message))
+        elif isinstance(message, protocol.Error):
+            self._server_error(message)
+        elif self._exchange is not None and isinstance(
+            message,
+            protocol.Received | protocol.LearningState | protocol.LearningDeleted,
+        ):
+            self._exchange.heard(message)
+            self._wake.set()
+        elif isinstance(
+            message,
+            protocol.AllowanceExhausted
+            | protocol.RegistrationRequired
+            | protocol.CrossBorderConsentRequired,
+        ):
+            self._terminal = message
+            if isinstance(message, protocol.AllowanceExhausted):
+                self._notify(self._listener.allowance_changed, message)
+            return True
+        return False
+
+    def _caption(
+        self, message: protocol.CaptionUpdate, translations: listening.LiveTranslations
+    ) -> None:
+        if message.kind != "live":
+            self.unanswered.answered(message.caption_id, message.replaces or ())
+        update = self._timed(listening.caption_update(message), message.trace)
+        is_respoken = getattr(self._listener, "respoken", None)
+        if is_respoken is not None and is_respoken(update.caption_id):
+            update = replace(update, respoken=True)
+        if self._live_translation:
+            translations.original(update, message.trace.seq if message.trace else None)
+        wpm = self._summary.caption_updated(update, time.perf_counter())
+        if wpm is not None:
+            update = replace(update, pace_wpm=wpm)
+        self._notify(self._listener.caption_updated, update)
+        if update.kind is CaptionKind.FINISHED:
+            pace_listener = getattr(self._listener, "speaking_pace", None)
+            if pace_listener is not None:
+                self._notify(
+                    pace_listener, self._summary.pace_by_source(time.perf_counter())
+                )
+
+    def _server_error(self, message: protocol.Error) -> None:
+        caption_id = message.caption_id
+        if caption_id is not None and self._answers_finished_speech(
+            message.code, caption_id, message.kind
+        ):
+            ended = self._ends_the_caption(message)
+            self.unanswered.answered(caption_id)
+            self._summary.failed(CaptionId(caption_id))
+            self._speech_sent.pop((caption_id, "finished"), None)
+            if ended:
+                self._notify(self._listener.caption_dropped, CaptionId(caption_id))
+        if caption_id is not None:
+            caption_log.info(
+                delays.line("error", caption_id, code=message.code, kind=message.kind)
+            )
+        if message.code == "processing_failed":
+            self._notify(self._listener.caption_failed)
+        if self._refuses_a_live_update(message):
+            self._live_update_held(self._held_back.refused(time.monotonic()))
+        else:
+            log.warning("the server: error %s (fatal: %s)", message.code, message.fatal)
+        if self._exchange is not None:
+            self._exchange.heard(message)
 
     def _ends_the_caption(self, message: protocol.Error) -> bool:
         """Whether an `error` naming a caption means its finished caption

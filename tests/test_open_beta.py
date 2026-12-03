@@ -155,7 +155,8 @@ def test_upgrade_displays_only_the_server_quote(
         return Reply(
             b'{"prices":[{"plan":"plus","period":"year","currency":"AUD",'
             b'"amount":"149.00","renewal_amount":"179.00",'
-            b'"renewal_at":"2027-11-22T00:00:00Z"}],"offer":null}'
+            b'"renewal_at":"2027-11-22T00:00:00Z"}],"offer":null,'
+            b'"tax_note":"Includes GST."}'
         )
 
     monkeypatch.setattr(tls, "urlopen", send)
@@ -169,5 +170,6 @@ def test_upgrade_displays_only_the_server_quote(
                 Money(Decimal("179.00"), "AUD"),
                 datetime(2027, 11, 22, tzinfo=UTC),
             ),
-        )
+        ),
+        tax_note="Includes GST.",
     )

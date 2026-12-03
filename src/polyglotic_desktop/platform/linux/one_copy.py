@@ -12,51 +12,23 @@
 """
 
 import logging
-import os
-import sys
 from pathlib import Path
 
 from polyglotic_desktop.platform.linux.system import runtime_folder
+from polyglotic_desktop.platform.posix_copy_lock import PosixFileLock
 
 log = logging.getLogger(__name__)
 
 
-class FileLock:
+class FileLock(PosixFileLock):
     """`CopyLock` as an exclusive `flock` on `<folder>/<name>.lock`."""
 
+    folder_mode = 0o700
+    platform_error = "flock is Linux's and macOS's"
+    log = log
+
     def __init__(self, name: str, folder: Path | None = None) -> None:
-        self.path = (folder or runtime_folder()) / f"{name}.lock"
-        self._fd: int | None = None
-
-    def take(self) -> bool:
-        if self._fd is not None:
-            return True
-        if sys.platform == "win32":
-            raise OSError("flock is Linux's and macOS's")
-        import fcntl
-
-        try:
-            self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-            fd = os.open(self.path, os.O_RDWR | os.O_CREAT, 0o600)
-        except OSError as e:  # Linux wouldn't say: this copy runs rather than none
-            log.warning("one copy: no lock file (%s), running regardless", e.strerror)
-            return True
-        try:
-            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            os.close(fd)  # never kept: another copy holds it
-            return False
-        except OSError as e:
-            os.close(fd)
-            log.warning("one copy: no lock (%s), running regardless", e.strerror)
-            return True
-        self._fd = fd
-        return True
-
-    def release(self) -> None:
-        if self._fd is not None:
-            os.close(self._fd)  # closing it lets the lock go
-            self._fd = None
+        super().__init__((folder or runtime_folder()) / f"{name}.lock")
 
 
 def let_to_front(_pid: int) -> None:

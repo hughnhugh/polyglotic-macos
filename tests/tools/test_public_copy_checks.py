@@ -8,8 +8,10 @@ A stand-in GitHub here; the real one was run by hand (981's report)."""
 import base64
 import io
 import json
+import os
 import re
 import subprocess
+import sys
 import urllib.error
 import zipfile
 import zlib
@@ -120,6 +122,108 @@ def test_a_long_file_with_known_tests_is_cut_by_its_tests(tmp_path: Path) -> Non
     kept_first = {f"tests/test_long.py::t{i}" for i in range(4)} - set(first)
     kept_second = {f"tests/test_long.py::t{i}" for i in range(4)} - set(second)
     assert kept_first.isdisjoint(kept_second)  # each test runs in one slice
+
+
+def _collected(root: Path, plan: checks.Plan) -> list[str]:
+    """Run every encoded pytest invocation as remote-test.yml does."""
+    found: list[str] = []
+    for machine in plan.shards:
+        for arguments in machine:
+            done = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "pytest",
+                    "--collect-only",
+                    "-q",
+                    *plan.common,
+                    *arguments,
+                ],
+                cwd=root,
+                env={**os.environ, "PYTHONPATH": str(checks.ROOT)},
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            assert done.returncode == 0, done.stdout + done.stderr
+            found += [line for line in done.stdout.splitlines() if "::" in line]
+    return found
+
+
+def test_ordinary_and_timing_plans_execute_as_one_disjoint_collection(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Mixed files, duplicate parameter IDs, unknown times, and an empty shard."""
+    (tmp_path / "pytest.ini").write_text("[pytest]\nmarkers = timing: wall clock\n")
+    tests = tmp_path / "tests"
+    tests.mkdir()
+    (tests / "test_a_mixed.py").write_text(
+        "import pytest\n"
+        "@pytest.mark.parametrize('value', ['same', 'other'])\n"
+        "def test_functional(value): assert value\n"
+        "@pytest.mark.timing\n"
+        "@pytest.mark.parametrize('value', ['same', 'other'])\n"
+        "def test_budget(value): assert value\n"
+    )
+    (tests / "test_b_duplicate.py").write_text(
+        "import pytest\n"
+        "@pytest.mark.parametrize('value', ['same', 'other'])\n"
+        "def test_functional(value): assert value\n"
+    )
+    # Large enough to occupy an ordinary shard by itself, while selecting no case.
+    (tests / "test_c_timing_only.py").write_text(
+        "import pytest\n@pytest.mark.timing\ndef test_only_budget(): assert True\n"
+        + "# pad\n" * 500
+    )
+    monkeypatch.setattr(checks, "SHARDS", 3)
+    monkeypatch.setattr(checks, "PROCESSES", 1)
+    plans = checks.test_plans(tmp_path, {}, {})  # unknown timing cache
+    ordinary = _collected(tmp_path, plans["tests"])
+    timing = _collected(tmp_path, plans["timing"])
+    full = subprocess.run(
+        [sys.executable, "-m", "pytest", "--collect-only", "-q", "tests"],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    all_ids = [line for line in full.stdout.splitlines() if "::" in line]
+    assert len(ordinary) == 4 and len(timing) == 3 and len(all_ids) == 7
+    assert set(ordinary).isdisjoint(timing)
+    assert sorted(ordinary + timing) == sorted(all_ids)
+    assert len(ordinary + timing) == len(set(ordinary + timing))  # none ran twice
+    assert plans["timing"].processes == checks.TIMING_PROCESSES == 1
+
+
+def test_an_entirely_empty_timing_plan_succeeds_but_errors_and_failures_do_not(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "pytest.ini").write_text("[pytest]\nmarkers = timing: wall clock\n")
+    tests = tmp_path / "tests"
+    tests.mkdir()
+    (tests / "test_plain.py").write_text("def test_plain(): assert True\n")
+    assert _collected(tmp_path, checks.test_plans(tmp_path, {}, {})["timing"]) == []
+    plugin = str(Path(checks.__file__).with_name("pytest_empty_ok.py"))
+    base = [
+        sys.executable,
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "tools.pytest_empty_ok",
+        "--empty-selection-ok",
+    ]
+    env = {**os.environ, "PYTHONPATH": str(Path(plugin).parents[1])}
+    (tests / "test_plain.py").write_text("def test_plain(): assert False\n")
+    assert (
+        subprocess.run([*base, "tests"], cwd=tmp_path, env=env, check=False).returncode
+        == 1
+    )
+    (tests / "test_broken.py").write_text("this is not python\n")
+    assert (
+        subprocess.run([*base, "tests"], cwd=tmp_path, env=env, check=False).returncode
+        == 2
+    )
 
 
 def test_the_static_checks_are_one_machines_commands() -> None:
@@ -359,6 +463,98 @@ def test_waiting_ends_when_every_run_has(monkeypatch: pytest.MonkeyPatch) -> Non
     slept: list[float] = []
     checks.wait(github, {"tests": 1, "static": 2}, slept.append)
     assert slept == [checks.POLL_S]
+
+
+def http_error(code: int) -> urllib.error.HTTPError:
+    return urllib.error.HTTPError(
+        "https://api.github.test/run", code, "error", Message(), None
+    )
+
+
+def test_wait_treats_two_404s_as_not_ready(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    good_jobs = {
+        "jobs": [
+            {},
+            {"name": "not-ready"},
+            {"status": "queued"},
+            {"name": "linux 0", "status": "completed", "conclusion": "success"},
+        ]
+    }
+    jobs_answers: list[Any] = [http_error(404), good_jobs, good_jobs]
+    run_answers: list[Any] = [http_error(404), {"status": "completed"}]
+
+    def jobs(path: str) -> Any:
+        answer = jobs_answers.pop(0)
+        if isinstance(answer, BaseException):
+            raise answer
+        return answer
+
+    def run(path: str) -> Any:
+        answer = run_answers.pop(0)
+        if isinstance(answer, BaseException):
+            raise answer
+        return answer
+
+    monkeypatch.setattr(checks.time, "monotonic", lambda: 0.0)
+    github = stand_in({
+        ("GET", f"/repos/{checks.PUBLIC}/actions/runs/1/jobs"): jobs,
+        ("GET", f"/repos/{checks.PUBLIC}/actions/runs/1"): run,
+    })  # fmt: skip
+    slept: list[float] = []
+    checks.wait(github, {"tests": 1}, slept.append)
+    assert slept == [checks.POLL_S, checks.POLL_S]
+    assert "tests / linux 0: success" in capsys.readouterr().out
+
+
+def test_wait_treats_a_non_object_jobs_answer_as_not_ready(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    answers: list[Any] = [
+        None,
+        {"jobs": [{"name": "linux 0", "status": "completed", "conclusion": "success"}]},
+    ]
+    monkeypatch.setattr(checks.time, "monotonic", lambda: 0.0)
+    github = stand_in({
+        ("GET", f"/repos/{checks.PUBLIC}/actions/runs/1/jobs"): lambda path: answers.pop(0),
+        ("GET", f"/repos/{checks.PUBLIC}/actions/runs/1"): {"status": "completed"},
+    })  # fmt: skip
+    checks.wait(github, {"tests": 1}, lambda seconds: None)
+    assert "tests / linux 0: success" in capsys.readouterr().out
+
+
+def test_wait_rejects_a_run_missing_past_the_limit(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    now = iter((0.0, 0.0, checks.MISSING_S + 1))
+    monkeypatch.setattr(checks.time, "monotonic", lambda: next(now))
+
+    def missing(path: str) -> Any:
+        raise http_error(404)
+
+    github = stand_in(
+        {
+            ("GET", f"/repos/{checks.PUBLIC}/actions/runs/7/jobs"): missing,
+        }
+    )
+    with pytest.raises(checks.CheckError, match="tests.*7"):
+        checks.wait(github, {"tests": 7}, lambda seconds: None)
+
+
+@pytest.mark.parametrize("code", [401, 403])
+def test_wait_does_not_hide_an_authentication_error(code: int) -> None:
+    def denied(path: str) -> Any:
+        raise http_error(code)
+
+    github = stand_in(
+        {
+            ("GET", f"/repos/{checks.PUBLIC}/actions/runs/1/jobs"): denied,
+        }
+    )
+    with pytest.raises(urllib.error.HTTPError) as raised:
+        checks.wait(github, {"tests": 1}, lambda seconds: None)
+    assert raised.value.code == code
 
 
 def test_clean_up_cancels_a_run_still_going_and_deletes_the_branches() -> None:

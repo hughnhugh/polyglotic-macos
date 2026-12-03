@@ -750,9 +750,6 @@ SETTINGS_MAP: tuple[SettingEntry, ...] = (
         "X5", ("caption_lab.unfinished",), ("lab.unfinished",), "settings:lab", "lab"
     ),
     SettingEntry(
-        "X6", ("caption_lab.loading",), ("lab.loading",), "settings:lab", "lab"
-    ),
-    SettingEntry(
         "X7", ("caption_lab.link_px",), ("lab.link_px",), "settings:lab", "tunable"
     ),
     SettingEntry(

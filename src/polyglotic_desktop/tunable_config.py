@@ -7,6 +7,7 @@ from pathlib import Path
 
 from polyglotic_desktop.adapters.tunables_file import read
 from polyglotic_desktop.core.listening import (
+    clip_limits,  # noqa: F401 - register local recording limits before loading overrides
     dictation_keys,  # noqa: F401 - register hotkey hold tunables before resolving overrides
     type_theirs,  # noqa: F401 - register speaker hold tunables on every OS
 )
@@ -18,7 +19,10 @@ from polyglotic_desktop.core.shared.tunables import (
     resolve,
 )
 from polyglotic_desktop.ui_next import fonts  # noqa: F401 - register script size scales before resolving overrides
-from polyglotic_desktop.ui_next.views import respeaking  # noqa: F401 - register its display dimensions before resolving overrides
+from polyglotic_desktop.ui_next.views import (
+    list_selection,  # noqa: F401 - register Words keyboard/undo tunables before resolving overrides
+    respeaking,  # noqa: F401 - register its display dimensions before resolving overrides
+)
 from polyglotic_desktop.ui_next.views.reading_rules import reading_rule
 
 

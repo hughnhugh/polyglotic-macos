@@ -379,6 +379,14 @@ BATCH = {
         it("uomo", "noun", sense("man")),
     ],
     "ar": [
+        # A form-only object is rejected by the reader and must not donate its
+        # canonical spelling to a later same-key entry.
+        ar(
+            "كتاب",
+            "noun",
+            {"glosses": ["plural of كاتب"], "form_of": [{"word": "كاتب"}]},
+            forms=forms(("كَاتِب", "canonical")),
+        ),
         ar(
             "كتاب",
             "noun",
@@ -390,6 +398,13 @@ BATCH = {
                 ("الْكِتَابُ", "definite nominative"),
             ),
         ),
+        ar(
+            "كتاب",
+            "noun",
+            sense("school for learning the Quran"),
+            forms=forms(("كُتَّاب", "canonical")),
+        ),
+        ar("كتاب", "noun", sense("written document")),
         ar("أرض", "noun", sense("earth"), forms=forms(("الْأَرْض", "definite"))),
         # the planet's name, spelled as "the earth"
         ar("الأرض", "name", sense("Earth (the planet)")),
@@ -587,6 +602,12 @@ def alt(gloss: str, target: str) -> dict[str, object]:
 ARABIC_DIALECTS_FIXTURE: dict[str, list[str]] = {
     "arz": [
         in_("arz")("كتاب", "noun", sense("book")),  # duplicates MSA: dropped
+        in_("arz")(
+            "عايز",
+            "adj",
+            sense("wanting"),
+            forms=forms(("عَايِز", "canonical")),
+        ),
         in_("arz")("مش", "particle", sense("not")),
         in_("arz")("عشان", "prep", sense("for, because of")),
         in_("arz")("ده", "det", sense("this, that")),
@@ -1294,14 +1315,17 @@ def test_arabic_is_found_without_vowel_marks_or_the_small_words_on_it(
     file = SqliteDictionary(built / "wiktar.sqlite")
     arabic = BasicDictionary(file, SpacedSplit("ar"), "ar")
     found = headwords(arabic, "الكتاب والكتب بكتابه وزير الأرض")
+    books = ["كتاب", "كتاب", "كتاب"]
     assert found == {
-        "الكتاب": ["كتاب"],
-        "والكتب": ["كتاب"],
-        "بكتابه": ["كتاب"],
+        "الكتاب": books,
+        "والكتب": books,
+        "بكتابه": books,
         "وزير": ["وزير"],
         "الأرض": ["أرض"],
     }
-    assert [r.reading for r in file.records("كتاب")] == ["kitāb"]
+    book_records = file.records("كتاب")
+    assert [r.traditional for r in book_records] == ["كِتَاب", "كُتَّاب", ""]
+    assert [r.reading for r in book_records] == ["kitāb", "", ""]
     assert not file.records("الأرض")  # the name: no rank, so not kept
 
 
@@ -1324,10 +1348,13 @@ def test_arabic_dialects_merge_with_msa_first_and_attribution(built: Path) -> No
             ("ary", "cat"),
         ]
         # Exact MSA duplicate ("كتاب" = book in arz) is not duplicated
-        assert len(arabic.lookup("كتاب")) == 1
+        assert len(arabic.lookup("كتاب")) == 3
         assert arabic.lookup("كتاب")[0].senses[0].dialect == ""
         # Dialect-only words are found and labelled (including unranked Gulf/Maghrebi)
         assert arabic.lookup("عشان")[0].senses[0].dialect == "arz"
+        wanting = arabic.lookup("عايز")[0]
+        assert wanting.traditional == "عَايِز"
+        assert wanting.senses[0].dialect == "arz"
         assert arabic.lookup("دا")[0].headword == "ده"
         assert arabic.lookup("دا")[0].senses[0].dialect == "arz"
         # ajp + apc deduplicate identical Levantine gloss

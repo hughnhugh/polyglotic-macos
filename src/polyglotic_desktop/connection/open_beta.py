@@ -180,6 +180,7 @@ class _CodeOffer(protocol.Message):
 class _Prices(protocol.Message):
     prices: list[_Price]
     offer: _CodeOffer | None = None
+    tax_note: Nonempty | None = None
 
     def price_list(self) -> PriceList:
         return PriceList(
@@ -187,6 +188,7 @@ class _Prices(protocol.Message):
             CodeOffer(self.offer.kind, self.offer.percent_off)
             if self.offer is not None
             else None,
+            self.tax_note,
         )
 
 

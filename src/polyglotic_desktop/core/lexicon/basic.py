@@ -39,10 +39,9 @@ ranks (a pack has no levels: the line is a number of words, DECISIONS
 """
 
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import replace
+from typing import cast
 
 from polyglotic_desktop.core.lexicon import compounds, furigana
-from polyglotic_desktop.core.lexicon.english import entry_from_record as english_entry
 from polyglotic_desktop.core.lexicon.entries import (
     DictionaryEntry,
     explained,
@@ -54,6 +53,7 @@ from polyglotic_desktop.ports.dictionary import (
     EntryRecord,
     MeaningsFile,
 )
+from polyglotic_desktop.ports.word_classes import WordClass
 from polyglotic_desktop.ports.word_split import SplitWord, WordSplit
 
 NAME = "(name) "
@@ -64,6 +64,15 @@ closed compound: "schreienden" isn't schreien + den (polyglotic-hq 390)."""
 PARTS_KEPT = 2048
 """How many words' parts a dictionary keeps worked out (`parts`)."""
 
+_JAPANESE_GRAMMAR_CLASS = {
+    **dict.fromkeys(
+        ("て", "は", "が", "を", "に", "で", "の", "と"), WordClass.PARTICLE
+    ),
+    **dict.fromkeys(("た", "ます"), WordClass.VERB),
+}
+"""The grammatical class of the ten most frequent ambiguous grammar words.
+JMdict's own sense labels select the entry; no entry ID or gloss is fixed."""
+
 
 def entry_from_record(record: EntryRecord) -> DictionaryEntry:
     """A pack's entry. A name is what the pack says is one - every meaning
@@ -71,14 +80,28 @@ def entry_from_record(record: EntryRecord) -> DictionaryEntry:
     German writes every noun with a capital, and its nouns had all been
     names, never pointed out as new nor counted as heard (polyglotic-hq
     380). No spoken ranks: those are English's and Mandarin's (491)."""
-    return replace(
-        english_entry(record),
-        is_name=bool(record.meanings)
-        and all(m.startswith(NAME) for m in record.meanings),
+    meanings = record.meanings
+    is_name = (
+        bool(meanings)
+        and meanings[0].startswith(NAME)
+        and (len(meanings) == 1 or all(m.startswith(NAME) for m in meanings))
+    )
+    return DictionaryEntry(
+        entry_id=EntryId(record.entry_id),
+        headword=record.headword,
+        traditional=record.traditional,
+        reading=record.reading,
+        meanings=meanings,
+        frequency_rank=record.frequency_rank,
+        levels=record.levels,
+        is_name=is_name,
         spoken_rank=None,
         is_filler=False,
         spells_a_number=False,
         names_capitalised=False,  # German capitalises its nouns
+        sense_classes=record.sense_classes,
+        sense_prefixes=record.sense_prefixes,
+        sense_dialects=record.sense_dialects,
     )
 
 
@@ -91,8 +114,19 @@ class BasicDictionary:
         self._file = file
         self._split = split
         self.language = language
+        self._generation = 0
         self._parts: dict[str, list[compounds.Part]] = {}
         self._meanings: MeaningsFile | None = None
+
+    @property
+    def generation(self) -> int:
+        return self._generation
+
+    def prepare(self) -> None:
+        """Read the pack's word split data, when its adapter supports warming."""
+        prepare = getattr(self._split, "prepare", None)
+        if prepare is not None:
+            prepare()
 
     def explain_in(self, meanings: MeaningsFile | None) -> None:
         """Entries are shown with `meanings`' meanings from now on, where it
@@ -100,7 +134,8 @@ class BasicDictionary:
         self._meanings = meanings
 
     def _entry(self, record: EntryRecord) -> DictionaryEntry:
-        return explained(entry_from_record(record), self._meanings)
+        entry = entry_from_record(record)
+        return entry if self._meanings is None else explained(entry, self._meanings)
 
     @property
     def ready(self) -> bool:
@@ -159,15 +194,66 @@ class BasicDictionary:
         """The entries for `word` (a word or phrase as the learner picked
         it), best first. A single word is split first, for the dictionary
         form its analyser finds."""
-        split = self._split.words(word)
-        if len(split) == 1 and (split[0].start, split[0].end) == (0, len(word)):
-            return self.lookup_split(word, split[0])
-        return self.lookup_split(word, SplitWord(0, len(word)))
+        if getattr(self._split, "single_word_lemmas", True):
+            split = self._split.words(word)
+            if len(split) == 1 and (split[0].start, split[0].end) == (0, len(word)):
+                return self.lookup_split(word, split[0])
+            return self.lookup_split(word, SplitWord(0, len(word)))
+        entries = self.lookup_split(word, SplitWord(0, len(word)))
+        if not entries and getattr(self._split, "single_word_guesses", True):
+            split = self._split.words(word)
+            if (
+                len(split) == 1
+                and (split[0].start, split[0].end) == (0, len(word))
+                and split[0].guesses
+            ):
+                return self._lookup_guesses(word.replace("’", "'"), split[0].guesses)
+        return entries
 
     def lookup_split(self, word: str, split: SplitWord) -> list[DictionaryEntry]:
         """The entries for `word` as the word split saw it in its line
         (see the module's order), best first."""
         return self._lookup_split(word, split)
+
+    def _finish_lookup(
+        self, word: str, found: dict[str, DictionaryEntry]
+    ) -> list[DictionaryEntry]:
+        entries = list(found.values())
+        wanted = _JAPANESE_GRAMMAR_CLASS.get(word) if self.language == "ja" else None
+        if wanted is not None:
+            entries.sort(
+                key=lambda candidate: (
+                    not any(
+                        labels is not None and wanted in labels
+                        for labels in candidate.sense_classes
+                    )
+                )
+            )
+        return entries
+
+    def _lookup_guesses(
+        self, word: str, guesses: Sequence[str]
+    ) -> list[DictionaryEntry]:
+        found: dict[str, DictionaryEntry] = {}
+
+        def add(records: Sequence[EntryRecord]) -> None:
+            for record in records:
+                if record.entry_id not in found:
+                    found[record.entry_id] = self._entry(record)
+
+        for guess in guesses:
+            lower = guess.lower()
+            forms = (guess,) if lower == guess else (guess, lower)
+            for form in forms:
+                if found:
+                    break
+                inflected_from = self._file.lemma(form)
+                if inflected_from:
+                    add(self._file.records(inflected_from))
+                add(self._file.records(form))
+            if found:
+                break
+        return self._finish_lookup(word, found)
 
     def _lookup_split(
         self, word: str, split: SplitWord, *, for_classes: bool = False
@@ -183,22 +269,18 @@ class BasicDictionary:
 
         for lemma in split.lemmas:
             add(self._file.records(lemma))
-        for form in dict.fromkeys((word, word.lower())):
+        lower = word.lower()
+        forms = (word,) if lower == word else (word, lower)
+        for form in forms:
             inflected_from = self._file.lemma(form)
             if inflected_from:
                 add(self._file.records(inflected_from))
             add(self._file.records(form))
             if found and not for_classes:
                 break
-        for guess in () if for_classes else split.guesses:
-            for form in dict.fromkeys((guess, guess.lower())):
-                if found:
-                    break
-                inflected_from = self._file.lemma(form)
-                if inflected_from:
-                    add(self._file.records(inflected_from))
-                add(self._file.records(form))
-        return list(found.values())
+        if not found and not for_classes and split.guesses:
+            return self._lookup_guesses(word, split.guesses)
+        return self._finish_lookup(word, found)
 
     def parts(self, word: str) -> list[compounds.Part]:
         """The words `word` is made of, if the pack hasn't got it whole and
@@ -248,13 +330,24 @@ class BasicDictionary:
     def words_in(self, text: str, scheme_id: str) -> list[WordInLine]:
         """The words in `text` the pack has, each with the entry it counts
         for and the facts Learning needs - as `EnglishDictionary.words_in`."""
+        return self.words_for_split(text, scheme_id, self.split(text))
+
+    def words_for_split(
+        self, text: str, scheme_id: str, split: Sequence[object]
+    ) -> list[WordInLine]:
+        """Entry facts for an already worked-out split of ``text``."""
         out = []
-        for split in self._split.words(text):
-            word = text[split.start : split.end]
-            entries = self.lookup_split(word, split)
+        for part in split:
+            word_split = cast(SplitWord, part)
+            word = text[word_split.start : word_split.end]
+            entries = self.lookup_split(word, word_split)
             if entries:
                 out.append(
-                    WordInLine(split.start, split.end, entries[0].facts(scheme_id))
+                    WordInLine(
+                        word_split.start,
+                        word_split.end,
+                        entries[0].facts(scheme_id),
+                    )
                 )
                 continue
             for part in self.parts(word):
@@ -262,8 +355,8 @@ class BasicDictionary:
                 if found:
                     out.append(
                         WordInLine(
-                            split.start + part.start,
-                            split.start + part.end,
+                            word_split.start + part.start,
+                            word_split.start + part.end,
                             found[0].facts(scheme_id),
                         )
                     )
@@ -360,6 +453,9 @@ class _NoFile:
 
 
 class _NoSplit:
+    single_word_lemmas = False
+    single_word_guesses = False
+
     def words(self, text: str) -> Sequence[SplitWord]:
         return ()
 

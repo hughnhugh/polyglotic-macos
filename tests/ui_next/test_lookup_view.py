@@ -3,6 +3,7 @@ hover and pinned, its parts and Back, the not-in-the-dictionary cards,
 "Chinese for it", the Learning commands, and where the card goes. Plain
 Python: the sample dictionary and a learner in memory, no Qt."""
 
+import json
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field, replace
 
@@ -10,6 +11,7 @@ from tests.learning.fakes import Clock, MemoryLearningStore
 from tests.lexicon.sample import FakeDictionaryFile, chinese_sample, english_sample
 from tests.lexicon.test_basic import SPANISH, FakeSplit
 from tests.lexicon.test_compounds import GERMAN
+from tools.dictionaries import kaikki, packs
 
 from polyglotic_desktop.core.learning.knowledge import Knowledge
 from polyglotic_desktop.core.learning.languages import LearningLanguages, learned_code
@@ -376,6 +378,44 @@ def test_a_word_in_a_spanish_row_is_looked_up_in_the_spanish_pack() -> None:
     assert card.base == "saber"  # the form's lemma (the fake has no IPA)
     assert [r.reading for r in card.readings] == [""]  # base names it
     assert card.readings[0].senses == ("to know",)
+
+
+def test_an_arabic_pack_shows_the_canonical_vowelled_form() -> None:
+    source = {
+        "word": "كتاب",
+        "pos": "noun",
+        "senses": [{"glosses": ["book"]}],
+        "forms": [
+            {"form": "كِتَاب", "tags": ["canonical"]},
+            {"form": "kitāb", "tags": ["romanization"]},
+        ],
+    }
+    words = kaikki.read_language(
+        [json.loads(json.dumps(source, ensure_ascii=False))],
+        packs.ARABIC.reading,
+        display_form=packs.ARABIC.display_form,
+    )
+    draft = packs.draft_of(words)
+    record = packs.entry_record(draft.entries[0], "wiktar:book", 1)
+    file = FakeDictionaryFile([record], {"كتاب": [record.entry_id]})
+    tools = learner()
+    tools.basic["ar"] = BasicDictionary(file, FakeSplit(), "ar")
+    model = Lookup(tools)
+    model.show("كتاب", LookupContext("هذا كتاب."), pinned=True, language="ar")
+    assert model.card().readings[0].reading == "كِتَاب  kitāb"
+
+
+def test_an_open_card_uses_a_pack_added_after_its_first_lookup() -> None:
+    tools = learner()
+    model = Lookup(tools)
+    model.show("casa", LookupContext("Mi casa."), pinned=False, language="es")
+    assert model.card().shows is Shows.NO_DICTIONARY
+
+    tools.basic["es"] = BasicDictionary(SPANISH, FakeSplit(), "es")
+
+    assert not model.uses_dictionary("de")
+    assert model.uses_dictionary("es")
+    assert model.card().shows is Shows.ENTRY
 
 
 def test_a_basic_dictionarys_word_is_read_only_and_kept_out_of_learning() -> None:

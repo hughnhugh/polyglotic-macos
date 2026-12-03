@@ -406,6 +406,10 @@ class UpgradePage(Page):
         self.code_offer.setTextFormat(Qt.TextFormat.PlainText)
         self.code_offer.hide()
         self.content.addWidget(self.code_offer)
+        self.tax_note = label("", "Dim", wrap=True)
+        self.tax_note.setTextFormat(Qt.TextFormat.PlainText)
+        self.tax_note.hide()
+        self.content.addWidget(self.tax_note)
         self.choices = QGridLayout()
         self.choices.setSpacing(OFFER_GAP)
         self.content.addLayout(self.choices)
@@ -593,6 +597,7 @@ class UpgradePage(Page):
         self.code.clear()
         self.code_message.hide()
         self._show(())
+        self._show_tax_note(None)
         self._show_code_offer()
 
     def set_prices(self, prices: PriceList) -> None:
@@ -602,6 +607,11 @@ class UpgradePage(Page):
         if self._code is None:
             self._show(prices.offers)
             self._show_code_offer()
+            self._show_tax_note(prices.tax_note)
+
+    def _show_tax_note(self, note: str | None) -> None:
+        self.tax_note.setText(note or "")
+        self.tax_note.setVisible(bool(note))
 
     def _show(self, offers: tuple[Offer, ...]) -> None:
         valid = tuple(
@@ -791,6 +801,7 @@ class UpgradePage(Page):
                 self.code.clear()
                 self.code_message.hide()
                 self._show(result.offers)
+                self._show_tax_note(result.tax_note)
             self._show_code_offer()
 
         self._paying = True
@@ -804,6 +815,7 @@ class UpgradePage(Page):
             return
         self._code = None
         self._show(self._prices.offers)
+        self._show_tax_note(self._prices.tax_note)
         self._show_code_offer()
 
     # -- paying, and a plan change's review --------------------------------------------

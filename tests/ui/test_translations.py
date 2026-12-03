@@ -61,7 +61,9 @@ def test_public_copy_avoids_call_and_old_usage_examples() -> None:
     messages = [
         m for m in extract.read().messages if any(x in m.source for x in changed)
     ]
-    assert len(messages) == 16
+    # 13: Help's "Captioning other people" entry is gone (RULES #34, #60), and
+    # the 0.1.16 stack removed one more (the combined release, 2026-11-30)
+    assert len(messages) == 13
     call_words = {
         "cs": r"hovor",
         "de": r"anruf",
@@ -137,6 +139,20 @@ def test_r1_refactors_keep_the_translation_lookup_contract() -> None:
         "translation lookups changed (if meant: python -m tools.i18n snapshot)\n"
         + "\n".join(changed)
     )
+
+
+def test_saved_help_is_finished_in_every_non_english_catalog() -> None:
+    """Both active Saved-help lookups have reviewed localized text."""
+    source = "Save a caption to keep it here"
+    for language in i18n.LANGUAGES:
+        if language == "en":
+            continue
+        catalog = ts.read(i18n.ts_path(language))
+        for context in ("SavedSentences", "SidePanel"):
+            translation = catalog.translations[(context, source, "")]
+            assert translation.done, (language, context, "unfinished")
+            assert not translation.empty, (language, context, "empty")
+            assert translation.forms != (source,), (language, context, "English")
 
 
 def test_every_offered_language_has_its_files() -> None:
