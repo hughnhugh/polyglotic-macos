@@ -123,6 +123,24 @@ def said(window: CaptionWindow) -> list[str]:
     ]
 
 
+def uncovered(windows: CaptionWindows, *, step: float = 0.1) -> CaptionWindow:
+    """The stack at rest with its top-edge fades run out, painted, and no
+    card-room check made. A card the stack leaves cut by the window's top
+    starts fading out on the first frame drawn at rest (`_cover`), so that
+    frame still shows it at full ink and the next one doesn't; a Mac's
+    fonts make the cards tall enough to leave one there (polyglotic-hq 2250)."""
+    clock = windows.word_clock
+    assert isinstance(clock, Clock)
+    window = windows.windows["app"]
+    for _ in range(50):
+        if not window.canvas.covering():
+            break
+        clock.now += step
+        window.grab()
+    assert not window.canvas.covering()
+    return window
+
+
 def tops(window: CaptionWindow) -> dict[str, float]:
     """Where each card drawn flat has its top."""
     return {line.caption_id: rect.top() for line, _, rect in window.canvas.placed}
@@ -1106,7 +1124,7 @@ def test_a_translation_lands_only_while_the_stack_is_at_rest(
     assert not any(row.kind is RowKind.TRANSLATION for row in newest.rows)
     assert window.deck is not None and window.deck.pending()
     rest(windows)
-    before = tops(window)
+    before = tops(uncovered(windows))
     window.check_card_room()  # at rest: it lands, in the room kept for it
     newest = window.view.lines[-1]
     assert any(row.kind is RowKind.TRANSLATION for row in newest.rows)
