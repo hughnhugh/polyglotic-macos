@@ -971,6 +971,11 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Copy with translation</source>
+        <translation type="unfinished">翻訳付きでコピー</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
         <source>Copy with time and language</source>
         <translation type="unfinished">時刻と言語を含めてコピー</translation>
     </message>
@@ -3502,13 +3507,13 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>Only speech leaves this PC. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this PC until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share). The privacy notice has the rest.</source>
-        <translation type="unfinished">このPCから送信されるのは音声だけです。サーバーが音声を字幕と翻訳に変換し、それらも音声も保存しません。書き起こしは、保存しない限り、終了するまでこのPCに残ります。保存するのは、アカウント、利用時間、各セッションの記録（発言内容は含みません）、調べた・保存した・マークした単語です。利用統計と単語数は、オンにした場合だけ共有されます（アカウント &gt; 共有する内容を選ぶ）。詳しくはプライバシー通知をご覧ください。</translation>
+        <source>Only speech leaves this PC. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this PC until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. You choose what&apos;s shared in Account &gt; Choose shared data. The privacy notice has the rest.</source>
+        <translation type="unfinished">このPCから送信されるのは音声だけです。サーバーが音声を字幕と翻訳に変換し、それらも音声も保存しません。書き起こしは、保存しない限り、終了するまでこのPCに残ります。保存するのは、アカウント、利用時間、各セッションの記録（発言内容は含みません）、調べた・保存した・マークした単語です。共有する内容は アカウント &gt; 共有するデータを選ぶ で選べます。詳しくはプライバシー通知をご覧ください。</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>Only speech leaves this Mac. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this Mac until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share). The privacy notice has the rest.</source>
-        <translation type="unfinished">このMacから送信されるのは音声だけです。サーバーが音声を字幕と翻訳に変換し、それらも音声も保存しません。書き起こしは、保存しない限り、終了するまでこのMacに残ります。保存するのは、アカウント、利用時間、各セッションの記録（発言内容は含みません）、調べた・保存した・マークした単語です。利用統計と単語数は、オンにした場合だけ共有されます（アカウント &gt; 共有する内容を選ぶ）。詳しくはプライバシー通知をご覧ください。</translation>
+        <source>Only speech leaves this Mac. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this Mac until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. You choose what&apos;s shared in Account &gt; Choose shared data. The privacy notice has the rest.</source>
+        <translation type="unfinished">このMacから送信されるのは音声だけです。サーバーが音声を字幕と翻訳に変換し、それらも音声も保存しません。書き起こしは、保存しない限り、終了するまでこのMacに残ります。保存するのは、アカウント、利用時間、各セッションの記録（発言内容は含みません）、調べた・保存した・マークした単語です。共有する内容は アカウント &gt; 共有するデータを選ぶ で選べます。詳しくはプライバシー通知をご覧ください。</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
@@ -7134,8 +7139,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
-        <source>Learning {language} too?</source>
-        <translation>{language} も学びますか？</translation>
+        <source>Learning {language}?</source>
+        <translation type="unfinished">{language} を学びますか？</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
@@ -7524,6 +7529,26 @@
         <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
         <source>Use a permanent email address.</source>
         <translation>使い捨てでないメールアドレスを使ってください。</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
+        <source>Email sign-in is temporarily unavailable. Try again after {time}, or use an invite code.</source>
+        <translation type="unfinished">メールでのサインインは一時的に利用できません。{time}以降にもう一度お試しいただくか、招待コードを使用してください。</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
+        <source>Email sign-in is temporarily unavailable. Try again later, or use an invite code.</source>
+        <translation type="unfinished">メールでのサインインは一時的に利用できません。後でもう一度お試しいただくか、招待コードを使用してください。</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
+        <source>Email sign-in isn’t available in your region yet. Use an invite code instead.</source>
+        <translation type="unfinished">お住まいの地域では、メールでのサインインをまだ利用できません。代わりに招待コードを使用してください。</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
+        <source>The request timed out. Check your connection and try again.</source>
+        <translation type="unfinished">リクエストがタイムアウトしました。接続を確認して、もう一度お試しください。</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
@@ -9404,6 +9429,31 @@
 </context>
 <context>
     <name>SavedSentences</name>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentence_row.py"/>
+        <source>Play</source>
+        <translation type="unfinished">再生</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentence_row.py"/>
+        <source>Play saved sentence aloud</source>
+        <translation type="unfinished">保存した文を読み上げる</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentence_row.py"/>
+        <source>Move to…</source>
+        <translation>移動先…</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentence_row.py"/>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentence_row.py"/>
+        <source>As heard: {sentence}</source>
+        <translation type="unfinished">聞こえたとおり：{sentence}</translation>
+    </message>
     <message numerus="yes">
         <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
         <source>{found} of %Ln saved sentence(s)</source>
@@ -9417,31 +9467,6 @@
         <translation>
             <numerusform>保存した文 %Ln 件</numerusform>
         </translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
-        <source>Play</source>
-        <translation type="unfinished">再生</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
-        <source>Play saved sentence aloud</source>
-        <translation type="unfinished">保存した文を読み上げる</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
-        <source>Move to…</source>
-        <translation>移動先…</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
-        <source>Remove</source>
-        <translation>削除</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
-        <source>As heard: {sentence}</source>
-        <translation type="unfinished">聞こえたとおり：{sentence}</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
@@ -10417,6 +10442,11 @@
 <context>
     <name>SidePanel</name>
     <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Open in Polyglotic</source>
+        <translation type="unfinished">Polygloticで開く</translation>
+    </message>
+    <message>
         <location filename="../src/polyglotic_desktop/ui_next/panel/side_panel.py"/>
         <source>This session</source>
         <translation type="unfinished">このセッション</translation>
@@ -10425,11 +10455,6 @@
         <location filename="../src/polyglotic_desktop/ui_next/panel/side_panel.py"/>
         <source>Close panel</source>
         <translation type="unfinished">パネルを閉じる</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/panel/side_panel.py"/>
-        <source>Open in Polyglotic</source>
-        <translation type="unfinished">Polygloticで開く</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/panel/side_panel.py"/>
@@ -11060,36 +11085,6 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>Monthly</source>
-        <translation>月額</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>Yearly</source>
-        <translation>年額</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>1-month pass</source>
-        <translation>1か月パス</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>3-month pass</source>
-        <translation>3か月パス</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>6-month pass</source>
-        <translation>6か月パス</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>12-month pass</source>
-        <translation>12か月パス</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>{plan}, {cadence}.</source>
         <translation>{plan}（{cadence}）</translation>
     </message>
@@ -11135,16 +11130,6 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>monthly</source>
-        <translation>月払い</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>yearly</source>
-        <translation>年払い</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Switches to {plan}, {cadence}, on {date}.</source>
         <translation>{date}に{plan}（{cadence}）に切り替わります。</translation>
     </message>
@@ -11152,16 +11137,6 @@
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Next payment: {amount} on {date}</source>
         <translation>次回のお支払い：{date} に {amount}</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>{price} a month</source>
-        <translation>月額{price}</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>{price} a year</source>
-        <translation>年額{price}</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
@@ -11187,16 +11162,6 @@
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Renews at {price} on {date}. Cancel any time.</source>
         <translation>{date} に {price} で更新されます。いつでも解約できます。</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>{price} for the first year</source>
-        <translation>初年度 {price}</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>{price} for the first month</source>
-        <translation>初月 {price}</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
@@ -11360,6 +11325,12 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
+        <source>A daily free allowance: about 20 minutes of listening.*
+*Available while capacity allows. The amount can vary and may be less at busy times.</source>
+        <translation type="unfinished">1日あたりの無料利用枠：リスニング約20分。* *容量に余裕がある場合に利用できます。利用可能時間は変動し、混雑時には短くなることがあります。</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Done. Your plan is updating.</source>
         <translation>完了しました。プランを更新しています。</translation>
     </message>
@@ -11437,6 +11408,114 @@
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Scan the QR code to pay on your phone.</source>
         <translation>スマートフォンで QR コードを読み取ってお支払いください。</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>Monthly</source>
+        <translation>月額</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>Every {months} months</source>
+        <comment>three-month term</comment>
+        <translation type="unfinished">{months}か月ごと</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>Every {months} months</source>
+        <comment>six-month term</comment>
+        <translation type="unfinished">{months}か月ごと</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>Yearly</source>
+        <translation>年額</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>1-month pass</source>
+        <translation>1か月パス</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>3-month pass</source>
+        <translation>3か月パス</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>6-month pass</source>
+        <translation>6か月パス</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>12-month pass</source>
+        <translation>12か月パス</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>monthly</source>
+        <translation>月払い</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>every {months} months</source>
+        <comment>three-month term</comment>
+        <translation type="unfinished">{months}か月ごと</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>every {months} months</source>
+        <comment>six-month term</comment>
+        <translation type="unfinished">{months}か月ごと</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>yearly</source>
+        <translation>年払い</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} a month</source>
+        <translation>月額{price}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} every {months} months</source>
+        <comment>three-month term</comment>
+        <translation type="unfinished">{months}か月ごとに{price}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} every {months} months</source>
+        <comment>six-month term</comment>
+        <translation type="unfinished">{months}か月ごとに{price}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} a year</source>
+        <translation>年額{price}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} for the first month</source>
+        <translation>初月 {price}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} for the first {months} months</source>
+        <comment>three-month term</comment>
+        <translation type="unfinished">最初の{months}か月は{price}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} for the first {months} months</source>
+        <comment>six-month term</comment>
+        <translation type="unfinished">最初の{months}か月は{price}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} for the first year</source>
+        <translation>初年度 {price}</translation>
     </message>
 </context>
 <context>

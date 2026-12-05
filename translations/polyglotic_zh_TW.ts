@@ -971,6 +971,11 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Copy with translation</source>
+        <translation type="unfinished">複製並附上翻譯</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
         <source>Copy with time and language</source>
         <translation type="unfinished">複製時間和語言</translation>
     </message>
@@ -3502,13 +3507,13 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>Only speech leaves this PC. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this PC until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share). The privacy notice has the rest.</source>
-        <translation type="unfinished">只有語音會離開這台PC。我們的伺服器將它轉成字幕和譯文，不會儲存這些內容或音訊。字幕記錄會保留在這台PC上，直到你結束程式，除非你儲存它。我們會保留你的帳戶、分鐘數、每次工作階段的紀錄（絕不包含說話內容），以及你查找、儲存或標記的詞。只有在你開啟後，才會分享使用統計和詞數（帳戶 &gt; 選擇分享內容）。其餘資訊請參閱隱私權聲明。</translation>
+        <source>Only speech leaves this PC. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this PC until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. You choose what&apos;s shared in Account &gt; Choose shared data. The privacy notice has the rest.</source>
+        <translation type="unfinished">只有語音會離開這台PC。我們的伺服器將它轉成字幕和譯文，不會儲存這些內容或音訊。字幕記錄會保留在這台PC上，直到你結束程式，除非你儲存它。我們會保留你的帳戶、分鐘數、每次工作階段的紀錄（絕不包含說話內容），以及你查找、儲存或標記的詞。分享哪些內容，由你在「帳戶 &gt; 選擇分享內容」中選擇。其餘資訊請參閱隱私權聲明。</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>Only speech leaves this Mac. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this Mac until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share). The privacy notice has the rest.</source>
-        <translation type="unfinished">只有語音會離開這台Mac。我們的伺服器將它轉成字幕和譯文，不會儲存這些內容或音訊。字幕記錄會保留在這台Mac上，直到你結束程式，除非你儲存它。我們會保留你的帳戶、分鐘數、每次工作階段的紀錄（絕不包含說話內容），以及你查找、儲存或標記的詞。只有在你開啟後，才會分享使用統計和詞數（帳戶 &gt; 選擇分享內容）。其餘資訊請參閱隱私權聲明。</translation>
+        <source>Only speech leaves this Mac. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this Mac until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. You choose what&apos;s shared in Account &gt; Choose shared data. The privacy notice has the rest.</source>
+        <translation type="unfinished">只有語音會離開這台Mac。我們的伺服器將它轉成字幕和譯文，不會儲存這些內容或音訊。字幕記錄會保留在這台Mac上，直到你結束程式，除非你儲存它。我們會保留你的帳戶、分鐘數、每次工作階段的紀錄（絕不包含說話內容），以及你查找、儲存或標記的詞。分享哪些內容，由你在「帳戶 &gt; 選擇分享內容」中選擇。其餘資訊請參閱隱私權聲明。</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
@@ -7134,8 +7139,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
-        <source>Learning {language} too?</source>
-        <translation>你也在學{language}嗎？</translation>
+        <source>Learning {language}?</source>
+        <translation type="unfinished">你在學{language}嗎？</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
@@ -7524,6 +7529,26 @@
         <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
         <source>Use a permanent email address.</source>
         <translation>請使用長期有效的電子郵件地址。</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
+        <source>Email sign-in is temporarily unavailable. Try again after {time}, or use an invite code.</source>
+        <translation type="unfinished">電子郵件登入暫時無法使用。請在 {time} 後重試，或使用邀請碼。</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
+        <source>Email sign-in is temporarily unavailable. Try again later, or use an invite code.</source>
+        <translation type="unfinished">電子郵件登入暫時無法使用。請稍後重試，或使用邀請碼。</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
+        <source>Email sign-in isn’t available in your region yet. Use an invite code instead.</source>
+        <translation type="unfinished">您所在的地區暫不支援電子郵件登入。請改用邀請碼。</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
+        <source>The request timed out. Check your connection and try again.</source>
+        <translation type="unfinished">要求逾時。請檢查網路連線後重試。</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
@@ -9404,6 +9429,31 @@
 </context>
 <context>
     <name>SavedSentences</name>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentence_row.py"/>
+        <source>Play</source>
+        <translation type="unfinished">播放</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentence_row.py"/>
+        <source>Play saved sentence aloud</source>
+        <translation type="unfinished">朗讀收藏的句子</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentence_row.py"/>
+        <source>Move to…</source>
+        <translation>移動到…</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentence_row.py"/>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentence_row.py"/>
+        <source>As heard: {sentence}</source>
+        <translation type="unfinished">聽到的原句：{sentence}</translation>
+    </message>
     <message numerus="yes">
         <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
         <source>{found} of %Ln saved sentence(s)</source>
@@ -9417,31 +9467,6 @@
         <translation>
             <numerusform>%Ln 個收藏的句子</numerusform>
         </translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
-        <source>Play</source>
-        <translation type="unfinished">播放</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
-        <source>Play saved sentence aloud</source>
-        <translation type="unfinished">朗讀收藏的句子</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
-        <source>Move to…</source>
-        <translation>移動到…</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
-        <source>Remove</source>
-        <translation>移除</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
-        <source>As heard: {sentence}</source>
-        <translation type="unfinished">聽到的原句：{sentence}</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
@@ -10417,6 +10442,11 @@
 <context>
     <name>SidePanel</name>
     <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Open in Polyglotic</source>
+        <translation type="unfinished">在 Polyglotic 中開啟</translation>
+    </message>
+    <message>
         <location filename="../src/polyglotic_desktop/ui_next/panel/side_panel.py"/>
         <source>This session</source>
         <translation type="unfinished">此工作階段</translation>
@@ -10425,11 +10455,6 @@
         <location filename="../src/polyglotic_desktop/ui_next/panel/side_panel.py"/>
         <source>Close panel</source>
         <translation type="unfinished">關閉面板</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/panel/side_panel.py"/>
-        <source>Open in Polyglotic</source>
-        <translation type="unfinished">在 Polyglotic 中開啟</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/panel/side_panel.py"/>
@@ -11060,36 +11085,6 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>Monthly</source>
-        <translation>月繳</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>Yearly</source>
-        <translation>年繳</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>1-month pass</source>
-        <translation>月卡</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>3-month pass</source>
-        <translation type="unfinished">季卡</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>6-month pass</source>
-        <translation type="unfinished">半年卡</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>12-month pass</source>
-        <translation>年卡</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>{plan}, {cadence}.</source>
         <translation>{plan}，{cadence}。</translation>
     </message>
@@ -11135,16 +11130,6 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>monthly</source>
-        <translation>月繳</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>yearly</source>
-        <translation>年繳</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Switches to {plan}, {cadence}, on {date}.</source>
         <translation>將於 {date} 切換為 {plan}（{cadence}）。</translation>
     </message>
@@ -11152,16 +11137,6 @@
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Next payment: {amount} on {date}</source>
         <translation type="unfinished">下次扣款：{date}，{amount}</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>{price} a month</source>
-        <translation>每月 {price}</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>{price} a year</source>
-        <translation>每年 {price}</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
@@ -11187,16 +11162,6 @@
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Renews at {price} on {date}. Cancel any time.</source>
         <translation>將於 {date} 以 {price} 續訂，可隨時取消。</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>{price} for the first year</source>
-        <translation>首年 {price}</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>{price} for the first month</source>
-        <translation>首月 {price}</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
@@ -11360,6 +11325,12 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
+        <source>A daily free allowance: about 20 minutes of listening.*
+*Available while capacity allows. The amount can vary and may be less at busy times.</source>
+        <translation type="unfinished">每日免費用量：約 20 分鐘的聆聽時間。* *在容量允許時提供。用量可能有所變動，繁忙時段可能較少。</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Done. Your plan is updating.</source>
         <translation>已完成，正在更新你的方案。</translation>
     </message>
@@ -11437,6 +11408,114 @@
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Scan the QR code to pay on your phone.</source>
         <translation type="unfinished">用手機掃描以開啟結帳頁面。</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>Monthly</source>
+        <translation>月繳</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>Every {months} months</source>
+        <comment>three-month term</comment>
+        <translation type="unfinished">每 {months} 個月</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>Every {months} months</source>
+        <comment>six-month term</comment>
+        <translation type="unfinished">每 {months} 個月</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>Yearly</source>
+        <translation>年繳</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>1-month pass</source>
+        <translation>月卡</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>3-month pass</source>
+        <translation type="unfinished">季卡</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>6-month pass</source>
+        <translation type="unfinished">半年卡</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>12-month pass</source>
+        <translation>年卡</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>monthly</source>
+        <translation>月繳</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>every {months} months</source>
+        <comment>three-month term</comment>
+        <translation type="unfinished">每 {months} 個月</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>every {months} months</source>
+        <comment>six-month term</comment>
+        <translation type="unfinished">每 {months} 個月</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>yearly</source>
+        <translation>年繳</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} a month</source>
+        <translation>每月 {price}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} every {months} months</source>
+        <comment>three-month term</comment>
+        <translation type="unfinished">每 {months} 個月 {price}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} every {months} months</source>
+        <comment>six-month term</comment>
+        <translation type="unfinished">每 {months} 個月 {price}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} a year</source>
+        <translation>每年 {price}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} for the first month</source>
+        <translation>首月 {price}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} for the first {months} months</source>
+        <comment>three-month term</comment>
+        <translation type="unfinished">前 {months} 個月 {price}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} for the first {months} months</source>
+        <comment>six-month term</comment>
+        <translation type="unfinished">前 {months} 個月 {price}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} for the first year</source>
+        <translation>首年 {price}</translation>
     </message>
 </context>
 <context>

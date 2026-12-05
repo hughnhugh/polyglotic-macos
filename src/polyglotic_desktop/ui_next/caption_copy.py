@@ -13,10 +13,14 @@ from PySide6.QtGui import QGuiApplication, QKeyEvent, QKeySequence
 from PySide6.QtWidgets import QApplication, QWidget
 
 from polyglotic_desktop.core.listening.captions import Language
-from polyglotic_desktop.core.listening.display import LIVE_TRAIL
+from polyglotic_desktop.core.listening.history import Caption, join_text
 from polyglotic_desktop.ui_next.copying import copied_to_clipboard
 from polyglotic_desktop.ui_next.toast import show_toast
-from polyglotic_desktop.ui_next.views.captions import CaptionLines, Line
+from polyglotic_desktop.ui_next.views.captions import (
+    CaptionLines,
+    Line,
+    original_utterance,
+)
 
 
 def activate_caption_window(widget: QWidget) -> None:
@@ -31,19 +35,19 @@ def activate_caption_window(widget: QWidget) -> None:
 
 
 def caption_line_text(view: CaptionLines, line: Line) -> str:
-    """What hover Copy and Ctrl+C copy: the caption's own words and nothing
-    else - no time, speaker or translation."""
-    captions = view.captions_of([line])
-    if captions:
-        said = captions[0].original
-        said = (said.removesuffix(LIVE_TRAIL) if line.live else said).strip()
-        if said:
-            return said
-    rows = [
-        (row.text.removesuffix(LIVE_TRAIL) if line.live else row.text).strip()
-        for row in line.rows
-    ]
-    return "\n".join(part for part in rows if part)
+    """The card's original rows, as Listen hears them, without its heading."""
+    utterance = original_utterance(line)
+    return utterance[0] if utterance is not None else ""
+
+
+def _card_text(captions: Sequence[Caption], languages: Sequence[Language]) -> str:
+    """Join each language into a passage and copy each distinct passage once."""
+    rows = [join_text(caption.original for caption in captions)]
+    for language in languages:
+        translated = join_text(caption.translation(language) for caption in captions)
+        if translated and translated not in rows:
+            rows.append(translated)
+    return "\n".join(row for row in rows if row)
 
 
 def copy_line_with_translations(
@@ -54,23 +58,14 @@ def copy_line_with_translations(
     target: Language | None,
     second: Language | None,
 ) -> None:
-    """Copy one finished caption's original text and shown translations."""
+    """Copy one finished card's original text and shown translations."""
     line = next((item for item in finished if item.key == key), None)
     if line is None:
         return
-    captions = view.captions_of([line])
-    if not captions:
-        return
-    caption = captions[0]
-    rows = [caption.original.strip()]
     languages = [] if target is None else [target]
     if second is not None and second != target:
         languages.append(second)
-    for language in languages:
-        translated = caption.translation(language)
-        if translated and translated.strip() not in rows:
-            rows.append(translated.strip())
-    text = "\n".join(row for row in rows if row)
+    text = _card_text(view.captions_of([line]), languages)
     if text:
         QGuiApplication.clipboard().setText(text)
         show_toast(copied_to_clipboard(), owner)

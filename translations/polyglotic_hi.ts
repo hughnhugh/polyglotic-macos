@@ -974,6 +974,11 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Copy with translation</source>
+        <translation type="unfinished">अनुवाद के साथ कॉपी करें</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
         <source>Copy with time and language</source>
         <translation type="unfinished">समय और भाषा के साथ कॉपी करें</translation>
     </message>
@@ -3520,13 +3525,13 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>Only speech leaves this PC. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this PC until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share). The privacy notice has the rest.</source>
-        <translation type="unfinished">इस पीसी से सिर्फ़ बोली हुई आवाज़ बाहर जाती है। हमारा सर्वर उसे कैप्शन और अनुवाद में बदलता है और उन्हें या ऑडियो को स्टोर नहीं करता। ट्रांसक्रिप्ट इस पीसी पर तब तक रहती है जब तक आप ऐप बंद नहीं करते, जब तक कि आप उसे सेव न करें। हम आपका खाता, आपके मिनट, हर सत्र का रिकॉर्ड (कही गई बातें कभी नहीं) और आपके खोजे, सेव या चिह्नित किए हुए शब्द रखते हैं। उपयोग के आँकड़े और शब्दों की गिनती तभी साझा होती है जब आप उन्हें चालू करते हैं (खाता &gt; चुनें कि क्या साझा करना है)। बाकी जानकारी गोपनीयता सूचना में है।</translation>
+        <source>Only speech leaves this PC. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this PC until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. You choose what&apos;s shared in Account &gt; Choose shared data. The privacy notice has the rest.</source>
+        <translation type="unfinished">इस पीसी से सिर्फ़ बोली हुई आवाज़ बाहर जाती है। हमारा सर्वर उसे कैप्शन और अनुवाद में बदलता है और उन्हें या ऑडियो को स्टोर नहीं करता। ट्रांसक्रिप्ट इस पीसी पर तब तक रहती है जब तक आप ऐप बंद नहीं करते, जब तक कि आप उसे सेव न करें। हम आपका खाता, आपके मिनट, हर सत्र का रिकॉर्ड (कही गई बातें कभी नहीं) और आपके खोजे, सेव या चिह्नित किए हुए शब्द रखते हैं। क्या साझा हो, यह आप खाता &gt; चुनें कि क्या साझा करें में चुनते हैं। बाकी जानकारी गोपनीयता सूचना में है।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
-        <source>Only speech leaves this Mac. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this Mac until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. Usage statistics and word counts are shared only if you turn them on (Account &gt; Choose what to share). The privacy notice has the rest.</source>
-        <translation type="unfinished">इस Mac से सिर्फ़ बोली हुई आवाज़ बाहर जाती है। हमारा सर्वर उसे कैप्शन और अनुवाद में बदलता है और उन्हें या ऑडियो को स्टोर नहीं करता। ट्रांसक्रिप्ट इस Mac पर तब तक रहती है जब तक आप ऐप बंद नहीं करते, जब तक कि आप उसे सेव न करें। हम आपका खाता, आपके मिनट, हर सत्र का रिकॉर्ड (कही गई बातें कभी नहीं) और आपके खोजे, सेव या चिह्नित किए हुए शब्द रखते हैं। उपयोग के आँकड़े और शब्दों की गिनती तभी साझा होती है जब आप उन्हें चालू करते हैं (खाता &gt; चुनें कि क्या साझा करना है)। बाकी जानकारी गोपनीयता सूचना में है।</translation>
+        <source>Only speech leaves this Mac. Our server turns it into captions and translations and doesn&apos;t store them or the audio. Your transcript stays on this Mac until you quit, unless you save it. We keep your account, your minutes, a record of each session (never what was said) and the words you look up, save or mark. You choose what&apos;s shared in Account &gt; Choose shared data. The privacy notice has the rest.</source>
+        <translation type="unfinished">इस Mac से सिर्फ़ बोली हुई आवाज़ बाहर जाती है। हमारा सर्वर उसे कैप्शन और अनुवाद में बदलता है और उन्हें या ऑडियो को स्टोर नहीं करता। ट्रांसक्रिप्ट इस Mac पर तब तक रहती है जब तक आप ऐप बंद नहीं करते, जब तक कि आप उसे सेव न करें। हम आपका खाता, आपके मिनट, हर सत्र का रिकॉर्ड (कही गई बातें कभी नहीं) और आपके खोजे, सेव या चिह्नित किए हुए शब्द रखते हैं। क्या साझा हो, यह आप खाता &gt; चुनें कि क्या साझा करें में चुनते हैं। बाकी जानकारी गोपनीयता सूचना में है।</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/help_page.py"/>
@@ -7173,8 +7178,8 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
-        <source>Learning {language} too?</source>
-        <translation>{language} भी सीख रहे हैं?</translation>
+        <source>Learning {language}?</source>
+        <translation type="unfinished">{language} सीख रहे हैं?</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/lookup_card.py"/>
@@ -7563,6 +7568,26 @@
         <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
         <source>Use a permanent email address.</source>
         <translation>स्थायी ईमेल पता इस्तेमाल करें।</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
+        <source>Email sign-in is temporarily unavailable. Try again after {time}, or use an invite code.</source>
+        <translation type="unfinished">ईमेल से साइन इन करना अभी उपलब्ध नहीं है। {time} के बाद फिर से कोशिश करें या आमंत्रण कोड का उपयोग करें।</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
+        <source>Email sign-in is temporarily unavailable. Try again later, or use an invite code.</source>
+        <translation type="unfinished">ईमेल से साइन इन करना अभी उपलब्ध नहीं है। बाद में फिर से कोशिश करें या आमंत्रण कोड का उपयोग करें।</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
+        <source>Email sign-in isn’t available in your region yet. Use an invite code instead.</source>
+        <translation type="unfinished">ईमेल से साइन इन करना अभी आपके क्षेत्र में उपलब्ध नहीं है। इसके बजाय आमंत्रण कोड का उपयोग करें।</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
+        <source>The request timed out. Check your connection and try again.</source>
+        <translation type="unfinished">अनुरोध का समय समाप्त हो गया। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/polyglotic_desktop/ui/open_beta.py"/>
@@ -9450,6 +9475,31 @@
 </context>
 <context>
     <name>SavedSentences</name>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentence_row.py"/>
+        <source>Play</source>
+        <translation type="unfinished">चलाएँ</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentence_row.py"/>
+        <source>Play saved sentence aloud</source>
+        <translation type="unfinished">सहेजा गया वाक्य ज़ोर से सुनाएँ</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentence_row.py"/>
+        <source>Move to…</source>
+        <translation>यहाँ ले जाएँ…</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentence_row.py"/>
+        <source>Remove</source>
+        <translation>हटाएँ</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/saved_sentence_row.py"/>
+        <source>As heard: {sentence}</source>
+        <translation type="unfinished">जैसा सुना गया: {sentence}</translation>
+    </message>
     <message numerus="yes">
         <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
         <source>{found} of %Ln saved sentence(s)</source>
@@ -9465,31 +9515,6 @@
             <numerusform>%Ln सहेजा गया वाक्य</numerusform>
             <numerusform>%Ln सहेजे गए वाक्य</numerusform>
         </translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
-        <source>Play</source>
-        <translation type="unfinished">चलाएँ</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
-        <source>Play saved sentence aloud</source>
-        <translation type="unfinished">सहेजा गया वाक्य ज़ोर से सुनाएँ</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
-        <source>Move to…</source>
-        <translation>यहाँ ले जाएँ…</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
-        <source>Remove</source>
-        <translation>हटाएँ</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
-        <source>As heard: {sentence}</source>
-        <translation type="unfinished">जैसा सुना गया: {sentence}</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/saved_sentences.py"/>
@@ -10470,6 +10495,11 @@
 <context>
     <name>SidePanel</name>
     <message>
+        <location filename="../src/polyglotic_desktop/ui_next/caption_window.py"/>
+        <source>Open in Polyglotic</source>
+        <translation type="unfinished">Polyglotic में खोलें</translation>
+    </message>
+    <message>
         <location filename="../src/polyglotic_desktop/ui_next/panel/side_panel.py"/>
         <source>This session</source>
         <translation type="unfinished">यह सत्र</translation>
@@ -10478,11 +10508,6 @@
         <location filename="../src/polyglotic_desktop/ui_next/panel/side_panel.py"/>
         <source>Close panel</source>
         <translation type="unfinished">पैनल बंद करें</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/panel/side_panel.py"/>
-        <source>Open in Polyglotic</source>
-        <translation type="unfinished">Polyglotic में खोलें</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/panel/side_panel.py"/>
@@ -11118,36 +11143,6 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>Monthly</source>
-        <translation>मासिक</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>Yearly</source>
-        <translation>सालाना</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>1-month pass</source>
-        <translation>1 महीने का पास</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>3-month pass</source>
-        <translation>3 महीने का पास</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>6-month pass</source>
-        <translation>6 महीने का पास</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>12-month pass</source>
-        <translation>12 महीने का पास</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>{plan}, {cadence}.</source>
         <translation>{plan}, {cadence}।</translation>
     </message>
@@ -11193,16 +11188,6 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>monthly</source>
-        <translation>मासिक</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>yearly</source>
-        <translation>वार्षिक</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Switches to {plan}, {cadence}, on {date}.</source>
         <translation>{date} को {plan}, {cadence}, पर स्विच होगा।</translation>
     </message>
@@ -11210,16 +11195,6 @@
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Next payment: {amount} on {date}</source>
         <translation>अगला भुगतान: {date} को {amount}</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>{price} a month</source>
-        <translation>{price} प्रति माह</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>{price} a year</source>
-        <translation>{price} प्रति वर्ष</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
@@ -11245,16 +11220,6 @@
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Renews at {price} on {date}. Cancel any time.</source>
         <translation>{date} को {price} पर नवीनीकरण होगा। कभी भी रद्द करें।</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>{price} for the first year</source>
-        <translation>पहले साल के लिए {price}</translation>
-    </message>
-    <message>
-        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
-        <source>{price} for the first month</source>
-        <translation>पहले महीने के लिए {price}</translation>
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
@@ -11418,6 +11383,12 @@
     </message>
     <message>
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
+        <source>A daily free allowance: about 20 minutes of listening.*
+*Available while capacity allows. The amount can vary and may be less at busy times.</source>
+        <translation type="unfinished">रोज़ाना मुफ़्त भत्ता: लगभग 20 मिनट सुनना।* *क्षमता उपलब्ध रहने तक। मात्रा बदल सकती है और व्यस्त समय में कम हो सकती है।</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Done. Your plan is updating.</source>
         <translation>हो गया। आपका प्लान अपडेट हो रहा है।</translation>
     </message>
@@ -11495,6 +11466,114 @@
         <location filename="../src/polyglotic_desktop/ui_next/upgrade.py"/>
         <source>Scan the QR code to pay on your phone.</source>
         <translation>फ़ोन पर भुगतान करने के लिए QR कोड स्कैन करें।</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>Monthly</source>
+        <translation>मासिक</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>Every {months} months</source>
+        <comment>three-month term</comment>
+        <translation type="unfinished">हर {months} महीने</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>Every {months} months</source>
+        <comment>six-month term</comment>
+        <translation type="unfinished">हर {months} महीने</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>Yearly</source>
+        <translation>सालाना</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>1-month pass</source>
+        <translation>1 महीने का पास</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>3-month pass</source>
+        <translation>3 महीने का पास</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>6-month pass</source>
+        <translation>6 महीने का पास</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>12-month pass</source>
+        <translation>12 महीने का पास</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>monthly</source>
+        <translation>मासिक</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>every {months} months</source>
+        <comment>three-month term</comment>
+        <translation type="unfinished">हर {months} महीने</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>every {months} months</source>
+        <comment>six-month term</comment>
+        <translation type="unfinished">हर {months} महीने</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>yearly</source>
+        <translation>वार्षिक</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} a month</source>
+        <translation>{price} प्रति माह</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} every {months} months</source>
+        <comment>three-month term</comment>
+        <translation type="unfinished">हर {months} महीने में {price}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} every {months} months</source>
+        <comment>six-month term</comment>
+        <translation type="unfinished">हर {months} महीने में {price}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} a year</source>
+        <translation>{price} प्रति वर्ष</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} for the first month</source>
+        <translation>पहले महीने के लिए {price}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} for the first {months} months</source>
+        <comment>three-month term</comment>
+        <translation type="unfinished">पहले {months} महीनों के लिए {price}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} for the first {months} months</source>
+        <comment>six-month term</comment>
+        <translation type="unfinished">पहले {months} महीनों के लिए {price}</translation>
+    </message>
+    <message>
+        <location filename="../src/polyglotic_desktop/ui_next/upgrade_terms.py"/>
+        <source>{price} for the first year</source>
+        <translation>पहले साल के लिए {price}</translation>
     </message>
 </context>
 <context>

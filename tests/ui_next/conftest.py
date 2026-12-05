@@ -1,5 +1,5 @@
-"""Qt for the new interface's tests: one application, offscreen, so no
-window appears (locally or in CI). The views' own tests don't use it."""
+"""Qt for the new interface's tests: one offscreen application and a
+neutral cursor at the start of each test."""
 
 import gc
 import os
@@ -11,7 +11,8 @@ import pytest
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import shiboken6
-from PySide6.QtCore import QCoreApplication, QEvent
+from PySide6.QtCore import QCoreApplication, QEvent, QPoint
+from PySide6.QtGui import QCursor
 from PySide6.QtWidgets import QApplication
 
 from polyglotic_desktop.ui.interface_language import install
@@ -25,6 +26,20 @@ def qapp() -> Iterator[QApplication]:
         app.setProperty("interface_language", "en")  # English's counts, numbers
         install(app, "en")
     yield app
+
+
+@pytest.fixture
+def neutral_cursor_position(qapp: QApplication) -> QPoint:
+    """The primary screen's top-right pixel, away from the caption windows."""
+    screen = qapp.primaryScreen()
+    assert screen is not None
+    return screen.geometry().topRight()
+
+
+@pytest.fixture(autouse=True)
+def park_cursor(neutral_cursor_position: QPoint) -> None:
+    """Start each test away from any pointer position left by its predecessor."""
+    QCursor.setPos(neutral_cursor_position)
 
 
 @pytest.fixture(scope="module", autouse=True)

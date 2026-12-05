@@ -48,7 +48,7 @@ Use Have a code? in Upgrade to apply a discount to your first payment.
 Before you confirm a plan or pass change, see today's charge, the next
 charge and its date. If you change down, you'll see when the change starts.
 If you add another pass, you'll see when it ends. Passes are for 3, 6 or
-12 months.
+12 months. Plus also comes in 3- and 6-month plans.
 
 Fixed
 
@@ -62,6 +62,39 @@ change is being confirmed.
 ### Better
 
 ### Fixed
+
+## 0.1.17 - 2026-12-05
+
+### New
+
+- Click a caption to open its line in the transcript.
+- Look up a word in a language you're not learning, then save it to that language or copy it.
+
+### Better
+
+- Steady and Calm's older lines now scroll up flat, without turning away.
+- At 2x speed, new caption rows paint from the top down, never over earlier text.
+- Linked words and their connectors fade in as they arrive.
+- Translations in the transcript window are amber, like the captions' translations.
+- Help's What we keep now points to Account > Choose shared data.
+
+### Fixed
+
+- Long, wrapped captions now paint in full without your mouse over them.
+- Open in Polyglotic on a saved sentence now lands on that sentence.
+
+## 0.1.16 - 2026-12-04
+
+### New
+
+- New versions now show up within the hour, without restarting.
+
+### Better
+
+- A caption's actions now cover the whole card when its lines are grouped together.
+- Copy in a caption's menu now copies the original line; Copy with translation copies both.
+- Saving a line now confirms it, with a link to open it in Polyglotic.
+- Undo in Words keeps your selection and your place in the list.
 
 ## 0.1.15 - 2026-12-03
 

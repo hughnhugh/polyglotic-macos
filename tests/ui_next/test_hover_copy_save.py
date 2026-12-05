@@ -7,6 +7,7 @@ Real windows, offscreen; made-up captions and the sample Chinese dictionary.
 import logging
 from collections.abc import Callable
 from dataclasses import replace
+from datetime import datetime
 
 import pytest
 from PySide6.QtCore import QEvent, Qt
@@ -194,9 +195,8 @@ def test_copy_button_copies_caption_shows_toast_and_logs_nothing(
 
     caption = shown.view.caption(target_line.key)
     assert caption is not None
-    # the caption's own words, nothing else (the user, 2026-11-25): no time,
-    # no speaker, no translation line
-    assert QGuiApplication.clipboard().text() == caption.original.strip()
+    # The spoken caption, without translation, time or speaker metadata.
+    assert QGuiApplication.clipboard().text() == "我的电脑又卡了，我得重新启动。"
     assert "[" not in QGuiApplication.clipboard().text()
     assert len(QGuiApplication.clipboard().text().splitlines()) == 1
     assert toast_text() == "Copied to clipboard"
@@ -208,25 +208,32 @@ def test_line_copy_omits_heading_and_the_second_menu_item_keeps_it(
 ) -> None:
     shown = window(windows)
     line = shown._finished_lines()[-1]
-    caption = shown.view.caption(line.key)
-    assert caption is not None and shown.choices.target is not None
-    translation = caption.translation(shown.choices.target)
-    assert translation
-
     menu = shown.line_menu(line)
     assert [action.text() for action in menu.actions()] == [
         "Copy",
+        "Copy with translation",
         "Copy with time and language",
     ]
     menu.actions()[0].trigger()
     plain = QGuiApplication.clipboard().text()
-    assert plain.splitlines() == [caption.original, translation]
-    assert " · " not in plain
+    assert plain == "这个游戏的画面很漂亮，但是操作有点难。"
 
     menu.actions()[1].trigger()
+    translated = QGuiApplication.clipboard().text()
+    assert translated == (
+        "这个游戏的画面很漂亮，但是操作有点难。\n"
+        "This game looks beautiful, but the controls are a bit hard."
+    )
+
+    menu.actions()[2].trigger()
     headed = QGuiApplication.clipboard().text()
-    assert caption.original in headed and translation in headed
-    assert headed != plain
+    caption = shown.view.caption(line.key)
+    assert caption is not None
+    at = caption.started_at.astimezone(datetime.now().astimezone().tzinfo)
+    assert headed == (
+        f"[{at:%H:%M:%S}] 这个游戏的画面很漂亮，但是操作有点难。\n"
+        "    English: This game looks beautiful, but the controls are a bit hard.\n"
+    )
 
 
 def test_hover_save_stores_the_whole_caption_in_saved(
@@ -251,8 +258,17 @@ def test_hover_save_stores_the_whole_caption_in_saved(
     assert caption is not None
     assert saved.original == caption.original
     assert saved.translation
-    assert toast_text() == "Saved"
+    assert toast_text() == "Saved — Open in Polyglotic"
     assert shown._line_save_glyph() is Glyph.SAVE_FILLED
+
+    # 1744: the toast opens this very sentence, in its language
+    opened: list[tuple[str, str]] = []
+    shown.saved_sentence_wanted.connect(lambda *at: opened.append(at))
+    toast = current_toast()
+    assert toast is not None
+    QTest.mouseClick(toast, Qt.MouseButton.LeftButton)
+    qapp.processEvents()
+    assert opened == [(cards.tools(windows).language, saved.id)]
 
     shown.line_save_button.click()
     qapp.processEvents()
@@ -486,7 +502,7 @@ def test_ctrl_c_with_no_selection_copies_hovered_caption(
     target_line, _, rect = shown.canvas.placed[-2]
     caption = shown.view.caption(target_line.key)
     assert caption is not None
-    expected = caption.original.strip()  # the words only
+    expected = "我的电脑又卡了，我得重新启动。"
     mouse(shown, "move", rect.center(), held=False)
     assert shown.held.selection is None
     assert shown.hovered_line == target_line.key

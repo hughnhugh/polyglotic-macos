@@ -407,7 +407,7 @@ from polyglotic_desktop.core.releases.notes import (
     version_order,
 )
 from polyglotic_desktop.core.releases.updates import (
-    CHECK_EVERY_HOURS,
+    CHECK_EVERY_MIN,
     Found,
     RestartOffer,
     UpdateNow,
@@ -3702,6 +3702,7 @@ class Hub:
         self.learning.load.lab_wanted.connect(self.open_lab_load)
         windows.all_settings_wanted.connect(self.open_caption_settings)
         windows.saved_sentences_wanted.connect(self.open_saved_sentences)
+        windows.saved_sentence_wanted.connect(self.open_saved_sentence)
         windows.customise_wanted.connect(self.open_presets)
         windows.preset_step.connect(self.name_preset)  # its naming steps (587)
         self.settings.interface_language_chosen.connect(
@@ -4370,12 +4371,27 @@ class Hub:
         self.show(picker=False)
         QTimer.singleShot(0, self._to_saved_sentences)
 
-    def _to_saved_sentences(self) -> None:
+    def open_saved_sentence(self, language: str, sentence_id: str) -> None:
+        """The Saved toast's "Open in Polyglotic" (1744): Words on the section
+        holding that sentence, it centred and lit (`WordsPage.open_sentence`);
+        one no longer saved: as the Saved sentences button."""
+        at = self.words.open_sentence(language, sentence_id) if self.words else None
+        if at is None:
+            self.open_saved_sentences()
+            return
+        self.window.go_to("words")
+        self.show(picker=False)
+        QTimer.singleShot(0, lambda: self._to_saved_sentences(at, sentence_id))
+
+    def _to_saved_sentences(self, at: int = 0, sentence_id: str | None = None) -> None:
         page = self.words
         inner = page.widget() if page is not None else None
         if page is None or inner is None:
             return
-        card = page.first.sentences
+        card = page.languages[at].sentences
+        newest = (
+            card.select_sentence(sentence_id) if sentence_id else card.select_newest()
+        )
         holders: list[QWidget] = []  # the boxes it is in, the outermost first
         holder = card.parentWidget()
         while holder is not None and holder is not page:
@@ -4384,8 +4400,16 @@ class Hub:
         for each in holders:  # each laid out now, as it fills in
             if (layout := each.layout()) is not None:
                 layout.activate()
-        top = card.mapTo(inner, QPoint(0, 0)).y()
-        page.verticalScrollBar().setValue(max(0, top - style.px(16)))
+        if newest is not None:
+            # The row can gain its final wrapped height only after this event
+            # returns (notably when an oldest-first list expands past SHOWN).
+            # Reveal against that settled geometry, not its provisional place.
+            card.reveal_after_layout(page, newest, centre=sentence_id is not None)
+            if sentence_id is not None:
+                card.light(newest)
+        else:
+            top = card.mapTo(inner, QPoint(0, 0)).y()
+            page.verticalScrollBar().setValue(max(0, top - style.px(16)))
 
     def open_hotkeys_settings(self) -> None:
         """The tray's hotkey conflict item: the main window in front, on
@@ -6138,6 +6162,13 @@ class BackgroundUpdates:
             call()
         except Exception as e:  # noqa: BLE001 - the app runs on without updates
             log.warning("updates: %s failed (%s)", name, _update_failure(e))
+
+
+def _periodic_update_checks(checking: QTimer, updates: BackgroundUpdates) -> QTimer:
+    """Wire the timer that looks for a new release while the app runs."""
+    checking.setObjectName("checking")
+    checking.timeout.connect(updates.check)
+    return checking
 
 
 def _update_failure(problem: Exception) -> str:
@@ -12505,8 +12536,8 @@ def _start_and_run(argv: list[str] | None, shown: Callable[[], None]) -> None:
     QTimer.singleShot(0, open_added)  # those learned already: after the window
     # a pack language's, once its pack is open and its split read (0175, 436)
     packs.readied.connect(lambda: QTimer.singleShot(0, open_added))
-    checking = QTimer(desktop, interval=CHECK_EVERY_HOURS * 3_600_000)
-    checking.timeout.connect(updates.check)
+    checking = QTimer(desktop, interval=CHECK_EVERY_MIN * 60_000)
+    _periodic_update_checks(checking, updates)
     checking.start()
     sender.send_waiting()  # reports kept from last time
     problem_sender.send_waiting()

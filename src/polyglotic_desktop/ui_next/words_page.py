@@ -94,6 +94,7 @@ from polyglotic_desktop.core.learning.exposures import ExposureCount
 from polyglotic_desktop.core.learning.languages import Tier, tier_of
 from polyglotic_desktop.core.learning.lookups import LookupContext
 from polyglotic_desktop.core.learning.saved_words import Category, CategoryId
+from polyglotic_desktop.core.learning.sentences import SentenceId
 from polyglotic_desktop.core.learning.vocabulary import (
     AnkiFormat,
     AnkiWords,
@@ -1179,6 +1180,16 @@ class LanguageWords(QWidget):
     def _remove_saved_words(
         self, entries: Sequence[EntryId], *, keep_focus: bool = True
     ) -> None:
+        page = self._words_page()
+        scroll_before = page.verticalScrollBar().value() if page is not None else 0
+
+        def restore_scroll() -> None:
+            if page is not None:  # selection must not make Undo jump to its row
+                page.verticalScrollBar().setValue(scroll_before)
+                QTimer.singleShot(
+                    0, lambda: page.verticalScrollBar().setValue(scroll_before)
+                )
+
         remove_saved_words_with_undo(
             self,
             self.saved,
@@ -1190,6 +1201,7 @@ class LanguageWords(QWidget):
             self._refresh_saved,
             keep_focus=keep_focus,
             before_restore=lambda: show_owner_tab(self, 1),
+            after_restore=restore_scroll,
         )
 
     def _ask_remove(self, count: int) -> bool:
@@ -1735,6 +1747,23 @@ class WordsPage(Page):
                     "next time Polyglotic starts, and keeps its own words."
                 ).format(running=names[shown], chosen=names[str(chosen)])
             )
+
+    def open_sentence(self, language: str, sentence_id: str) -> int | None:
+        """The section holding a saved sentence (`language`'s, if more than
+        one does), opened on Sentences (1744): its place, or None."""
+        holding = [
+            at
+            for at, words in enumerate(self.languages)
+            if words.learner.vocabulary.sentence(SentenceId(sentence_id)) is not None
+        ]
+        at = next(
+            (i for i in holding if self.sections[i].language == language),
+            holding[0] if holding else None,
+        )
+        if at is not None:
+            self.tabs.setCurrentIndex(0)  # Sentences
+            self.sections[at].heading.setChecked(True)  # shown, if it was closed
+        return at
 
     @property
     def first(self) -> "LanguageWords":

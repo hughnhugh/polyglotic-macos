@@ -77,7 +77,12 @@ channel, never another platform's (`check_for`; polyglotic-hq 580: only
 Windows' were listed, so a Mac or Linux app ignored every channel the
 server named)."""
 
-CHECK_EVERY_HOURS = 6
+CHECK_EVERY_MIN = 60
+"""Minutes between update looks while the app runs (15..1440).
+
+One hour lets a new version's Restart now card appear without restarting the
+app; each look reads only the feed's small index (founder, 2026-12-03).
+"""
 
 
 class UpdateNow(StrEnum):

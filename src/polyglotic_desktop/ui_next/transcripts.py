@@ -432,7 +432,7 @@ class Transcripts(QObject):
 
     # -- the windows -------------------------------------------------------------------
 
-    def show(self, key: str, line: int | None = None) -> None:
+    def show(self, key: str, line: CaptionId | None = None) -> None:
         """App `key`'s transcript window, opened beside its caption window -
         or brought forward."""
         found = self.transcripts.get(key)
@@ -453,7 +453,7 @@ class Transcripts(QObject):
             )
             shown.show()
             if line is not None:
-                shown.show_line(line)
+                shown.show_caption(line)
             shown.raise_()
             shown.activateWindow()
         self.opened.emit()
@@ -478,7 +478,9 @@ class Transcripts(QObject):
         )
         shown.set_live_keys(self.live_keys)
         shown.list.line_speaker = self.line_speaker
-        shown.list.line_for = self.windows.line_for
+        # As for live caption windows, History can be wired after this window
+        # exists; do not retain the manager's start-up placeholder.
+        shown.list.line_for = lambda caption_id: self.windows.line_for(caption_id)
         # beside its caption window - or, joined, the joined window it's a column of
         joined = self.windows.joined_window
         anchor: QWidget | None = joined if joined is not None else window
